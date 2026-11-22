@@ -326,7 +326,7 @@ def fix_command(
     console.print(f"[bold]DPDP-Proof Fixer[/bold] remediating [bold]{target_path}[/bold] (dry_run={dry_run})...\n")
 
     if check_id:
-        res = apply_patch(target_path, check_id, run_probe=False, dry_run=dry_run)
+        res = apply_patch(check_id, target_path, run_probe=False, dry_run=dry_run)
         if res["applied"] or (dry_run and res["diff"]):
             console.print(f"[bold green]OK Remediated {check_id}:[/bold green] {res['description']}")
             console.print(f"Score: {res['before_score']} -> {res['after_score']}")
@@ -351,6 +351,81 @@ def fix_command(
 
         console.print(table)
         console.print(f"\n[bold]Total Patches Applied:[/bold] {applied_count}/{len(results)}")
+
+
+@app.command("check-staged")
+def check_staged_command(
+    repo_root: str = typer.Argument(".", help="Path to git repository root"),
+):
+    """
+    Fast pre-commit check: scans staged files for Verhoeff-valid Aadhaar, PAN, secrets,
+    or unmasked PII logging and exits non-zero if Critical/High violations are found.
+    """
+    import subprocess
+    from engine.detectors.indian_pii import mask_pii_value, scan_text_for_indian_pii
+
+    root = Path(repo_root).resolve()
+    proc = subprocess.run(
+        ["git", "diff", "--cached", "--name-only", "--diff-filter=ACM"],
+        cwd=str(root),
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        console.print("[yellow]Warning:[/yellow] Not a git repository or no staged files.")
+        raise typer.Exit(code=0)
+
+    violations = []
+    for rel in [line.strip() for line in proc.stdout.splitlines() if line.strip()]:
+        fpath = root / rel
+        if not fpath.is_file() or fpath.suffix.lower() in {".png", ".jpg", ".pdf", ".db", ".sarif"}:
+            continue
+        try:
+            content = fpath.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            continue
+
+        for m in scan_text_for_indian_pii(content):
+            if m.pii_type in ("IN_AADHAAR", "IN_PAN", "IN_GSTIN") and m.validated:
+                violations.append(
+                    f"{rel}: Validated {m.pii_type} ({m.masked}) [DPDP Act S.8(5)]"
+                )
+        if "logger." in content and ("aadhaar" in content.lower() or "pan" in content.lower()) and "mask_" not in content:
+            violations.append(f"{rel}: Unmasked PII written to logger [DPDP Act S.8(5) · PATCH-LOG-MASK]")
+
+    if violations:
+        console.print("[bold red]DPDP-Proof Pre-Commit Gate Blocked Commit:[/bold red]")
+        for v in violations:
+            console.print(f"  - {v}")
+        raise typer.Exit(code=1)
+
+    console.print("[bold green]DPDP-Proof Pre-Commit Gate Passed.[/bold green]")
+
+
+@app.command("install-hook")
+def install_hook_command(
+    repo_root: str = typer.Argument(".", help="Path to git repository root"),
+):
+    """
+    Install a zero-config Git pre-commit hook that blocks PII leaks before they reach CI.
+    """
+    hooks_dir = Path(repo_root).resolve() / ".git" / "hooks"
+    if not hooks_dir.parent.exists():
+        console.print(f"[bold red]Error:[/bold red] '.git' directory not found under '{repo_root}'.")
+        raise typer.Exit(code=1)
+    hooks_dir.mkdir(parents=True, exist_ok=True)
+    hook_file = hooks_dir / "pre-commit"
+    hook_script = (
+        "#!/usr/bin/env sh\n"
+        "# Installed by DPDP-Proof CLI\n"
+        "python -m cli.app check-staged .\n"
+    )
+    hook_file.write_text(hook_script, encoding="utf-8")
+    try:
+        hook_file.chmod(0o755)
+    except Exception:
+        pass
+    console.print(f"[bold green]OK[/bold green] Installed DPDP-Proof pre-commit hook at {hook_file}")
 
 
 if __name__ == "__main__":

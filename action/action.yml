@@ -1,0 +1,72 @@
+name: "DPDP-Proof Compliance Audit"
+description: "Run continuous static DPDP Act 2023 & Rules 2025 compliance audit, generate PBOM/SARIF, and upload to GitHub Security."
+author: "DPDP-Proof"
+
+inputs:
+  target-path:
+    description: "Path to the application codebase & infrastructure to audit"
+    required: false
+    default: "."
+  output-dir:
+    description: "Directory where audit artifacts (findings.json, pbom.json, report.sarif, compliance_report.html) are written"
+    required: false
+    default: "./dpdp-audit"
+  fail-on-critical:
+    description: "Fail the CI workflow if any CRITICAL DPDP violations are detected"
+    required: false
+    default: "true"
+  upload-sarif:
+    description: "Upload generated SARIF 2.1.0 report to GitHub Code Scanning"
+    required: false
+    default: "true"
+
+outputs:
+  sarif-file:
+    description: "Path to the generated SARIF 2.1.0 report"
+    value: ${{ inputs.output-dir }}/report.sarif
+  pbom-file:
+    description: "Path to the generated Personal Data Bill of Materials (PBOM)"
+    value: ${{ inputs.output-dir }}/pbom.json
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+    - name: Install DPDP-Proof Engine Dependencies
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        pip install pyyaml pydantic typer rich jinja2 httpx fastapi
+
+    - name: Run DPDP-Proof Static Compliance Scan
+      shell: bash
+      run: |
+        python -m cli.app scan "${{ inputs.target-path }}" --out "${{ inputs.output-dir }}"
+
+    - name: Upload SARIF 2.1.0 to GitHub Code Scanning
+      if: ${{ always() && inputs.upload-sarif == 'true' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.output-dir }}/report.sarif
+        category: dpdp-proof
+
+    - name: Enforce Critical DPDP Policy Gate
+      if: ${{ inputs.fail-on-critical == 'true' }}
+      shell: bash
+      run: |
+        python -c "
+        import json, sys
+        from pathlib import Path
+        data = json.loads(Path('${{ inputs.output-dir }}/findings.json').read_text(encoding='utf-8'))
+        crit = sum(1 for f in data.get('findings', []) if f.get('severity') == 'CRITICAL')
+        score = data.get('compliance_score', 0)
+        grade = data.get('grade', 'F')
+        print(f'DPDP-Proof Score: {score}/100 (Grade {grade}) | Critical Findings: {crit}')
+        if crit > 0:
+            print(f'::error::DPDP-Proof detected {crit} CRITICAL violation(s). Merge blocked.')
+            sys.exit(1)
+        "

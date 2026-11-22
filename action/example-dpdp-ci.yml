@@ -1,0 +1,35 @@
+name: DPDP-Proof Compliance Guardrail
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  dpdp-compliance-audit:
+    name: DPDP Act 2023 & Rules 2025 Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Run DPDP-Proof Compliance Audit
+        uses: ./action
+        with:
+          target-path: "./target-app"
+          output-dir: "./dpdp-audit"
+          fail-on-critical: "true"
+          upload-sarif: "true"
+
+      - name: Archive DPDP Audit Artifacts (HTML, PBOM, Rule 7 Draft)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dpdp-audit-artifacts
+          path: ./dpdp-audit/
+          retention-days: 30
