@@ -1,0 +1,119 @@
+rules:
+  - id: dpdp-con001-no-consent-check-route-python
+    pattern-regex: >
+      @app\.(post|get|put|patch|delete)\(["\'][^"\']*(?:kyc|register|verify|sync|upload|profile|user)[^"\']*["\']\)[\s\S]{0,500}def \w+\([^)]*\):(?:(?!consent|require_active_consent|check_consent).)*?(?:aadhaar|pan|phone|upi|dob)
+    message: >
+      DPDP CON-001 (Section 5, Section 6(1), Rule 3): Route that processes personal
+      data does not appear to call a consent verification function. Add
+      require_active_consent(user_id, purpose) as a FastAPI dependency on this route.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      check_id: CON-001
+      dpdp_section: "Section 5, Section 6(1)"
+      rule_ref: "Rule 3, Rule 4"
+      penalty_band: "Up to ₹50 crore"
+      patch_id: PATCH-CONSENT-GATE
+      category: consent
+      confidence: MEDIUM
+
+  - id: dpdp-con001-partner-sync-no-consent
+    pattern-regex: >
+      def \w*(?:partner|sync|share|webhook|third_party)\w*\([^)]*\):(?:(?!consent|require_active_consent).)*?(?:aadhaar|pan|phone|upi)
+    message: >
+      DPDP CON-001/TP-004 (Section 6(1)): Partner sync or webhook function transmits
+      personal data without a visible consent gate. Add require_active_consent() check
+      before the outbound data transmission.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      check_id: CON-001
+      dpdp_section: "Section 6(1)"
+      rule_ref: "Rule 4"
+      penalty_band: "Up to ₹50 crore"
+      patch_id: PATCH-CONSENT-GATE
+      category: consent
+
+  - id: dpdp-chd001-dob-no-age-gate-python
+    pattern-regex: >
+      (?:dob|date_of_birth|birth_date).*(?:register|onboard|signup|create_user)(?:(?!(?:age\s*[<>=]|is_minor|check_age|parental_consent|age_gate)).)*$
+    message: >
+      DPDP CHD-001 (Section 9(1), Rule 10-12): DOB field accepted in registration
+      without a visible under-18 age gate or parental consent check. If the computed
+      age is < 18, the endpoint must reject with HTTP 403 until verifiable parental
+      consent is provided.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      check_id: CHD-001
+      dpdp_section: "Section 9(1)"
+      rule_ref: "Rule 10, Rule 11, Rule 12"
+      penalty_band: "Up to ₹200 crore"
+      patch_id: PATCH-AGE-GATE
+      category: children
+      confidence: MEDIUM
+
+  - id: dpdp-chd001-no-minor-check-register-python
+    patterns:
+      - pattern: |
+          def register_user($PAYLOAD):
+            ...
+            cursor.execute(...)
+      - pattern: |
+          @app.post(".../register")
+          def $FUNC($PAYLOAD):
+            ...
+    message: >
+      DPDP CHD-001 (Section 9(1)): Registration function may not enforce an age gate.
+      Verify that an under-18 date of birth raises HTTP 403 and requires verifiable
+      parental consent before registration proceeds.
+    languages: [python]
+    severity: WARNING
+    metadata:
+      check_id: CHD-001
+      dpdp_section: "Section 9(1)"
+      rule_ref: "Rule 10"
+      penalty_band: "Up to ₹200 crore"
+      patch_id: PATCH-AGE-GATE
+      category: children
+      confidence: LOW
+
+  - id: dpdp-ret002-soft-delete-only-python
+    patterns:
+      - pattern: |
+          cursor.execute("UPDATE $TABLE SET is_deleted = $VAL WHERE ...")
+      - pattern: |
+          $RECORD.is_deleted = True
+      - pattern: |
+          db.execute(update($TABLE).values(is_deleted=True).where(...))
+    message: >
+      DPDP RET-002 (Section 8(7), Section 12(3), Rule 8): Soft delete detected —
+      setting is_deleted=True while retaining raw PII columns in the database row
+      does not constitute erasure under DPDP. Null-out or encrypt-shred PII columns
+      (aadhaar, pan, phone, upi_id) before marking deleted.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      check_id: RET-002
+      dpdp_section: "Section 8(7), Section 12(3)"
+      rule_ref: "Rule 8"
+      penalty_band: "Up to ₹50 crore"
+      category: retention
+      confidence: HIGH
+
+  - id: dpdp-con006-accept-only-banner-html
+    pattern-regex: >
+      (?:cookie|consent|banner|notice)[^<]*<[^>]*(?:button|input)[^>]*>(?:(?!reject|decline|no|refuse|manage|configure|opt.out).)*accept(?:(?!reject|decline|no|refuse|manage|configure|opt.out).)*</(?:button|div)>
+    message: >
+      DPDP CON-006 (Section 6(1), Rule 3): Consent banner with Accept button but
+      no Reject/Decline/Manage option detected in HTML. Rule 3 requires an equally
+      prominent Reject option. Add a 'Reject All' button with equivalent visual weight.
+    languages: [html]
+    severity: ERROR
+    metadata:
+      check_id: CON-006
+      dpdp_section: "Section 6(1)"
+      rule_ref: "Rule 3"
+      penalty_band: "Up to ₹50 crore"
+      category: consent
+      confidence: MEDIUM
