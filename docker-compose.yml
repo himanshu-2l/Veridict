@@ -1,0 +1,45 @@
+services:
+  target-app:
+    build:
+      context: .
+      dockerfile: target-app/Dockerfile.target
+    container_name: dpdp-target-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./target-app:/app
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  engine:
+    build:
+      context: .
+      dockerfile: Dockerfile.engine
+    container_name: dpdp-engine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./target-app:/app/target-app
+      - ./reports-output:/app/reports-output
+    environment:
+      - DPDP_TARGET_PATH=/app/target-app
+      - DPDP_PROBE_URL=http://target-app:8000
+      - DPDP_REPORTS_DIR=/app/reports-output
+    depends_on:
+      target-app:
+        condition: service_healthy
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    container_name: dpdp-dashboard
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8080
+    depends_on:
+      - engine

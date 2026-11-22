@@ -28,4 +28,6 @@ target-app/backend/kycpay.log
 Thumbs.db
 .vscode/
 .idea/
+.demo_pids.json
 make_git_commits.py
+_ref/

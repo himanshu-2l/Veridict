@@ -1,0 +1,22 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir \
+    fastapi uvicorn httpx pydantic pyyaml typer rich jinja2
+
+COPY rules /app/rules
+COPY engine /app/engine
+COPY prober /app/prober
+COPY fixer /app/fixer
+COPY reports /app/reports
+COPY cli /app/cli
+COPY target-app /app/target-app
+
+ENV DPDP_TARGET_PATH=/app/target-app
+ENV DPDP_PROBE_URL=http://target-app:8000
+ENV DPDP_REPORTS_DIR=/app/reports-output
+
+EXPOSE 8080
+
+CMD ["uvicorn", "engine.main:app", "--host", "0.0.0.0", "--port", "8080"]
