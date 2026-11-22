@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPDP Compliance Assessment Report — target-app</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #0f172a;
+            background-color: #f8fafc;
+        }
+        code, pre, .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        @media print {
+            body { background: white; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="p-6 md:p-12 max-w-6xl mx-auto">
+
+    <!-- Header Section -->
+    <header class="border-b border-slate-200 pb-6 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+            <div class="flex items-center gap-3">
+                <span class="inline-block w-3 h-3 rounded-full bg-indigo-600"></span>
+                <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase">DPDP-Proof Statutory Audit</span>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 mt-1">Compliance Assessment Report</h1>
+            <p class="text-sm text-slate-500 mt-1">
+                Target: <span class="font-mono font-medium text-slate-800">target-app</span> | 
+                Scanned at: <span class="font-mono text-slate-700">2026-11-22 21:12:18 UTC</span> | 
+                Audit duration: <span class="font-mono text-slate-700">2.75s</span>
+            </p>
+        </div>
+        <div class="flex items-center gap-4">
+            <button onclick="window.print()" class="no-print text-xs font-medium px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded transition shadow-sm">
+                Print / Save PDF
+            </button>
+        </div>
+    </header>
+
+    <!-- Score & Exposure Overview Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+        <!-- Grade Card -->
+        <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Compliance Grade</span>
+            <div class="flex items-baseline gap-3 mt-2">
+                <span class="text-4xl font-extrabold text-rose-600">
+                    Grade F
+                </span>
+                <span class="text-sm font-medium text-slate-500">Score 0/100</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">
+                Critical statutory vulnerabilities detected.
+            </p>
+        </div>
+
+        <!-- Total Violations -->
+        <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Violations</span>
+            <div class="text-4xl font-extrabold text-slate-900 mt-2 font-mono">29</div>
+            <div class="flex items-center gap-2 mt-2 text-xs font-mono">
+                <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 font-semibold">10 Crit</span>
+                <span class="px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 font-semibold">14 High</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 font-semibold">4 Med</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">1 Low</span>
+            </div>
+        </div>
+
+        <!-- Max Statutory Penalty Exposure -->
+        <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm md:col-span-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Statutory Penalty Exposure (DPDP Act Schedule)</span>
+            <div class="flex items-baseline gap-2 mt-2">
+                <span class="text-3xl font-extrabold font-mono text-rose-600">₹250 Crore</span>
+                <span class="text-xs font-medium text-slate-500">Maximum Single Statutory Cap</span>
+            </div>
+            <div class="mt-3 space-y-1">
+                
+                <div class="text-xs flex justify-between text-slate-600">
+                    <span>Tier 1: Major Security / Safeguard Breach (Up to ₹250 Cr)</span>
+                    <span class="font-mono font-medium">16 checks</span>
+                </div>
+                
+                <div class="text-xs flex justify-between text-slate-600">
+                    <span>Tier 2: Children Privacy / Breach Reporting (Up to ₹200 Cr)</span>
+                    <span class="font-mono font-medium">2 checks</span>
+                </div>
+                
+                <div class="text-xs flex justify-between text-slate-600">
+                    <span>Tier 3: Notice, Consent &amp; Rights Default (Up to ₹50 Cr)</span>
+                    <span class="font-mono font-medium">11 checks</span>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Data Bill of Materials (PBOM) -->
+    <section class="bg-white border border-slate-200 rounded-lg p-6 mb-8 shadow-sm">
+        <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center justify-between">
+            <span>Personal Data Bill of Materials (PBOM)</span>
+            <span class="text-xs font-normal text-slate-500 font-mono">6 Data Elements Identified</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+            <div>
+                <h3 class="font-semibold text-slate-700 mb-2 border-b border-slate-100 pb-1 uppercase tracking-wider">Identified PII Types</h3>
+                <ul class="space-y-1.5">
+                    
+                    <li class="p-2 bg-slate-50 rounded border border-slate-100">
+                        <div class="font-medium text-slate-900">Aadhaar Number <code class="text-[10px] text-indigo-600">IN_AADHAAR</code></div>
+                        <div class="text-slate-500 text-[11px] mt-0.5">Official Government Identifier (UIDAI)</div>
+                        <div class="font-mono text-[10px] text-slate-400 mt-1 truncate">backend/main.py, backend/models.py, backend/schema.sql, backend/seed_data.py, backend/services/ai_risk.py</div>
+                    </li>
+                    
+                    <li class="p-2 bg-slate-50 rounded border border-slate-100">
+                        <div class="font-medium text-slate-900">Permanent Account Number (PAN) <code class="text-[10px] text-indigo-600">IN_PAN</code></div>
+                        <div class="text-slate-500 text-[11px] mt-0.5">Financial &amp; Tax Identifier</div>
+                        <div class="font-mono text-[10px] text-slate-400 mt-1 truncate">backend/main.py, backend/models.py, backend/schema.sql, backend/seed_data.py, backend/services/ai_risk.py</div>
+                    </li>
+                    
+                    <li class="p-2 bg-slate-50 rounded border border-slate-100">
+                        <div class="font-medium text-slate-900">UPI Virtual Private Address (VPA) <code class="text-[10px] text-indigo-600">IN_UPI</code></div>
+                        <div class="text-slate-500 text-[11px] mt-0.5">Payment &amp; Banking Identifier</div>
+                        <div class="font-mono text-[10px] text-slate-400 mt-1 truncate">backend/models.py, backend/schema.sql, backend/seed_data.py</div>
+                    </li>
+                    
+                    <li class="p-2 bg-slate-50 rounded border border-slate-100">
+                        <div class="font-medium text-slate-900">Mobile Number <code class="text-[10px] text-indigo-600">IN_MOBILE</code></div>
+                        <div class="text-slate-500 text-[11px] mt-0.5">Direct Contact Identifier</div>
+                        <div class="font-mono text-[10px] text-slate-400 mt-1 truncate">backend/main.py, backend/services/ai_risk.py</div>
+                    </li>
+                    
+                    <li class="p-2 bg-slate-50 rounded border border-slate-100">
+                        <div class="font-medium text-slate-900">Date of Birth / Age <code class="text-[10px] text-indigo-600">IN_DOB</code></div>
+                        <div class="text-slate-500 text-[11px] mt-0.5">Special Category (Age Verification / Child Data)</div>
+                        <div class="font-mono text-[10px] text-slate-400 mt-1 truncate">backend/main.py</div>
+                    </li>
+                    
+                    <li class="p-2 bg-slate-50 rounded border border-slate-100">
+                        <div class="font-medium text-slate-900">Behavioral Analytics / Cookies <code class="text-[10px] text-indigo-600">BEHAVIORAL_TELEMETRY</code></div>
+                        <div class="text-slate-500 text-[11px] mt-0.5">Behavioral Telemetry</div>
+                        <div class="font-mono text-[10px] text-slate-400 mt-1 truncate">frontend/index.html</div>
+                    </li>
+                    
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-semibold text-slate-700 mb-2 border-b border-slate-100 pb-1 uppercase tracking-wider">Storage Sinks</h3>
+                <ul class="space-y-1.5">
+                    
+                    <li class="p-2 bg-slate-50 rounded border border-slate-100">
+                        <div class="font-medium text-slate-900">users (Primary Database Table)</div>
+                        <div class="flex items-center gap-2 mt-1 font-mono text-[10px]">
+                            <span class="text-rose-700 bg-rose-50 px-1 rounded">
+                                Plaintext
+                            </span>
+                            <span class="text-amber-700 bg-amber-50 px-1 rounded">
+                                No TTL
+                            </span>
+                        </div>
+                    </li>
+                    
+                    <li class="p-2 bg-slate-50 rounded border border-slate-100">
+                        <div class="font-medium text-slate-900">kycpay-user-documents (AWS S3 Bucket)</div>
+                        <div class="flex items-center gap-2 mt-1 font-mono text-[10px]">
+                            <span class="text-rose-700 bg-rose-50 px-1 rounded">
+                                Plaintext
+                            </span>
+                            <span class="text-amber-700 bg-amber-50 px-1 rounded">
+                                No TTL
+                            </span>
+                        </div>
+                    </li>
+                    
+                    <li class="p-2 bg-slate-50 rounded border border-slate-100">
+                        <div class="font-medium text-slate-900">/var/log/kycpay/app.log</div>
+                        <div class="flex items-center gap-2 mt-1 font-mono text-[10px]">
+                            <span class="text-rose-700 bg-rose-50 px-1 rounded">
+                                Plaintext
+                            </span>
+                            <span class="text-amber-700 bg-amber-50 px-1 rounded">
+                                No TTL
+                            </span>
+                        </div>
+                    </li>
+                    
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-semibold text-slate-700 mb-2 border-b border-slate-100 pb-1 uppercase tracking-wider">Outbound & AI Sinks</h3>
+                <ul class="space-y-1.5">
+                    
+                    <li class="p-2 bg-slate-50 rounded border border-slate-100">
+                        <div class="font-medium text-slate-900">Partner Verification Webhook</div>
+                        <div class="text-[10px] text-slate-500 font-mono">External FinTech Partner API</div>
+                        <div class="mt-1 font-mono text-[10px]">
+                            <span class="text-rose-700 bg-rose-50 px-1 rounded">
+                                No Consent Gate
+                            </span>
+                        </div>
+                    </li>
+                    
+                    <li class="p-2 bg-slate-50 rounded border border-slate-100">
+                        <div class="font-medium text-slate-900">External Analytics Provider</div>
+                        <div class="text-[10px] text-slate-500 font-mono">Client-Side Behavioral Tracker</div>
+                        <div class="mt-1 font-mono text-[10px]">
+                            <span class="text-rose-700 bg-rose-50 px-1 rounded">
+                                No Consent Gate
+                            </span>
+                        </div>
+                    </li>
+                    
+                    
+                    <li class="p-2 bg-slate-50 rounded border border-slate-100">
+                        <div class="font-medium text-slate-900">OpenAI Risk Engine (gpt-4o)</div>
+                        <div class="text-[10px] text-slate-500 font-mono">Third-Party Generative AI API (gpt-4o)</div>
+                        <div class="mt-1 font-mono text-[10px]">
+                            <span class="text-rose-700 bg-rose-50 px-1 rounded">
+                                Unredacted PII Sent
+                            </span>
+                        </div>
+                    </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Findings Table -->
+    <section class="bg-white border border-slate-200 rounded-lg p-6 mb-8 shadow-sm">
+        <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center justify-between">
+            <span>Statutory Findings & Remediation Inventory</span>
+            <span class="text-xs font-normal text-slate-500 font-mono">29 Violations Detailed</span>
+        </h2>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                    <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider font-semibold">
+                        <th class="py-2.5 px-3">Check ID</th>
+                        <th class="py-2.5 px-3">Severity</th>
+                        <th class="py-2.5 px-3">Statutory Ref</th>
+                        <th class="py-2.5 px-3">Violation & Evidence</th>
+                        <th class="py-2.5 px-3">Exposure</th>
+                        <th class="py-2.5 px-3">Remediation Guidance</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            CHD-001
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-rose-100 text-rose-800
+                                ">
+                                CRITICAL
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 9(1)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 10, Rule 11, Rule 12</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Under-18 user registered without verifiable parental consent (CHD-001: DPDP Act §9)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/main.py:125
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">VIOLATION CHD-001 &amp; CHD-002: Accepts date of birth for minor (&lt;18) without verifiable parental consent check.</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹200 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Add deterministic age gate: if age &lt; 18, return HTTP 403 requiring verifiable parental consent token. Implement the parental consent verification flow (OTP to parent&#39;s registered mobile, or DigiLocker-based verification).
+</p>
+                            
+                            <div class="mt-1 font-mono text-[10px] text-indigo-600 font-medium">
+                                Patch Available: PATCH-AGE-GATE
+                            </div>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            DISC-001
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-rose-100 text-rose-800
+                                ">
+                                CRITICAL
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(4), Section 8(5)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6(1)(a)</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Verhoeff-valid Aadhaar number detected in code/seed data (XXXX-XXXX-4152)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/seed_data.py:12
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">&#34;aadhaar&#34;: &#34;XXXX-XXXX-4152&#34;,</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Remove all hardcoded Aadhaar numbers. Use synthetic Verhoeff-valid test fixtures generated at runtime (never committed). Store real Aadhaar encrypted at rest.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            LOG-001
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-rose-100 text-rose-800
+                                ">
+                                CRITICAL
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(5)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6(1)(a), Rule 6(1)(c)</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Raw PII field logged to stdout/logger (LOG-001: DPDP Act §8)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/main.py:170
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">VIOLATION LOG-001 &amp; LOG-002: Logs plaintext Aadhaar, PAN, and Phone directly to stdout/logger.</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Replace all `logger.info(f&#34;...{payload.aadhaar}...&#34;)` with `logger.info(f&#34;...{mask_pii(payload.aadhaar)}...&#34;)`. Implement a central `mask_pii()` utility that truncates/hashes sensitive identifiers.
+</p>
+                            
+                            <div class="mt-1 font-mono text-[10px] text-indigo-600 font-medium">
+                                Patch Available: PATCH-LOG-MASK
+                            </div>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            LOG-002
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-rose-100 text-rose-800
+                                ">
+                                CRITICAL
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(5)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6(1)(a), Rule 6(1)(c)</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Full request payload logged (LOG-002: DPDP Act §8)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/main.py:170
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">VIOLATION LOG-001 &amp; LOG-002: Logs plaintext Aadhaar, PAN, and Phone directly to stdout/logger.</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Apply PATCH-LOG-MASK. After patching, re-run the KYC endpoint and confirm Aadhaar/PAN no longer appear in `docker logs` output.
+</p>
+                            
+                            <div class="mt-1 font-mono text-[10px] text-indigo-600 font-medium">
+                                Patch Available: PATCH-LOG-MASK
+                            </div>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            SEC-001
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-rose-100 text-rose-800
+                                ">
+                                CRITICAL
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(5)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6(1)(a)</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">PII field &#39;phone&#39; (IN_MOBILE) defined as plaintext without encryption</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/models.py:11
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">phone: str</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            SEC-001
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-rose-100 text-rose-800
+                                ">
+                                CRITICAL
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(5)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6(1)(a)</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Plaintext PII column &#39;phone&#39; (IN_MOBILE) stored without encryption in table &#39;users&#39;</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/schema.sql:9
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">dob DATE NOT NULL,</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            SEC-003
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-rose-100 text-rose-800
+                                ">
+                                CRITICAL
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(5)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6(1)(a)</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Hardcoded secret in environment/config file (SEC-003: DPDP Act §8)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                infra/.env:12
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">DB_PASSWORD=SuperSecretPiiPassword2026!</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Rotate all exposed credentials immediately. Remove from repository history (git filter-repo). Inject secrets via CI/CD environment variables or a secrets manager. Add pre-commit secret scanning hooks (Gitleaks).
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            SEC-005
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-rose-100 text-rose-800
+                                ">
+                                CRITICAL
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(5)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6(1)(b)</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">User KYC data endpoint lacks authentication (IDOR vulnerability) (SEC-005: DPDP Act §8)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/main.py:250
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">@app.get(&#34;/api/users/{user_id}&#34;)</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Add JWT/Bearer authentication to all PII routes. Enforce ownership check: the authenticated user may only access their own record. Use FastAPI Depends(get_current_user) + ownership assertion.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            SEC-008
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-rose-100 text-rose-800
+                                ">
+                                CRITICAL
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(5)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6(1)(a), Rule 6(1)(b)</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">S3 bucket ACL public-read: data publicly exposed (SEC-008: DPDP Act §8)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                infra/main.tf:10
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">acl    = &#34;public-read&#34;</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Set acl = &#34;private&#34;. Enable server_side_encryption_configuration with AES256 or aws:kms. Set block_public_acls, block_public_policy, ignore_public_acls, restrict_public_buckets all to true.
+</p>
+                            
+                            <div class="mt-1 font-mono text-[10px] text-indigo-600 font-medium">
+                                Patch Available: PATCH-TF-S3-LOCK
+                            </div>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            TP-002
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-rose-100 text-rose-800
+                                ">
+                                CRITICAL
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(1), Section 8(5)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6(1)(a)</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Raw Indian PII forwarded to third-party LLM API (TP-002: DPDP Act §8)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/services/ai_risk.py:11
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">VIOLATION TP-002: Passes raw user PII (Aadhaar, PAN, phone) directly into external LLM API without redaction.</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Wrap all outbound LLM calls with `redact_pii_before_llm(prompt)` using Presidio anonymization. Never pass raw Aadhaar/PAN/phone in prompt strings. Log redacted versions only.
+</p>
+                            
+                            <div class="mt-1 font-mono text-[10px] text-indigo-600 font-medium">
+                                Patch Available: PATCH-LLM-REDACT
+                            </div>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            BR-001
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-orange-100 text-orange-800
+                                ">
+                                HIGH
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(6)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 7</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Missing Data Breach Incident Response Runbook (Mandatory under DPDP Rules Rule 7)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                docs/ (missing runbook):1
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">No breach response procedure found. DPDP Rules 2025 Rule 7 requires 6-hour intimation to Data Protection Board.</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹200 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Add a breach_runbook.md documenting the 72-hour DPB notification procedure. Implement an automated alerting webhook (PagerDuty/SNS) triggered on anomalous PII access patterns. Include a Rule 7 breach notice template.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            CON-001
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-orange-100 text-orange-800
+                                ">
+                                HIGH
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 5, Section 6(1)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 3, Rule 4</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">PII shared with partner without consent check (CON-001: DPDP Act §6)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/main.py:17
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">PartnerSyncRequest,</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹50 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Inject a FastAPI dependency `require_active_consent(user_id, purpose)` on every route that collects or processes personal data. Reject with HTTP 403 if no valid consent record exists.
+</p>
+                            
+                            <div class="mt-1 font-mono text-[10px] text-indigo-600 font-medium">
+                                Patch Available: PATCH-CONSENT-GATE
+                            </div>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            CON-001
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-orange-100 text-orange-800
+                                ">
+                                HIGH
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 5, Section 6(1)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 3, Rule 4</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">PII shared with partner without consent check (CON-001: DPDP Act §6)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/models.py:39
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">class PartnerSyncRequest(BaseModel):</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹50 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Inject a FastAPI dependency `require_active_consent(user_id, purpose)` on every route that collects or processes personal data. Reject with HTTP 403 if no valid consent record exists.
+</p>
+                            
+                            <div class="mt-1 font-mono text-[10px] text-indigo-600 font-medium">
+                                Patch Available: PATCH-CONSENT-GATE
+                            </div>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            CON-006
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-orange-100 text-orange-800
+                                ">
+                                HIGH
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 6(1)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 3</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">&#39;Accept Only&#39; consent banner lacks an equal-prominence &#39;Reject&#39; option (Dark Pattern)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                frontend/index.html:124
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">&lt;button onclick=&#34;acceptAllCookies()&#34; class=&#34;bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded&#34;&gt;</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹50 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Add a &#39;Reject&#39; or &#39;Manage Preferences&#39; button with equivalent visual prominence to the &#39;Accept&#39; button. Record the rejection in consent_logs.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            DISC-002
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-orange-100 text-orange-800
+                                ">
+                                HIGH
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(5)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6(1)(a)</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Permanent Account Number (PAN) detected in code/seed data (ABCPE****F)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/seed_data.py:14
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">&#34;pan&#34;: &#34;ABCPE****F&#34;,</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Remove hardcoded PANs from source code. Use environment variables or secrets manager. Mask PAN as ABCDE****F in any logs or API responses.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            DISC-003
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-orange-100 text-orange-800
+                                ">
+                                HIGH
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(5)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6(1)(a)</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">UPI Virtual Private Address (VPA) detected in code/seed data (ra****@okaxis)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/seed_data.py:16
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">&#34;upi_id&#34;: &#34;ra****@okaxis&#34;,</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Remove UPI/GSTIN/IFSC from code and test fixtures. Use Presidio masking in all API responses referencing these identifiers.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            LOG-003
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-orange-100 text-orange-800
+                                ">
+                                HIGH
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">DPDP Act §8</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6(1)(e), Rule 8(3)</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Log rotation set to 7 days (&lt; 365 required by DPDP Rules Rule 8)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                infra/logrotate.conf:6
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">rotate 7</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Change logrotate.conf `rotate 7` to `rotate 365`. Set Terraform CloudWatch log group retention_in_days to 365. Compress old logs and ship to cold storage for cost-effective long-term retention.
+</p>
+                            
+                            <div class="mt-1 font-mono text-[10px] text-indigo-600 font-medium">
+                                Patch Available: PATCH-LOG-RETENTION
+                            </div>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            RET-002
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-orange-100 text-orange-800
+                                ">
+                                HIGH
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(7), Section 12(3)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 8</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">User deletion performs soft-delete only; PII retained in database (RET-002: DPDP Act §8)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/main.py:287
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">VIOLATION RET-002: Soft delete only — sets is_deleted = 1 but leaves raw PII intact in database.</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹50 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Implement cryptographic shredding: NULL out all PII columns (or encrypt with a discarded key) before setting is_deleted=True. Add a hard-delete path for DSAR erasure requests that removes the row entirely.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            SEC-006
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-orange-100 text-orange-800
+                                ">
+                                HIGH
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(4), Section 8(5)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6(1)(a)</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">API response returns raw unmasked Aadhaar and PAN (SEC-006: DPDP Act §8)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/main.py:203
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">cursor.execute(&#34;SELECT * FROM users WHERE id = ?&#34;, (payload.user_id,))</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Define explicit Pydantic response models with only required fields. Mask sensitive identifiers (Aadhaar -&gt; XXXX-XXXX-9012, PAN -&gt; ABCDE****F) in all API responses. Never use `SELECT *` in ORM queries.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            SEC-007
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-orange-100 text-orange-800
+                                ">
+                                HIGH
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(5)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6(1)(b)</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Dockerfile USER root: container runs as root (SEC-007)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                infra/Dockerfile:7
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">USER root</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Add `USER appuser` after package installation in Dockerfile. Create a non-root system user. Bind database to 127.0.0.1 not 0.0.0.0. Remove DEBUG=True from production environment.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            SEC-009
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-orange-100 text-orange-800
+                                ">
+                                HIGH
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(5)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">DEBUG mode enabled in production environment (SEC-009: DPDP Act §8)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                infra/.env:5
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">DEBUG=True</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Set DEBUG=False in production. Add a generic error handler that logs details internally but returns only a sanitized error ID to clients. Remove inline exception details from API responses.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            SEC-009
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-orange-100 text-orange-800
+                                ">
+                                HIGH
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(5)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 6</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">DEBUG mode enabled in production environment (SEC-009: DPDP Act §8)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                infra/Dockerfile:10
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">ENV DEBUG=True</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹250 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Set DEBUG=False in production. Add a generic error handler that logs details internally but returns only a sanitized error ID to clients. Remove inline exception details from API responses.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            TP-001
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-orange-100 text-orange-800
+                                ">
+                                HIGH
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 6(1), Section 8(1)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 3</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Third-party tracking beacon (Segment / Custom Analytics) triggered unconditionally without prior consent</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                frontend/index.html:21
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">analytics.track(&#34;page_view&#34;, { url: window.location.href, referrer: document.referrer });</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹50 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Initialize analytics SDKs only after user consent is recorded. Gate all analytics.track() / gtag() / fbq() calls behind a consent check wrapper. Load third-party scripts dynamically post-consent only.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            TP-004
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-orange-100 text-orange-800
+                                ">
+                                HIGH
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 6, Section 8(2)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 3</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Aadhaar shared in outbound payload without consent check (TP-004: DPDP Act §6)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/main.py:216
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">&#34;aadhaar&#34;: user[&#34;aadhaar&#34;],  # VIOLATION TP-004: Unminimized sensitive PII transfer</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹50 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Add a consent gate to the partner sync route. Only transmit the minimum necessary fields. Mask Aadhaar/PAN in partner payloads. Log the data transfer with purpose and recipient for audit.
+</p>
+                            
+                            <div class="mt-1 font-mono text-[10px] text-indigo-600 font-medium">
+                                Patch Available: PATCH-CONSENT-GATE
+                            </div>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            CON-007
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-amber-100 text-amber-800
+                                ">
+                                MEDIUM
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 5, Section 8(9)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 3, Rule 9</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Privacy notice / consent interface omits mandatory Grievance Officer / DPO contact details</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                frontend/index.html:114
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">&lt;!-- VIOLATION CON-006 &amp; CON-007: Dark Pattern Accept-Only Consent Banner without Reject Option &amp; Missing DPO Contact --&gt;</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹50 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Update privacy notice to list each data type (Aadhaar, PAN, UPI, phone, email), purpose, retention period, withdrawal link, and Grievance Officer email/phone with response timelines.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            RET-001
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-amber-100 text-amber-800
+                                ">
+                                MEDIUM
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(7)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 8</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Data model stores PII but lacks retention TTL / automated expiry specification</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/models.py:19
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap"># VIOLATION RET-001: Missing retention TTL column (e.g. data_retention_expiry_date) or cleanup policy</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹50 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Add a `data_retention_expires_at TIMESTAMPTZ` column. Create a scheduled database job (pg_cron or Celery beat) that hard-deletes expired records and logs the deletion to an audit table.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            RET-001
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-amber-100 text-amber-800
+                                ">
+                                MEDIUM
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(7)</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 8</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Table &#39;users&#39; stores PII but lacks retention TTL or expiry column</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/schema.sql:4
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">CREATE TABLE users (contains 4 PII columns, no retention_ttl)</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹50 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Add a `data_retention_expires_at TIMESTAMPTZ` column. Create a scheduled database job (pg_cron or Celery beat) that hard-deletes expired records and logs the deletion to an audit table.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            TP-003
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-amber-100 text-amber-800
+                                ">
+                                MEDIUM
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 16</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 15</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Infrastructure outside India: data localisation risk (TP-003: DPDP Act §16)</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                infra/main.tf:4
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">region = &#34;us-east-1&#34;</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹50 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Change Terraform provider region to ap-south-1 (Mumbai) or ap-south-2 (Hyderabad). Update S3 bucket region. Add data residency policy tag to all resources storing personal data.
+</p>
+                            
+                            <div class="mt-1 font-mono text-[10px] text-indigo-600 font-medium">
+                                Patch Available: PATCH-TF-S3-LOCK
+                            </div>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap align-top">
+                            RGT-001
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px]
+                                bg-slate-100 text-slate-700">
+                                LOW
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap align-top">
+                            <div class="font-medium text-slate-900">Section 8(9), Section 11, Section 13</div>
+                            <div class="text-slate-500 text-[10px] font-mono">Rule 9</div>
+                        </td>
+                        <td class="py-3 px-3 max-w-sm align-top">
+                            <div class="font-medium text-slate-900">Missing Data Principal Rights endpoint for personal data summary / access</div>
+                            <div class="font-mono text-slate-500 text-[11px] mt-1">
+                                backend/main.py:1
+                            </div>
+                            
+                            <pre class="bg-slate-900 text-slate-100 p-2 rounded text-[10px] font-mono mt-1.5 overflow-x-auto whitespace-pre-wrap">No GET /api/users/{id}/summary or data export endpoint implemented (DPDP Act §11 Right to Information).</pre>
+                            
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-rose-600 font-medium align-top">
+                            Up to ₹50 crore
+                        </td>
+                        <td class="py-3 px-3 max-w-xs text-slate-600 align-top">
+                            <p>Add GET /api/user/data-summary endpoint returning all personal data categories held, purpose, and retention period. Publish Grievance Officer name, email, and 30-day response SLA in privacy notice and API /api/privacy endpoint.
+</p>
+                            
+                        </td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Statutory Legal Disclaimer Footer -->
+    <footer class="border-t border-slate-200 pt-6 mt-8 text-center text-xs text-slate-500 space-y-2">
+        <p class="font-medium text-slate-700">
+            Automated technical compliance assessment aligned to DPDP Act, 2023 & DPDP Rules, 2025. Indicates engineering risk bands, not formal legal counsel.
+        </p>
+        <p class="font-mono text-[11px] text-slate-400">
+            DPDP-Proof &bull; 100% Deterministic Engine &bull; Zero External AI in Assessment Decisions &bull; Offline Ready
+        </p>
+    </footer>
+
+</body>
+</html>

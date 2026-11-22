@@ -1,0 +1,136 @@
+{
+  "data_elements": [
+    {
+      "name": "Aadhaar Number",
+      "pii_type": "IN_AADHAAR",
+      "locations": [
+        "backend/main.py",
+        "backend/models.py",
+        "backend/schema.sql",
+        "backend/seed_data.py",
+        "backend/services/ai_risk.py"
+      ],
+      "dpdp_category": "Official Government Identifier (UIDAI)"
+    },
+    {
+      "name": "Permanent Account Number (PAN)",
+      "pii_type": "IN_PAN",
+      "locations": [
+        "backend/main.py",
+        "backend/models.py",
+        "backend/schema.sql",
+        "backend/seed_data.py",
+        "backend/services/ai_risk.py"
+      ],
+      "dpdp_category": "Financial & Tax Identifier"
+    },
+    {
+      "name": "UPI Virtual Private Address (VPA)",
+      "pii_type": "IN_UPI",
+      "locations": [
+        "backend/models.py",
+        "backend/schema.sql",
+        "backend/seed_data.py"
+      ],
+      "dpdp_category": "Payment & Banking Identifier"
+    },
+    {
+      "name": "Mobile Number",
+      "pii_type": "IN_MOBILE",
+      "locations": [
+        "backend/main.py",
+        "backend/services/ai_risk.py"
+      ],
+      "dpdp_category": "Direct Contact Identifier"
+    },
+    {
+      "name": "Date of Birth / Age",
+      "pii_type": "IN_DOB",
+      "locations": [
+        "backend/main.py"
+      ],
+      "dpdp_category": "Special Category (Age Verification / Child Data)"
+    },
+    {
+      "name": "Behavioral Analytics / Cookies",
+      "pii_type": "BEHAVIORAL_TELEMETRY",
+      "locations": [
+        "frontend/index.html"
+      ],
+      "dpdp_category": "Behavioral Telemetry"
+    }
+  ],
+  "storage_sinks": [
+    {
+      "name": "users (Primary Database Table)",
+      "sink_type": "Relational Database (SQLite/PostgreSQL)",
+      "location": "backend/schema.sql, backend/models.py",
+      "encrypted": false,
+      "has_ttl": false,
+      "pii_types": [
+        "IN_AADHAAR",
+        "IN_PAN",
+        "IN_UPI",
+        "IN_MOBILE",
+        "IN_DOB"
+      ]
+    },
+    {
+      "name": "kycpay-user-documents (AWS S3 Bucket)",
+      "sink_type": "Cloud Object Storage (AWS S3)",
+      "location": "infra/main.tf",
+      "encrypted": false,
+      "has_ttl": false,
+      "pii_types": [
+        "IDENTITY_DOCUMENTS"
+      ]
+    },
+    {
+      "name": "/var/log/kycpay/app.log",
+      "sink_type": "Application Log File",
+      "location": "infra/logrotate.conf",
+      "encrypted": false,
+      "has_ttl": false,
+      "pii_types": [
+        "IN_AADHAAR",
+        "IN_PAN",
+        "IN_MOBILE"
+      ]
+    }
+  ],
+  "third_party_sinks": [
+    {
+      "name": "Partner Verification Webhook",
+      "service_type": "External FinTech Partner API",
+      "endpoint": "https://partner.fintech-api.internal/v1/kyc/sync",
+      "consent_gated": false,
+      "pii_types": [
+        "IN_AADHAAR",
+        "IN_PAN",
+        "IN_MOBILE"
+      ]
+    },
+    {
+      "name": "External Analytics Provider",
+      "service_type": "Client-Side Behavioral Tracker",
+      "endpoint": "https://analytics.track.provider/collect",
+      "consent_gated": false,
+      "pii_types": [
+        "BEHAVIORAL_TELEMETRY"
+      ]
+    }
+  ],
+  "ai_sinks": [
+    {
+      "name": "OpenAI Risk Engine (gpt-4o)",
+      "service_type": "Third-Party Generative AI API",
+      "model": "gpt-4o",
+      "redacted": false,
+      "pii_types": [
+        "IN_AADHAAR",
+        "IN_PAN",
+        "IN_MOBILE"
+      ]
+    }
+  ]
+}

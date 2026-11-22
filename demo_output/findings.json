@@ -1,0 +1,2163 @@
+{
+  "scan_id": "scan_20261122_214135",
+  "target_name": "target-app",
+  "target_path": "C:\\Users\\pintu\\Downloads\\Veridict\\target-app",
+  "timestamp": "2026-11-22T21:41:35.699754",
+  "duration_seconds": 0.16,
+  "compliance_score": 0,
+  "grade": "F",
+  "summary": {
+    "total_findings": 36,
+    "critical": 16,
+    "high": 15,
+    "medium": 4,
+    "low": 1,
+    "max_statutory_exposure_inr_crore": 250,
+    "exposure_by_band": [
+      {
+        "band": "Tier 1: Major Security / Safeguard Breach (Up to ₹250 Cr)",
+        "max_crore": 250,
+        "findings_count": 24
+      },
+      {
+        "band": "Tier 2: Children Privacy / Breach Reporting (Up to ₹200 Cr)",
+        "max_crore": 200,
+        "findings_count": 2
+      },
+      {
+        "band": "Tier 3: Notice, Consent & Rights Default (Up to ₹50 Cr)",
+        "max_crore": 50,
+        "findings_count": 10
+      }
+    ]
+  },
+  "pbom": {
+    "data_elements": [
+      {
+        "name": "Aadhaar Number",
+        "pii_type": "IN_AADHAAR",
+        "locations": [
+          "backend/main.py",
+          "backend/models.py",
+          "backend/schema.sql",
+          "backend/seed_data.py",
+          "backend/services/ai_risk.py"
+        ],
+        "dpdp_category": "Official Government Identifier (UIDAI)"
+      },
+      {
+        "name": "Permanent Account Number (PAN)",
+        "pii_type": "IN_PAN",
+        "locations": [
+          "backend/main.py",
+          "backend/models.py",
+          "backend/schema.sql",
+          "backend/seed_data.py",
+          "backend/services/ai_risk.py"
+        ],
+        "dpdp_category": "Financial & Tax Identifier"
+      },
+      {
+        "name": "UPI Virtual Private Address (VPA)",
+        "pii_type": "IN_UPI",
+        "locations": [
+          "backend/models.py",
+          "backend/schema.sql",
+          "backend/seed_data.py"
+        ],
+        "dpdp_category": "Payment & Banking Identifier"
+      },
+      {
+        "name": "Mobile Number",
+        "pii_type": "IN_MOBILE",
+        "locations": [
+          "backend/main.py",
+          "backend/services/ai_risk.py"
+        ],
+        "dpdp_category": "Direct Contact Identifier"
+      },
+      {
+        "name": "Date of Birth / Age",
+        "pii_type": "IN_DOB",
+        "locations": [
+          "backend/main.py"
+        ],
+        "dpdp_category": "Special Category (Age Verification / Child Data)"
+      },
+      {
+        "name": "Behavioral Analytics / Cookies",
+        "pii_type": "BEHAVIORAL_TELEMETRY",
+        "locations": [
+          "frontend/index.html"
+        ],
+        "dpdp_category": "Behavioral Telemetry"
+      }
+    ],
+    "storage_sinks": [
+      {
+        "name": "users (Primary Database Table)",
+        "sink_type": "Relational Database (SQLite/PostgreSQL)",
+        "location": "backend/schema.sql, backend/models.py",
+        "encrypted": false,
+        "has_ttl": false,
+        "pii_types": [
+          "IN_AADHAAR",
+          "IN_PAN",
+          "IN_UPI",
+          "IN_MOBILE",
+          "IN_DOB"
+        ]
+      },
+      {
+        "name": "kycpay-user-documents (AWS S3 Bucket)",
+        "sink_type": "Cloud Object Storage (AWS S3)",
+        "location": "infra/main.tf",
+        "encrypted": false,
+        "has_ttl": false,
+        "pii_types": [
+          "IDENTITY_DOCUMENTS"
+        ]
+      },
+      {
+        "name": "/var/log/kycpay/app.log",
+        "sink_type": "Application Log File",
+        "location": "infra/logrotate.conf",
+        "encrypted": false,
+        "has_ttl": false,
+        "pii_types": [
+          "IN_AADHAAR",
+          "IN_PAN",
+          "IN_MOBILE"
+        ]
+      }
+    ],
+    "third_party_sinks": [
+      {
+        "name": "Partner Verification Webhook",
+        "service_type": "External FinTech Partner API",
+        "endpoint": "https://partner.fintech-api.internal/v1/kyc/sync",
+        "consent_gated": false,
+        "pii_types": [
+          "IN_AADHAAR",
+          "IN_PAN",
+          "IN_MOBILE"
+        ]
+      },
+      {
+        "name": "External Analytics Provider",
+        "service_type": "Client-Side Behavioral Tracker",
+        "endpoint": "https://analytics.track.provider/collect",
+        "consent_gated": false,
+        "pii_types": [
+          "BEHAVIORAL_TELEMETRY"
+        ]
+      }
+    ],
+    "ai_sinks": [
+      {
+        "name": "OpenAI Risk Engine (gpt-4o)",
+        "service_type": "Third-Party Generative AI API",
+        "model": "gpt-4o",
+        "redacted": false,
+        "pii_types": [
+          "IN_AADHAAR",
+          "IN_PAN",
+          "IN_MOBILE"
+        ]
+      }
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "src_user",
+        "label": "User / Browser Client",
+        "node_type": "source",
+        "pii_types": [
+          "IN_AADHAAR",
+          "IN_PAN",
+          "IN_UPI",
+          "IN_MOBILE",
+          "IN_DOB"
+        ],
+        "finding_ids": [
+          "F-AE5440",
+          "F-3C8F13",
+          "F-BC3617"
+        ],
+        "metadata": {
+          "file": "frontend/index.html",
+          "column": 0
+        }
+      },
+      {
+        "id": "src_seed",
+        "label": "Seed / Code Fixtures",
+        "node_type": "source",
+        "pii_types": [
+          "IN_AADHAAR",
+          "IN_PAN",
+          "IN_UPI"
+        ],
+        "finding_ids": [
+          "F-77FEE6",
+          "F-52E818",
+          "F-9A1A18",
+          "F-B22DE7",
+          "F-C9D9E7"
+        ],
+        "metadata": {
+          "file": "backend/seed_data.py",
+          "column": 0
+        }
+      },
+      {
+        "id": "elem_aadhaar",
+        "label": "Aadhaar (UIDAI)",
+        "node_type": "data_element",
+        "pii_types": [
+          "IN_AADHAAR"
+        ],
+        "finding_ids": [
+          "F-77FEE6",
+          "F-73A7D7",
+          "F-E4B924",
+          "F-603AE6",
+          "F-6E6FE5",
+          "F-CB7840",
+          "F-E9F0A8",
+          "F-CDD58A",
+          "F-8F57B6",
+          "F-12A11C",
+          "F-66B2FC",
+          "F-6B1338"
+        ],
+        "metadata": {
+          "classification": "Government ID",
+          "column": 1
+        }
+      },
+      {
+        "id": "elem_pan",
+        "label": "PAN & Tax ID",
+        "node_type": "data_element",
+        "pii_types": [
+          "IN_PAN"
+        ],
+        "finding_ids": [
+          "F-73A7D7",
+          "F-E4B924",
+          "F-603AE6",
+          "F-6E6FE5",
+          "F-CB7840",
+          "F-E9F0A8",
+          "F-CDD58A",
+          "F-8F57B6",
+          "F-12A11C",
+          "F-66B2FC",
+          "F-52E818",
+          "F-9A1A18"
+        ],
+        "metadata": {
+          "classification": "Financial ID",
+          "column": 1
+        }
+      },
+      {
+        "id": "elem_upi",
+        "label": "UPI VPA & Mobile",
+        "node_type": "data_element",
+        "pii_types": [
+          "IN_UPI",
+          "IN_MOBILE"
+        ],
+        "finding_ids": [
+          "F-E4B924",
+          "F-603AE6",
+          "F-6E6FE5",
+          "F-CB7840",
+          "F-E9F0A8",
+          "F-CDD58A",
+          "F-8F57B6",
+          "F-12A11C",
+          "F-B22DE7",
+          "F-C9D9E7"
+        ],
+        "metadata": {
+          "classification": "Payment & Contact",
+          "column": 1
+        }
+      },
+      {
+        "id": "elem_dob",
+        "label": "Date of Birth (Age)",
+        "node_type": "data_element",
+        "pii_types": [
+          "IN_DOB"
+        ],
+        "finding_ids": [
+          "F-25A092"
+        ],
+        "metadata": {
+          "classification": "Minor Gating Field",
+          "column": 1
+        }
+      },
+      {
+        "id": "srv_auth",
+        "label": "Auth / Registration Service",
+        "node_type": "service",
+        "pii_types": [
+          "IN_DOB",
+          "IN_MOBILE"
+        ],
+        "finding_ids": [
+          "F-25A092"
+        ],
+        "metadata": {
+          "endpoint": "POST /api/auth/register"
+        }
+      },
+      {
+        "id": "srv_kyc",
+        "label": "KYC Verification Service",
+        "node_type": "service",
+        "pii_types": [
+          "IN_AADHAAR",
+          "IN_PAN"
+        ],
+        "finding_ids": [
+          "F-73A7D7",
+          "F-4E7EF2"
+        ],
+        "metadata": {
+          "endpoint": "POST /api/kyc/verify"
+        }
+      },
+      {
+        "id": "srv_user_api",
+        "label": "User Management API",
+        "node_type": "service",
+        "pii_types": [
+          "IN_AADHAAR",
+          "IN_PAN",
+          "IN_UPI"
+        ],
+        "finding_ids": [
+          "F-9D3A7F",
+          "F-F890E6",
+          "F-01051E"
+        ],
+        "metadata": {
+          "endpoint": "GET /api/users/{id}"
+        }
+      },
+      {
+        "id": "srv_ai_risk",
+        "label": "AI Risk Assessment Service",
+        "node_type": "service",
+        "pii_types": [
+          "IN_AADHAAR",
+          "IN_PAN"
+        ],
+        "finding_ids": [
+          "F-66B2FC"
+        ],
+        "metadata": {
+          "file": "backend/services/ai_risk.py"
+        }
+      },
+      {
+        "id": "sink_db",
+        "label": "Primary Database (SQLite)",
+        "node_type": "sink",
+        "pii_types": [
+          "IN_AADHAAR",
+          "IN_PAN",
+          "IN_UPI"
+        ],
+        "finding_ids": [
+          "F-E4B924",
+          "F-603AE6",
+          "F-6E6FE5",
+          "F-CB7840",
+          "F-E9F0A8",
+          "F-CDD58A",
+          "F-8F57B6",
+          "F-12A11C",
+          "F-986D56",
+          "F-16EFBA"
+        ],
+        "metadata": {
+          "file": "backend/schema.sql"
+        }
+      },
+      {
+        "id": "sink_logs",
+        "label": "Application Logs",
+        "node_type": "sink",
+        "pii_types": [
+          "IN_AADHAAR",
+          "IN_PAN",
+          "IN_MOBILE"
+        ],
+        "finding_ids": [
+          "F-73A7D7",
+          "F-015F5C"
+        ],
+        "metadata": {
+          "file": "infra/logrotate.conf"
+        }
+      },
+      {
+        "id": "sink_s3",
+        "label": "AWS S3 Document Bucket",
+        "node_type": "sink",
+        "pii_types": [
+          "IDENTITY_DOCUMENTS"
+        ],
+        "finding_ids": [
+          "F-D78D90",
+          "F-BF7710"
+        ],
+        "metadata": {
+          "file": "infra/main.tf"
+        }
+      },
+      {
+        "id": "sink_partner",
+        "label": "Partner FinTech Webhook",
+        "node_type": "sink",
+        "pii_types": [
+          "IN_AADHAAR",
+          "IN_PAN"
+        ],
+        "finding_ids": [
+          "F-FB60D4",
+          "F-6B1338"
+        ],
+        "metadata": {
+          "endpoint": "POST /api/partner-sync"
+        }
+      },
+      {
+        "id": "sink_openai",
+        "label": "OpenAI API (Cloud LLM)",
+        "node_type": "sink",
+        "pii_types": [
+          "IN_AADHAAR",
+          "IN_PAN"
+        ],
+        "finding_ids": [
+          "F-66B2FC"
+        ],
+        "metadata": {
+          "destination": "api.openai.com"
+        }
+      },
+      {
+        "id": "sink_analytics",
+        "label": "Third-Party Analytics SDK",
+        "node_type": "sink",
+        "pii_types": [
+          "BEHAVIORAL_TELEMETRY"
+        ],
+        "finding_ids": [
+          "F-3C8F13"
+        ],
+        "metadata": {
+          "file": "frontend/index.html"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_user_dob",
+        "source": "src_user",
+        "target": "elem_dob",
+        "label": "Collect DOB",
+        "compliant": false,
+        "finding_id": "F-AE5440",
+        "act_section": "Section 6"
+      },
+      {
+        "id": "e_user_aadhaar",
+        "source": "src_user",
+        "target": "elem_aadhaar",
+        "label": "Collect Aadhaar",
+        "compliant": true,
+        "finding_id": null,
+        "act_section": null
+      },
+      {
+        "id": "e_user_pan",
+        "source": "src_user",
+        "target": "elem_pan",
+        "label": "Collect PAN",
+        "compliant": true,
+        "finding_id": null,
+        "act_section": null
+      },
+      {
+        "id": "e_seed_aadhaar",
+        "source": "src_seed",
+        "target": "elem_aadhaar",
+        "label": "Hardcoded Aadhaar Fixture",
+        "compliant": false,
+        "finding_id": "F-77FEE6",
+        "act_section": "Section 8(5)"
+      },
+      {
+        "id": "e_dob_auth",
+        "source": "elem_dob",
+        "target": "srv_auth",
+        "label": "Register Minor Without Consent",
+        "compliant": false,
+        "finding_id": "F-25A092",
+        "act_section": "Section 9(1)"
+      },
+      {
+        "id": "e_aadhaar_kyc",
+        "source": "elem_aadhaar",
+        "target": "srv_kyc",
+        "label": "KYC Verification",
+        "compliant": true,
+        "finding_id": null,
+        "act_section": null
+      },
+      {
+        "id": "e_pan_kyc",
+        "source": "elem_pan",
+        "target": "srv_kyc",
+        "label": "PAN Verification",
+        "compliant": true,
+        "finding_id": null,
+        "act_section": null
+      },
+      {
+        "id": "e_aadhaar_user_api",
+        "source": "elem_aadhaar",
+        "target": "srv_user_api",
+        "label": "Expose via IDOR Lookup",
+        "compliant": false,
+        "finding_id": "F-9D3A7F",
+        "act_section": "Section 8(5)"
+      },
+      {
+        "id": "e_user_analytics",
+        "source": "src_user",
+        "target": "sink_analytics",
+        "label": "Unconditional Beacon",
+        "compliant": false,
+        "finding_id": "F-3C8F13",
+        "act_section": "Section 4"
+      },
+      {
+        "id": "e_kyc_logs",
+        "source": "srv_kyc",
+        "target": "sink_logs",
+        "label": "Raw PII Logger.info()",
+        "compliant": false,
+        "finding_id": "F-73A7D7",
+        "act_section": "Section 8(5)"
+      },
+      {
+        "id": "e_kyc_db",
+        "source": "srv_kyc",
+        "target": "sink_db",
+        "label": "Store Plaintext PII",
+        "compliant": false,
+        "finding_id": "F-12A11C",
+        "act_section": "Section 8(5)"
+      },
+      {
+        "id": "e_kyc_ai",
+        "source": "srv_kyc",
+        "target": "srv_ai_risk",
+        "label": "Forward PII to AI Risk",
+        "compliant": false,
+        "finding_id": "F-66B2FC",
+        "act_section": "Section 8(5)"
+      },
+      {
+        "id": "e_ai_openai",
+        "source": "srv_ai_risk",
+        "target": "sink_openai",
+        "label": "ChatCompletions (Raw PII)",
+        "compliant": false,
+        "finding_id": "F-66B2FC",
+        "act_section": "Section 8(5)"
+      },
+      {
+        "id": "e_user_partner",
+        "source": "srv_user_api",
+        "target": "sink_partner",
+        "label": "Unguarded Sync (No Consent)",
+        "compliant": false,
+        "finding_id": "F-FB60D4",
+        "act_section": "Section 6"
+      },
+      {
+        "id": "e_srv_s3",
+        "source": "srv_kyc",
+        "target": "sink_s3",
+        "label": "Upload Doc (Public Read)",
+        "compliant": false,
+        "finding_id": "F-D78D90",
+        "act_section": "Section 8(5)"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F-25A092",
+      "check_id": "CHD-001",
+      "title": "Under-18 user registered without verifiable parental consent (CHD-001: DPDP Act §9)",
+      "category": "children",
+      "layer": "static/code",
+      "source_engine": "static_code",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 9(1): Section 9(1) prohibits processing children's data without verifiable parental consent. Accepting DOB without an age gate or parental consent flow is a direct statutory violation.\n. Statutory exposure band: Up to ₹200 crore.",
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 125,
+        "snippet": "VIOLATION CHD-001 & CHD-002: Accepts date of birth for minor (<18) without verifiable parental consent check.",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 9(1)",
+        "rule_ref": "Rule 10, Rule 11, Rule 12",
+        "obligation": "Section 9(1) prohibits processing children's data without verifiable parental consent. Accepting DOB without an age gate or parental consent flow is a direct statutory violation.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 200,
+        "penalty_band": "Up to ₹200 crore"
+      },
+      "remediation": {
+        "summary": "Add deterministic age gate: if age < 18, return HTTP 403 requiring verifiable parental consent token. Implement the parental consent verification flow (OTP to parent's registered mobile, or DigiLocker-based verification).\n",
+        "patch_available": true,
+        "patch_id": "PATCH-AGE-GATE",
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-77FEE6",
+      "check_id": "DISC-001",
+      "title": "Verhoeff-valid Aadhaar number detected in code/seed data (XXXX-XXXX-4152)",
+      "category": "Data Discovery & Inventory",
+      "layer": "static/code",
+      "source_engine": "static_code",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 8(4), Section 8(5): Data Fiduciary must protect personal data including sensitive identifiers from unnecessary disclosure. Hardcoded Aadhaar in source or test fixtures constitutes unprotected exposure of government-issued biometric linkage IDs.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/seed_data.py",
+        "line": 12,
+        "snippet": "\"aadhaar\": \"XXXX-XXXX-4152\",",
+        "data_types": [
+          "IN_AADHAAR"
+        ],
+        "masked_sample": "XXXX-XXXX-4152"
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(4), Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "Data Fiduciary must protect personal data including sensitive identifiers from unnecessary disclosure. Hardcoded Aadhaar in source or test fixtures constitutes unprotected exposure of government-issued biometric linkage IDs.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Remove all hardcoded Aadhaar numbers. Use synthetic Verhoeff-valid test fixtures generated at runtime (never committed). Store real Aadhaar encrypted at rest.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-73A7D7",
+      "check_id": "LOG-001",
+      "title": "Raw PII field logged to stdout/logger (LOG-001: DPDP Act §8)",
+      "category": "logging",
+      "layer": "static/code",
+      "source_engine": "static_code",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 8(5): Rule 6(1)(a) and (c) require masking/obfuscation of personal data before storage in logs. Passing raw Aadhaar, PAN, or phone to logger.info, print(), or console.log directly violates this obligation.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 170,
+        "snippet": "VIOLATION LOG-001 & LOG-002: Logs plaintext Aadhaar, PAN, and Phone directly to stdout/logger.",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a), Rule 6(1)(c)",
+        "obligation": "Rule 6(1)(a) and (c) require masking/obfuscation of personal data before storage in logs. Passing raw Aadhaar, PAN, or phone to logger.info, print(), or console.log directly violates this obligation.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Replace all `logger.info(f\"...{payload.aadhaar}...\")` with `logger.info(f\"...{mask_pii(payload.aadhaar)}...\")`. Implement a central `mask_pii()` utility that truncates/hashes sensitive identifiers.\n",
+        "patch_available": true,
+        "patch_id": "PATCH-LOG-MASK",
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-4E7EF2",
+      "check_id": "LOG-002",
+      "title": "Full request payload logged (LOG-002: DPDP Act §8)",
+      "category": "logging",
+      "layer": "dynamic/log",
+      "source_engine": "static_code",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 8(5): Runtime log inspection proving unmasked PII in container stdout is irrefutable evidence of a live logging safeguard violation.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 222,
+        "snippet": "logger.info(f\"Simulating webhook dispatch to partner '{payload.partner_id}' with user PII payload.\")",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a), Rule 6(1)(c)",
+        "obligation": "Runtime log inspection proving unmasked PII in container stdout is irrefutable evidence of a live logging safeguard violation.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Apply PATCH-LOG-MASK. After patching, re-run the KYC endpoint and confirm Aadhaar/PAN no longer appear in `docker logs` output.\n",
+        "patch_available": true,
+        "patch_id": "PATCH-LOG-MASK",
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-E4B924",
+      "check_id": "SEC-001",
+      "title": "PII field 'phone' (IN_MOBILE) defined as plaintext without encryption",
+      "category": "Security Safeguards",
+      "layer": "config/schema",
+      "source_engine": "schema_parser",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 8(5): Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/models.py",
+        "line": 11,
+        "snippet": "phone: str",
+        "data_types": [
+          "IN_MOBILE"
+        ],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-603AE6",
+      "check_id": "SEC-001",
+      "title": "PII field 'aadhaar' (IN_AADHAAR) defined as plaintext without encryption",
+      "category": "Security Safeguards",
+      "layer": "config/schema",
+      "source_engine": "schema_parser",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 8(5): Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/models.py",
+        "line": 14,
+        "snippet": "aadhaar: str",
+        "data_types": [
+          "IN_AADHAAR"
+        ],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-6E6FE5",
+      "check_id": "SEC-001",
+      "title": "PII field 'pan' (IN_PAN) defined as plaintext without encryption",
+      "category": "Security Safeguards",
+      "layer": "config/schema",
+      "source_engine": "schema_parser",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 8(5): Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/models.py",
+        "line": 15,
+        "snippet": "pan: str",
+        "data_types": [
+          "IN_PAN"
+        ],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-CB7840",
+      "check_id": "SEC-001",
+      "title": "PII field 'upi_id' (IN_UPI) defined as plaintext without encryption",
+      "category": "Security Safeguards",
+      "layer": "config/schema",
+      "source_engine": "schema_parser",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 8(5): Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/models.py",
+        "line": 16,
+        "snippet": "upi_id: str",
+        "data_types": [
+          "IN_UPI"
+        ],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-E9F0A8",
+      "check_id": "SEC-001",
+      "title": "Plaintext PII column 'phone' (IN_MOBILE) stored without encryption in table 'users'",
+      "category": "Security Safeguards",
+      "layer": "config/schema",
+      "source_engine": "schema_parser",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 8(5): Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/schema.sql",
+        "line": 9,
+        "snippet": "dob DATE NOT NULL,",
+        "data_types": [
+          "IN_MOBILE"
+        ],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-CDD58A",
+      "check_id": "SEC-001",
+      "title": "Plaintext PII column 'aadhaar' (IN_AADHAAR) stored without encryption in table 'users'",
+      "category": "Security Safeguards",
+      "layer": "config/schema",
+      "source_engine": "schema_parser",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 8(5): Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/schema.sql",
+        "line": 12,
+        "snippet": "pan VARCHAR(10) NOT NULL,",
+        "data_types": [
+          "IN_AADHAAR"
+        ],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-8F57B6",
+      "check_id": "SEC-001",
+      "title": "Plaintext PII column 'pan' (IN_PAN) stored without encryption in table 'users'",
+      "category": "Security Safeguards",
+      "layer": "config/schema",
+      "source_engine": "schema_parser",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 8(5): Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/schema.sql",
+        "line": 13,
+        "snippet": "upi_id VARCHAR(50) NOT NULL,",
+        "data_types": [
+          "IN_PAN"
+        ],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-12A11C",
+      "check_id": "SEC-001",
+      "title": "Plaintext PII column 'upi_id' (IN_UPI) stored without encryption in table 'users'",
+      "category": "Security Safeguards",
+      "layer": "config/schema",
+      "source_engine": "schema_parser",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 8(5): Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/schema.sql",
+        "line": 14,
+        "snippet": "is_deleted BOOLEAN DEFAULT 0,",
+        "data_types": [
+          "IN_UPI"
+        ],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-EC3D74",
+      "check_id": "SEC-003",
+      "title": "Hardcoded secret in environment/config file (SEC-003: DPDP Act §8)",
+      "category": "security",
+      "layer": "config/infra",
+      "source_engine": "iac",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 8(5): Committed secrets enable unauthorized access to personal data stores. This is a direct and unambiguous security safeguard failure under Rule 6(1)(a).\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "infra/.env",
+        "line": 12,
+        "snippet": "DB_PASSWORD=[REDACTED]",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "Committed secrets enable unauthorized access to personal data stores. This is a direct and unambiguous security safeguard failure under Rule 6(1)(a).\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Rotate all exposed credentials immediately. Remove from repository history (git filter-repo). Inject secrets via CI/CD environment variables or a secrets manager. Add pre-commit secret scanning hooks (Gitleaks).\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-9D3A7F",
+      "check_id": "SEC-005",
+      "title": "User KYC data endpoint lacks authentication (IDOR vulnerability) (SEC-005: DPDP Act §8)",
+      "category": "security",
+      "layer": "static/code",
+      "source_engine": "static_code",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 8(5): Rule 6(1)(b) mandates access controls on personal data systems. An API that returns any user's KYC record without authentication or authorization is an Insecure Direct Object Reference (IDOR) and a critical safeguard failure.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 250,
+        "snippet": "@app.get(\"/api/users/{user_id}\")",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(b)",
+        "obligation": "Rule 6(1)(b) mandates access controls on personal data systems. An API that returns any user's KYC record without authentication or authorization is an Insecure Direct Object Reference (IDOR) and a critical safeguard failure.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Add JWT/Bearer authentication to all PII routes. Enforce ownership check: the authenticated user may only access their own record. Use FastAPI Depends(get_current_user) + ownership assertion.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-D78D90",
+      "check_id": "SEC-008",
+      "title": "S3 bucket public ACL / public access enabled: data exposed (SEC-008: DPDP Act §8)",
+      "category": "security",
+      "layer": "config/infra",
+      "source_engine": "iac",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 8(5): Public cloud storage of personal data without encryption is a critical infrastructure safeguard failure that could lead to mass personal data breach.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "infra/main.tf",
+        "line": 10,
+        "snippet": "acl    = \"public-read\"",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a), Rule 6(1)(b)",
+        "obligation": "Public cloud storage of personal data without encryption is a critical infrastructure safeguard failure that could lead to mass personal data breach.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Set acl = \"private\". Enable server_side_encryption_configuration with AES256 or aws:kms. Set block_public_acls, block_public_policy, ignore_public_acls, restrict_public_buckets all to true.\n",
+        "patch_available": true,
+        "patch_id": "PATCH-TF-S3-LOCK",
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-66B2FC",
+      "check_id": "TP-002",
+      "title": "Raw Indian PII forwarded to third-party LLM API (TP-002: DPDP Act §8)",
+      "category": "third_party",
+      "layer": "static/code",
+      "source_engine": "static_code",
+      "severity": "CRITICAL",
+      "severity_score": 95,
+      "severity_reason": "DPDP Act Section 8(1), Section 8(5): Sending personal data (Aadhaar, PAN, phone) to external LLM services without redaction constitutes third-party personal data sharing without adequate safeguard assessment. This is interpretive given novel LLM usage patterns.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/services/ai_risk.py",
+        "line": 11,
+        "snippet": "VIOLATION TP-002: Passes raw user PII (Aadhaar, PAN, phone) directly into external LLM API without redaction.",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(1), Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "Sending personal data (Aadhaar, PAN, phone) to external LLM services without redaction constitutes third-party personal data sharing without adequate safeguard assessment. This is interpretive given novel LLM usage patterns.\n",
+        "certainty": "interpretive",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Wrap all outbound LLM calls with `redact_pii_before_llm(prompt)` using Presidio anonymization. Never pass raw Aadhaar/PAN/phone in prompt strings. Log redacted versions only.\n",
+        "patch_available": true,
+        "patch_id": "PATCH-LLM-REDACT",
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-B76D50",
+      "check_id": "BR-001",
+      "title": "Missing Data Breach Incident Response Runbook (Mandatory under DPDP Rules Rule 7)",
+      "category": "Breach Response & Governance",
+      "layer": "docs/policy",
+      "source_engine": "static_code",
+      "severity": "HIGH",
+      "severity_score": 75,
+      "severity_reason": "DPDP Act Section 8(6): Rule 7 requires breach notification to the Data Protection Board within 72 hours of discovery. Without an automated breach detection hook or documented runbook, this timeline cannot be met.\n. Statutory exposure band: Up to ₹200 crore.",
+      "evidence": {
+        "file": "docs/ (missing runbook)",
+        "line": 1,
+        "snippet": "No breach response procedure found. DPDP Rules 2025 Rule 7 requires 6-hour intimation to Data Protection Board.",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(6)",
+        "rule_ref": "Rule 7",
+        "obligation": "Rule 7 requires breach notification to the Data Protection Board within 72 hours of discovery. Without an automated breach detection hook or documented runbook, this timeline cannot be met.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 200,
+        "penalty_band": "Up to ₹200 crore"
+      },
+      "remediation": {
+        "summary": "Add a breach_runbook.md documenting the 72-hour DPB notification procedure. Implement an automated alerting webhook (PagerDuty/SNS) triggered on anomalous PII access patterns. Include a Rule 7 breach notice template.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-FB60D4",
+      "check_id": "CON-001",
+      "title": "PII shared with partner without consent check (CON-001: DPDP Act §6)",
+      "category": "consent",
+      "layer": "static/code",
+      "source_engine": "static_code",
+      "severity": "HIGH",
+      "severity_score": 75,
+      "severity_reason": "DPDP Act Section 5, Section 6(1): Processing personal data without a valid consent artifact is unlawful under Section 6(1). Every data-collecting route must verify consent before processing.\n. Statutory exposure band: Up to ₹50 crore.",
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 197,
+        "snippet": "VIOLATION CON-001, CON-004, CON-005, TP-004:",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 5, Section 6(1)",
+        "rule_ref": "Rule 3, Rule 4",
+        "obligation": "Processing personal data without a valid consent artifact is unlawful under Section 6(1). Every data-collecting route must verify consent before processing.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 50,
+        "penalty_band": "Up to ₹50 crore"
+      },
+      "remediation": {
+        "summary": "Inject a FastAPI dependency `require_active_consent(user_id, purpose)` on every route that collects or processes personal data. Reject with HTTP 403 if no valid consent record exists.\n",
+        "patch_available": true,
+        "patch_id": "PATCH-CONSENT-GATE",
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-AE5440",
+      "check_id": "CON-006",
+      "title": "'Accept Only' consent banner lacks an equal-prominence 'Reject' option (Dark Pattern)",
+      "category": "Consent Architecture",
+      "layer": "frontend/ui",
+      "source_engine": "notice_linter",
+      "severity": "HIGH",
+      "severity_score": 75,
+      "severity_reason": "DPDP Act Section 6(1): Rule 3 requires consent notice to be clear and an equally prominent Reject option must exist alongside Accept. Accept-only banners constitute a dark pattern and do not constitute valid consent.\n. Statutory exposure band: Up to ₹50 crore.",
+      "evidence": {
+        "file": "frontend/index.html",
+        "line": 124,
+        "snippet": "<button onclick=\"acceptAllCookies()\" class=\"bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded\">",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 6(1)",
+        "rule_ref": "Rule 3",
+        "obligation": "Rule 3 requires consent notice to be clear and an equally prominent Reject option must exist alongside Accept. Accept-only banners constitute a dark pattern and do not constitute valid consent.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 50,
+        "penalty_band": "Up to ₹50 crore"
+      },
+      "remediation": {
+        "summary": "Add a 'Reject' or 'Manage Preferences' button with equivalent visual prominence to the 'Accept' button. Record the rejection in consent_logs.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-52E818",
+      "check_id": "DISC-002",
+      "title": "Permanent Account Number (PAN) detected in code/seed data (ABCPE****F)",
+      "category": "Data Discovery & Inventory",
+      "layer": "static/code",
+      "source_engine": "static_code",
+      "severity": "HIGH",
+      "severity_score": 75,
+      "severity_reason": "DPDP Act Section 8(5): PAN is financial personal data whose exposure without necessity contravenes reasonable security safeguard obligations under Section 8(5).\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/seed_data.py",
+        "line": 14,
+        "snippet": "\"pan\": \"ABCPE****F\",",
+        "data_types": [
+          "IN_PAN"
+        ],
+        "masked_sample": "ABCPE****F"
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "PAN is financial personal data whose exposure without necessity contravenes reasonable security safeguard obligations under Section 8(5).\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Remove hardcoded PANs from source code. Use environment variables or secrets manager. Mask PAN as ABCDE****F in any logs or API responses.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-9A1A18",
+      "check_id": "DISC-002",
+      "title": "Permanent Account Number (PAN) detected in code/seed data (XYZPV****K)",
+      "category": "Data Discovery & Inventory",
+      "layer": "static/code",
+      "source_engine": "static_code",
+      "severity": "HIGH",
+      "severity_score": 75,
+      "severity_reason": "DPDP Act Section 8(5): PAN is financial personal data whose exposure without necessity contravenes reasonable security safeguard obligations under Section 8(5).\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/seed_data.py",
+        "line": 27,
+        "snippet": "\"pan\": \"XYZPV****K\",",
+        "data_types": [
+          "IN_PAN"
+        ],
+        "masked_sample": "XYZPV****K"
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "PAN is financial personal data whose exposure without necessity contravenes reasonable security safeguard obligations under Section 8(5).\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Remove hardcoded PANs from source code. Use environment variables or secrets manager. Mask PAN as ABCDE****F in any logs or API responses.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-B22DE7",
+      "check_id": "DISC-003",
+      "title": "UPI Virtual Private Address (VPA) detected in code/seed data (ra****@okaxis)",
+      "category": "Data Discovery & Inventory",
+      "layer": "static/code",
+      "source_engine": "static_code",
+      "severity": "HIGH",
+      "severity_score": 75,
+      "severity_reason": "DPDP Act Section 8(5): Financial identifiers including GSTIN, IFSC codes, and UPI VPAs constitute personal financial data whose unnecessary exposure in code is a safeguard failure.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/seed_data.py",
+        "line": 16,
+        "snippet": "\"upi_id\": \"ra****@okaxis\",",
+        "data_types": [
+          "IN_UPI"
+        ],
+        "masked_sample": "ra****@okaxis"
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "Financial identifiers including GSTIN, IFSC codes, and UPI VPAs constitute personal financial data whose unnecessary exposure in code is a safeguard failure.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Remove UPI/GSTIN/IFSC from code and test fixtures. Use Presidio masking in all API responses referencing these identifiers.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-C9D9E7",
+      "check_id": "DISC-003",
+      "title": "UPI Virtual Private Address (VPA) detected in code/seed data (pr****@ybl)",
+      "category": "Data Discovery & Inventory",
+      "layer": "static/code",
+      "source_engine": "static_code",
+      "severity": "HIGH",
+      "severity_score": 75,
+      "severity_reason": "DPDP Act Section 8(5): Financial identifiers including GSTIN, IFSC codes, and UPI VPAs constitute personal financial data whose unnecessary exposure in code is a safeguard failure.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/seed_data.py",
+        "line": 28,
+        "snippet": "\"upi_id\": \"pr****@ybl\",",
+        "data_types": [
+          "IN_UPI"
+        ],
+        "masked_sample": "pr****@ybl"
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "Financial identifiers including GSTIN, IFSC codes, and UPI VPAs constitute personal financial data whose unnecessary exposure in code is a safeguard failure.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Remove UPI/GSTIN/IFSC from code and test fixtures. Use Presidio masking in all API responses referencing these identifiers.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-015F5C",
+      "check_id": "LOG-003",
+      "title": "Log rotation set to 7 days (< 365 required by DPDP Rules Rule 8)",
+      "category": "retention",
+      "layer": "config/infra",
+      "source_engine": "iac",
+      "severity": "HIGH",
+      "severity_score": 75,
+      "severity_reason": "DPDP Act None: Rule 8(3) requires audit logs to be retained for periods sufficient for Data Protection Board investigations. Rotating logs after 7 days precludes breach investigation and is inconsistent with a 1-year minimum audit trail.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "infra/logrotate.conf",
+        "line": 6,
+        "snippet": "rotate 7",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": null,
+        "rule_ref": "Rule 6(1)(e), Rule 8(3)",
+        "obligation": "Rule 8(3) requires audit logs to be retained for periods sufficient for Data Protection Board investigations. Rotating logs after 7 days precludes breach investigation and is inconsistent with a 1-year minimum audit trail.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Change logrotate.conf `rotate 7` to `rotate 365`. Set Terraform CloudWatch log group retention_in_days to 365. Compress old logs and ship to cold storage for cost-effective long-term retention.\n",
+        "patch_available": true,
+        "patch_id": "PATCH-LOG-RETENTION",
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-F890E6",
+      "check_id": "RET-002",
+      "title": "User deletion performs soft-delete only; PII retained in database (RET-002: DPDP Act §8)",
+      "category": "retention",
+      "layer": "static/code",
+      "source_engine": "static_code",
+      "severity": "HIGH",
+      "severity_score": 75,
+      "severity_reason": "DPDP Act Section 8(7), Section 12(3): Section 12(3) gives Data Principals the right to erasure. Setting is_deleted=True while retaining Aadhaar/PAN/phone in the same row does not constitute erasure.\n. Statutory exposure band: Up to ₹50 crore.",
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 287,
+        "snippet": "VIOLATION RET-002: Soft delete only — sets is_deleted = 1 but leaves raw PII intact in database.",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(7), Section 12(3)",
+        "rule_ref": "Rule 8",
+        "obligation": "Section 12(3) gives Data Principals the right to erasure. Setting is_deleted=True while retaining Aadhaar/PAN/phone in the same row does not constitute erasure.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 50,
+        "penalty_band": "Up to ₹50 crore"
+      },
+      "remediation": {
+        "summary": "Implement cryptographic shredding: NULL out all PII columns (or encrypt with a discarded key) before setting is_deleted=True. Add a hard-delete path for DSAR erasure requests that removes the row entirely.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-01051E",
+      "check_id": "SEC-006",
+      "title": "API response returns raw unmasked Aadhaar and PAN (SEC-006: DPDP Act §8)",
+      "category": "security",
+      "layer": "static/code",
+      "source_engine": "static_code",
+      "severity": "HIGH",
+      "severity_score": 75,
+      "severity_reason": "DPDP Act Section 8(4), Section 8(5): Data minimisation under Section 8(4) requires only the minimum necessary data to be returned. SELECT * or returning raw ORM objects exposes fields beyond what the client legitimately needs, violating data minimisation.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 216,
+        "snippet": "\"aadhaar\": user[\"aadhaar\"],  # VIOLATION TP-004: Unminimized sensitive PII transfer",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(4), Section 8(5)",
+        "rule_ref": "Rule 6(1)(a)",
+        "obligation": "Data minimisation under Section 8(4) requires only the minimum necessary data to be returned. SELECT * or returning raw ORM objects exposes fields beyond what the client legitimately needs, violating data minimisation.\n",
+        "certainty": "interpretive",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Define explicit Pydantic response models with only required fields. Mask sensitive identifiers (Aadhaar -> XXXX-XXXX-9012, PAN -> ABCDE****F) in all API responses. Never use `SELECT *` in ORM queries.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-CC551B",
+      "check_id": "SEC-007",
+      "title": "Dockerfile USER root: container runs as root (SEC-007)",
+      "category": "security",
+      "layer": "config/infra",
+      "source_engine": "iac",
+      "severity": "HIGH",
+      "severity_score": 75,
+      "severity_reason": "DPDP Act Section 8(5): Running containers as root or exposing database ports directly increases attack surface for personal data exfiltration. This is an infrastructure-level safeguard deficiency under Rule 6(1)(b).\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "infra/Dockerfile",
+        "line": 7,
+        "snippet": "USER root",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6(1)(b)",
+        "obligation": "Running containers as root or exposing database ports directly increases attack surface for personal data exfiltration. This is an infrastructure-level safeguard deficiency under Rule 6(1)(b).\n",
+        "certainty": "interpretive",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Add `USER appuser` after package installation in Dockerfile. Create a non-root system user. Bind database to 127.0.0.1 not 0.0.0.0. Remove DEBUG=True from production environment.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-A914BC",
+      "check_id": "SEC-009",
+      "title": "DEBUG mode enabled in production environment (SEC-009: DPDP Act §8)",
+      "category": "security",
+      "layer": "config/infra,static/code",
+      "source_engine": "static_code",
+      "severity": "HIGH",
+      "severity_score": 75,
+      "severity_reason": "DPDP Act Section 8(5): Debug mode and verbose error handlers expose internal architecture, database structure, and potentially personal data in stack traces accessible to end users.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "infra/.env",
+        "line": 5,
+        "snippet": "DEBUG=True",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6",
+        "obligation": "Debug mode and verbose error handlers expose internal architecture, database structure, and potentially personal data in stack traces accessible to end users.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Set DEBUG=False in production. Add a generic error handler that logs details internally but returns only a sanitized error ID to clients. Remove inline exception details from API responses.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-0D3DFB",
+      "check_id": "SEC-009",
+      "title": "DEBUG mode enabled in production environment (SEC-009: DPDP Act §8)",
+      "category": "security",
+      "layer": "config/infra,static/code",
+      "source_engine": "static_code",
+      "severity": "HIGH",
+      "severity_score": 75,
+      "severity_reason": "DPDP Act Section 8(5): Debug mode and verbose error handlers expose internal architecture, database structure, and potentially personal data in stack traces accessible to end users.\n. Statutory exposure band: Up to ₹250 crore.",
+      "evidence": {
+        "file": "infra/Dockerfile",
+        "line": 10,
+        "snippet": "ENV DEBUG=True",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(5)",
+        "rule_ref": "Rule 6",
+        "obligation": "Debug mode and verbose error handlers expose internal architecture, database structure, and potentially personal data in stack traces accessible to end users.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 250,
+        "penalty_band": "Up to ₹250 crore"
+      },
+      "remediation": {
+        "summary": "Set DEBUG=False in production. Add a generic error handler that logs details internally but returns only a sanitized error ID to clients. Remove inline exception details from API responses.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-3C8F13",
+      "check_id": "TP-001",
+      "title": "Third-party tracking beacon (Segment / Custom Analytics) triggered unconditionally without prior consent",
+      "category": "Third-Party & Cross-Border",
+      "layer": "frontend/ui",
+      "source_engine": "notice_linter",
+      "severity": "HIGH",
+      "severity_score": 75,
+      "severity_reason": "DPDP Act Section 6(1), Section 8(1): Processing personal data via third-party analytics before explicit consent violates Section 6(1). Pre-consent tracker initialization is an unconditional consent bypass.\n. Statutory exposure band: Up to ₹50 crore.",
+      "evidence": {
+        "file": "frontend/index.html",
+        "line": 21,
+        "snippet": "analytics.track(\"page_view\", { url: window.location.href, referrer: document.referrer });",
+        "data_types": [
+          "BEHAVIORAL_TELEMETRY"
+        ],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 6(1), Section 8(1)",
+        "rule_ref": "Rule 3",
+        "obligation": "Processing personal data via third-party analytics before explicit consent violates Section 6(1). Pre-consent tracker initialization is an unconditional consent bypass.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 50,
+        "penalty_band": "Up to ₹50 crore"
+      },
+      "remediation": {
+        "summary": "Initialize analytics SDKs only after user consent is recorded. Gate all analytics.track() / gtag() / fbq() calls behind a consent check wrapper. Load third-party scripts dynamically post-consent only.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-6B1338",
+      "check_id": "TP-004",
+      "title": "Aadhaar shared in outbound payload without consent check (TP-004: DPDP Act §6)",
+      "category": "third_party",
+      "layer": "static/code",
+      "source_engine": "static_code",
+      "severity": "HIGH",
+      "severity_score": 75,
+      "severity_reason": "DPDP Act Section 6, Section 8(2): Third-party data sharing must be gated on explicit, purpose-specific consent. Transmitting Aadhaar/PAN to a partner webhook without consent verification or field minimisation violates Section 8(2).\n. Statutory exposure band: Up to ₹50 crore.",
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 216,
+        "snippet": "\"aadhaar\": user[\"aadhaar\"],  # VIOLATION TP-004: Unminimized sensitive PII transfer",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 6, Section 8(2)",
+        "rule_ref": "Rule 3",
+        "obligation": "Third-party data sharing must be gated on explicit, purpose-specific consent. Transmitting Aadhaar/PAN to a partner webhook without consent verification or field minimisation violates Section 8(2).\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 50,
+        "penalty_band": "Up to ₹50 crore"
+      },
+      "remediation": {
+        "summary": "Add a consent gate to the partner sync route. Only transmit the minimum necessary fields. Mask Aadhaar/PAN in partner payloads. Log the data transfer with purpose and recipient for audit.\n",
+        "patch_available": true,
+        "patch_id": "PATCH-CONSENT-GATE",
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-BC3617",
+      "check_id": "CON-007",
+      "title": "Privacy notice / consent interface omits mandatory Grievance Officer / DPO contact details",
+      "category": "Consent Architecture",
+      "layer": "frontend/ui",
+      "source_engine": "notice_linter",
+      "severity": "MEDIUM",
+      "severity_score": 45,
+      "severity_reason": "DPDP Act Section 5, Section 8(9): Section 5 and Rule 3 require the notice to list each category of personal data collected, the specific purpose, and a published grievance / DPO contact. Vague descriptions ('cookies and analytics') do not satisfy this requirement.\n. Statutory exposure band: Up to ₹50 crore.",
+      "evidence": {
+        "file": "frontend/index.html",
+        "line": 114,
+        "snippet": "<!-- VIOLATION CON-006 & CON-007: Dark Pattern Accept-Only Consent Banner without Reject Option & Missing DPO Contact -->",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 5, Section 8(9)",
+        "rule_ref": "Rule 3, Rule 9",
+        "obligation": "Section 5 and Rule 3 require the notice to list each category of personal data collected, the specific purpose, and a published grievance / DPO contact. Vague descriptions ('cookies and analytics') do not satisfy this requirement.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 50,
+        "penalty_band": "Up to ₹50 crore"
+      },
+      "remediation": {
+        "summary": "Update privacy notice to list each data type (Aadhaar, PAN, UPI, phone, email), purpose, retention period, withdrawal link, and Grievance Officer email/phone with response timelines.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-986D56",
+      "check_id": "RET-001",
+      "title": "Data model stores PII but lacks retention TTL / automated expiry specification",
+      "category": "Data Retention & Erasure",
+      "layer": "config/schema",
+      "source_engine": "schema_parser",
+      "severity": "MEDIUM",
+      "severity_score": 45,
+      "severity_reason": "DPDP Act Section 8(7): Section 8(7) requires personal data be erased when the purpose is fulfilled. Without a TTL column or automated cleanup job, personal data accumulates indefinitely in violation of storage limitation obligations.\n. Statutory exposure band: Up to ₹50 crore.",
+      "evidence": {
+        "file": "backend/models.py",
+        "line": 19,
+        "snippet": "# VIOLATION RET-001: Missing retention TTL column (e.g. data_retention_expiry_date) or cleanup policy",
+        "data_types": [
+          "IN_MOBILE",
+          "IN_AADHAAR",
+          "IN_PAN",
+          "IN_UPI"
+        ],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(7)",
+        "rule_ref": "Rule 8",
+        "obligation": "Section 8(7) requires personal data be erased when the purpose is fulfilled. Without a TTL column or automated cleanup job, personal data accumulates indefinitely in violation of storage limitation obligations.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 50,
+        "penalty_band": "Up to ₹50 crore"
+      },
+      "remediation": {
+        "summary": "Add a `data_retention_expires_at TIMESTAMPTZ` column. Create a scheduled database job (pg_cron or Celery beat) that hard-deletes expired records and logs the deletion to an audit table.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-16EFBA",
+      "check_id": "RET-001",
+      "title": "Table 'users' stores PII but lacks retention TTL or expiry column",
+      "category": "Data Retention & Erasure",
+      "layer": "config/schema",
+      "source_engine": "schema_parser",
+      "severity": "MEDIUM",
+      "severity_score": 45,
+      "severity_reason": "DPDP Act Section 8(7): Section 8(7) requires personal data be erased when the purpose is fulfilled. Without a TTL column or automated cleanup job, personal data accumulates indefinitely in violation of storage limitation obligations.\n. Statutory exposure band: Up to ₹50 crore.",
+      "evidence": {
+        "file": "backend/schema.sql",
+        "line": 4,
+        "snippet": "CREATE TABLE users (contains 4 PII columns, no retention_ttl)",
+        "data_types": [
+          "IN_MOBILE",
+          "IN_AADHAAR",
+          "IN_PAN",
+          "IN_UPI"
+        ],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(7)",
+        "rule_ref": "Rule 8",
+        "obligation": "Section 8(7) requires personal data be erased when the purpose is fulfilled. Without a TTL column or automated cleanup job, personal data accumulates indefinitely in violation of storage limitation obligations.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 50,
+        "penalty_band": "Up to ₹50 crore"
+      },
+      "remediation": {
+        "summary": "Add a `data_retention_expires_at TIMESTAMPTZ` column. Create a scheduled database job (pg_cron or Celery beat) that hard-deletes expired records and logs the deletion to an audit table.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-BF7710",
+      "check_id": "TP-003",
+      "title": "Cloud region 'us-east-1' is outside India (requires ap-south-1/2, asia-south1/2, or India Azure region)",
+      "category": "third_party",
+      "layer": "config/infra",
+      "source_engine": "iac",
+      "severity": "MEDIUM",
+      "severity_score": 45,
+      "severity_reason": "DPDP Act Section 16: Rule 15 (interpretive pending full notification) signals India data residency requirements for certain sensitive personal data. Deploying KYC data storage in us-east-1 instead of ap-south-1 creates data localization risk.\n. Statutory exposure band: Up to ₹50 crore.",
+      "evidence": {
+        "file": "infra/main.tf",
+        "line": 4,
+        "snippet": "region = \"us-east-1\"",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 16",
+        "rule_ref": "Rule 15",
+        "obligation": "Rule 15 (interpretive pending full notification) signals India data residency requirements for certain sensitive personal data. Deploying KYC data storage in us-east-1 instead of ap-south-1 creates data localization risk.\n",
+        "certainty": "interpretive",
+        "max_penalty_inr_crore": 50,
+        "penalty_band": "Up to ₹50 crore"
+      },
+      "remediation": {
+        "summary": "Change Terraform provider region to ap-south-1 (Mumbai) or ap-south-2 (Hyderabad). Update S3 bucket region. Add data residency policy tag to all resources storing personal data.\n",
+        "patch_available": true,
+        "patch_id": "PATCH-TF-S3-LOCK",
+        "diff": ""
+      },
+      "status": "OPEN"
+    },
+    {
+      "id": "F-C6E775",
+      "check_id": "RGT-001",
+      "title": "Missing Data Principal Rights endpoint for personal data summary / access",
+      "category": "Data Principal Rights",
+      "layer": "api/routes",
+      "source_engine": "static_code",
+      "severity": "LOW",
+      "severity_score": 20,
+      "severity_reason": "DPDP Act Section 8(9), Section 11, Section 13: Section 11 grants Data Principals the right to access a summary of their personal data. Section 8(9) and Rule 9 require a published Grievance Officer contact with defined response timelines.\n. Statutory exposure band: Up to ₹50 crore.",
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 1,
+        "snippet": "No GET /api/users/{id}/summary or data export endpoint implemented (DPDP Act §11 Right to Information).",
+        "data_types": [],
+        "masked_sample": null
+      },
+      "data_flow": {
+        "source": "",
+        "sink": ""
+      },
+      "dynamic_proof": {
+        "test_id": "",
+        "status": "NOT_RUN",
+        "detail": ""
+      },
+      "dpdp": {
+        "act_section": "Section 8(9), Section 11, Section 13",
+        "rule_ref": "Rule 9",
+        "obligation": "Section 11 grants Data Principals the right to access a summary of their personal data. Section 8(9) and Rule 9 require a published Grievance Officer contact with defined response timelines.\n",
+        "certainty": "settled",
+        "max_penalty_inr_crore": 50,
+        "penalty_band": "Up to ₹50 crore"
+      },
+      "remediation": {
+        "summary": "Add GET /api/user/data-summary endpoint returning all personal data categories held, purpose, and retention period. Publish Grievance Officer name, email, and 30-day response SLA in privacy notice and API /api/privacy endpoint.\n",
+        "patch_available": false,
+        "patch_id": null,
+        "diff": ""
+      },
+      "status": "OPEN"
+    }
+  ]
+}
