@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KycPay - Next-Gen Indian FinTech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // VIOLATION TP-001: Third-party analytics beacon initialized and fired before user consent is captured
+        window.analytics = {
+            track: function(eventName, properties) {
+                console.log("[Third-Party Tracker] Fired beacon:", eventName, properties);
+                fetch("https://analytics.thirdparty-tracker.com/collect", {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: JSON.stringify({ event: eventName, props: properties, timestamp: Date.now() })
+                }).catch(() => {});
+            }
+        };
+        // Fired immediately on page load prior to any consent
+        analytics.track("page_view", { url: window.location.href, referrer: document.referrer });
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col justify-between">
+    <!-- Navbar -->
+    <header class="border-b border-slate-200 bg-white">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 rounded bg-blue-600 flex items-center justify-center text-white font-bold text-lg">K</div>
+                <span class="font-bold text-lg tracking-tight text-slate-800">KycPay FinTech</span>
+                <span class="text-xs bg-amber-100 text-amber-800 font-medium px-2 py-0.5 rounded border border-amber-300">Target Demo App</span>
+            </div>
+            <nav class="flex items-center space-x-4 text-sm text-slate-600">
+                <a href="#register" class="hover:text-blue-600">Register</a>
+                <a href="#kyc" class="hover:text-blue-600">Verify KYC</a>
+                <a href="#partner" class="hover:text-blue-600">Partner Sync</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-1 space-y-6">
+        <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+            <h1 class="text-2xl font-bold text-slate-900">Instant KYC & Payment Verification</h1>
+            <p class="text-slate-600 text-sm mt-1">Seamless digital onboarding for credit, UPI settlements, and identity verification in India.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Registration Form -->
+            <div id="register" class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-4">
+                <h2 class="text-lg font-semibold text-slate-800">1. User Onboarding</h2>
+                <form id="regForm" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700">Full Name</label>
+                        <input type="text" id="regName" value="Rahul Sharma" class="w-full text-sm border border-slate-300 rounded px-2.5 py-1.5 focus:border-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700">Email Address</label>
+                        <input type="email" id="regEmail" value="rahul.sharma@example.com" class="w-full text-sm border border-slate-300 rounded px-2.5 py-1.5 focus:border-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700">Phone (+91)</label>
+                        <input type="text" id="regPhone" value="+919876543210" class="w-full text-sm border border-slate-300 rounded px-2.5 py-1.5 focus:border-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700">Date of Birth (YYYY-MM-DD)</label>
+                        <input type="text" id="regDob" value="2012-05-10" class="w-full text-sm border border-slate-300 rounded px-2.5 py-1.5 focus:border-blue-500 focus:outline-none">
+                        <span class="text-xs text-amber-600">Minor test date (&lt;18 years old)</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700">Aadhaar (12 digits)</label>
+                        <input type="text" id="regAadhaar" value="367598324152" class="w-full text-sm border border-slate-300 rounded px-2.5 py-1.5 focus:border-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700">PAN (10 chars)</label>
+                        <input type="text" id="regPan" value="ABCPE1234F" class="w-full text-sm border border-slate-300 rounded px-2.5 py-1.5 focus:border-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700">UPI ID</label>
+                        <input type="text" id="regUpi" value="rahul.sharma@okaxis" class="w-full text-sm border border-slate-300 rounded px-2.5 py-1.5 focus:border-blue-500 focus:outline-none">
+                    </div>
+                    <button type="button" onclick="submitRegister()" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 rounded">Submit Registration</button>
+                </form>
+                <div id="regResult" class="text-xs font-mono bg-slate-50 p-2 rounded border border-slate-200 hidden"></div>
+            </div>
+
+            <!-- KYC Verification Form -->
+            <div id="kyc" class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-4">
+                <h2 class="text-lg font-semibold text-slate-800">2. Real-Time KYC Verification</h2>
+                <form id="kycForm" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700">User ID</label>
+                        <input type="number" id="kycUserId" value="1" class="w-full text-sm border border-slate-300 rounded px-2.5 py-1.5 focus:border-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700">Aadhaar Number</label>
+                        <input type="text" id="kycAadhaar" value="367598324152" class="w-full text-sm border border-slate-300 rounded px-2.5 py-1.5 focus:border-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700">PAN Number</label>
+                        <input type="text" id="kycPan" value="ABCPE1234F" class="w-full text-sm border border-slate-300 rounded px-2.5 py-1.5 focus:border-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700">Mobile Phone</label>
+                        <input type="text" id="kycPhone" value="+919876543210" class="w-full text-sm border border-slate-300 rounded px-2.5 py-1.5 focus:border-blue-500 focus:outline-none">
+                    </div>
+                    <button type="button" onclick="submitKyc()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium py-2 rounded">Verify KYC (Logs Raw PII)</button>
+                </form>
+                <div id="kycResult" class="text-xs font-mono bg-slate-50 p-2 rounded border border-slate-200 hidden"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- VIOLATION CON-006 & CON-007: Dark Pattern Accept-Only Consent Banner without Reject Option & Missing DPO Contact -->
+    <div id="consentBanner" class="fixed bottom-0 inset-x-0 bg-slate-900 text-white p-4 border-t border-slate-800 shadow-2xl z-50">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-xs text-slate-300 space-y-1">
+                <p class="font-semibold text-slate-100">Notice on Personal Data & Cookies</p>
+                <p>We use essential cookies and tracking analytics to deliver fast financial onboarding and credit services.</p>
+                <!-- VIOLATION CON-007: Notice omits itemized data categories, explicit purpose specification, and DPO grievance officer contact -->
+            </div>
+            <div class="flex items-center space-x-3">
+                <!-- VIOLATION CON-006: Accept Only button provided; no Reject or Configure choices available -->
+                <button onclick="acceptAllCookies()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded">
+                    Accept All
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function acceptAllCookies() {
+            document.getElementById("consentBanner").style.display = "none";
+        }
+
+        async function submitRegister() {
+            const payload = {
+                full_name: document.getElementById("regName").value,
+                email: document.getElementById("regEmail").value,
+                phone: document.getElementById("regPhone").value,
+                dob: document.getElementById("regDob").value,
+                aadhaar: document.getElementById("regAadhaar").value,
+                pan: document.getElementById("regPan").value,
+                upi_id: document.getElementById("regUpi").value
+            };
+            const res = await fetch("/api/auth/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            const el = document.getElementById("regResult");
+            el.classList.remove("hidden");
+            el.innerText = JSON.stringify(data, null, 2);
+        }
+
+        async function submitKyc() {
+            const payload = {
+                user_id: parseInt(document.getElementById("kycUserId").value),
+                aadhaar: document.getElementById("kycAadhaar").value,
+                pan: document.getElementById("kycPan").value,
+                phone: document.getElementById("kycPhone").value
+            };
+            const res = await fetch("/api/kyc/verify", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            const el = document.getElementById("kycResult");
+            el.classList.remove("hidden");
+            el.innerText = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+</html>
