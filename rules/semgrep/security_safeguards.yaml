@@ -1,0 +1,191 @@
+rules:
+  - id: dpdp-sec002-weak-hash-python
+    patterns:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
+      - pattern: MD5.new(...)
+      - pattern: SHA.new(...)
+    message: >
+      DPDP SEC-002 (Section 8(5), Rule 6(1)(a)): MD5 or SHA-1 hash detected.
+      These are cryptographically broken and do not constitute reasonable security
+      safeguards for personal data. Use bcrypt, argon2, or SHA-256+ for hashing.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      check_id: SEC-002
+      dpdp_section: "Section 8(5)"
+      rule_ref: "Rule 6(1)(a)"
+      penalty_band: "Up to ₹250 crore"
+      category: security
+      cwe: "CWE-328"
+      confidence: HIGH
+
+  - id: dpdp-sec002-weak-hash-js
+    patterns:
+      - pattern: crypto.createHash("md5")
+      - pattern: crypto.createHash("sha1")
+      - pattern: CryptoJS.MD5(...)
+      - pattern: CryptoJS.SHA1(...)
+    message: >
+      DPDP SEC-002 (Section 8(5), Rule 6(1)(a)): MD5 or SHA-1 hash in JavaScript.
+      Upgrade to SHA-256 (crypto.createHash('sha256')) or use bcrypt for passwords.
+    languages: [javascript, typescript]
+    severity: ERROR
+    metadata:
+      check_id: SEC-002
+      dpdp_section: "Section 8(5)"
+      rule_ref: "Rule 6(1)(a)"
+      penalty_band: "Up to ₹250 crore"
+      category: security
+      cwe: "CWE-328"
+
+  - id: dpdp-sec002-hardcoded-key-python
+    pattern-regex: >
+      (?:SECRET_KEY|ENCRYPTION_KEY|AES_KEY|FERNET_KEY|SIGNING_KEY|JWT_SECRET)\s*=\s*["\'][^"\']{8,}["\']
+    message: >
+      DPDP SEC-002/SEC-003 (Section 8(5), Rule 6(1)(a)): Hardcoded encryption or
+      signing key detected in source code. Keys committed to repositories can be
+      extracted by anyone with repository access. Use a secrets manager (AWS KMS,
+      HashiCorp Vault, or environment variable injection).
+    languages: [python]
+    severity: ERROR
+    metadata:
+      check_id: SEC-002
+      dpdp_section: "Section 8(5)"
+      rule_ref: "Rule 6(1)(a)"
+      penalty_band: "Up to ₹250 crore"
+      category: security
+      cwe: "CWE-321"
+
+  - id: dpdp-sec005-no-auth-dependency-python
+    patterns:
+      - pattern: |
+          @app.get(".../users/...")
+          def $FUNC($ID: int):
+            ...
+      - pattern: |
+          @app.get(".../kyc/...")
+          def $FUNC($ID: int):
+            ...
+    message: >
+      DPDP SEC-005 (Section 8(5), Rule 6(1)(b)): GET route for user or KYC data
+      has no authentication dependency in the function signature. Without
+      Depends(get_current_user), any caller can enumerate other users' records (IDOR).
+      Add: def get_user_record(user_id: int, current_user=Depends(get_current_user))
+    languages: [python]
+    severity: ERROR
+    metadata:
+      check_id: SEC-005
+      dpdp_section: "Section 8(5)"
+      rule_ref: "Rule 6(1)(b)"
+      penalty_band: "Up to ₹250 crore"
+      patch_id: null
+      category: security
+      cwe: "CWE-284"
+      confidence: MEDIUM
+
+  - id: dpdp-sec006-select-star-python
+    pattern-regex: >
+      (?:execute|query)\(["\']?\s*SELECT\s+\*\s+FROM\s+\w*(?:user|kyc|profile|customer|account)\w*
+    message: >
+      DPDP SEC-006 (Section 8(4)): SELECT * on a user/KYC table returns all columns
+      including sensitive PII fields beyond what the client needs. Use explicit
+      column selection (SELECT id, email, name) to minimise personal data exposure.
+    languages: [python]
+    severity: WARNING
+    metadata:
+      check_id: SEC-006
+      dpdp_section: "Section 8(4), Section 8(5)"
+      rule_ref: "Rule 6(1)(a)"
+      penalty_band: "Up to ₹250 crore"
+      category: security
+      cwe: "CWE-359"
+      confidence: MEDIUM
+
+  - id: dpdp-sec006-raw-model-return-python
+    pattern-regex: >
+      return\s+(?:jsonable_encoder|dict)\((?:user|record|kyc|customer|profile)\)(?!\s*\.\s*(?:exclude|include))
+    message: >
+      DPDP SEC-006 (Section 8(4)): Raw ORM model or full dict returned directly.
+      This may expose PII fields beyond what the API consumer needs. Use an explicit
+      Pydantic response model with only the necessary fields to enforce data minimisation.
+    languages: [python]
+    severity: WARNING
+    metadata:
+      check_id: SEC-006
+      dpdp_section: "Section 8(4)"
+      rule_ref: "Rule 6(1)(a)"
+      penalty_band: "Up to ₹250 crore"
+      category: security
+      confidence: MEDIUM
+
+  - id: dpdp-sec009-debug-true-python
+    patterns:
+      - pattern: DEBUG = True
+      - pattern: app.debug = True
+      - pattern: settings.debug = True
+      - pattern-regex: 'DEBUG\s*=\s*True'
+    message: >
+      DPDP SEC-009 (Section 8(5), Rule 6): DEBUG=True in production code enables
+      verbose error tracebacks that may expose personal data, database credentials,
+      and internal architecture to end users. Set DEBUG=False in production.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      check_id: SEC-009
+      dpdp_section: "Section 8(5)"
+      rule_ref: "Rule 6"
+      penalty_band: "Up to ₹250 crore"
+      category: security
+      cwe: "CWE-489"
+      confidence: HIGH
+
+  - id: dpdp-sec009-debug-env-dockerfile
+    pattern-regex: 'ENV\s+DEBUG\s*=?\s*["\']?(?:true|True|1|yes)["\']?'
+    message: >
+      DPDP SEC-007/SEC-009 (Section 8(5), Rule 6): DEBUG mode enabled via Dockerfile
+      ENV instruction. Remove or set to False for production builds.
+    languages: [dockerfile]
+    severity: ERROR
+    metadata:
+      check_id: SEC-007
+      dpdp_section: "Section 8(5)"
+      rule_ref: "Rule 6(1)(b)"
+      penalty_band: "Up to ₹250 crore"
+      category: security
+      confidence: HIGH
+
+  - id: dpdp-sec007-dockerfile-root-user
+    pattern-regex: >
+      (?:^|\n)(?!.*#.*USER)(?:(?!USER\s+(?!root)).)*(?:CMD|ENTRYPOINT|RUN)
+    message: >
+      DPDP SEC-007 (Section 8(5), Rule 6(1)(b)): Dockerfile may be running
+      as root. Add a non-root USER directive before CMD/ENTRYPOINT to reduce
+      container privilege attack surface.
+    languages: [dockerfile]
+    severity: WARNING
+    metadata:
+      check_id: SEC-007
+      dpdp_section: "Section 8(5)"
+      rule_ref: "Rule 6(1)(b)"
+      penalty_band: "Up to ₹250 crore"
+      category: security
+      confidence: LOW
+
+  - id: dpdp-sec003-env-secret-python
+    pattern-regex: >
+      (?:DB_PASSWORD|DATABASE_URL|SECRET_KEY|AWS_SECRET_ACCESS_KEY|OPENAI_API_KEY|ANTHROPIC_API_KEY|AZURE_OPENAI_KEY)\s*=\s*["\'][^"\']{6,}["\']
+    message: >
+      DPDP SEC-003 (Section 8(5), Rule 6(1)(a)): Hardcoded secret/credential
+      detected in Python source. This violates reasonable security safeguard
+      requirements. Move to environment variables or secrets manager immediately.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      check_id: SEC-003
+      dpdp_section: "Section 8(5)"
+      rule_ref: "Rule 6(1)(a)"
+      penalty_band: "Up to ₹250 crore"
+      category: security
+      cwe: "CWE-798"
+      confidence: HIGH
