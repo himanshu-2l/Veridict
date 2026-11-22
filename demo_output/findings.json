@@ -1,10 +1,10 @@
 {
-  "scan_id": "scan_20261122_214135",
+  "scan_id": "scan_20261122_225856",
   "target_name": "target-app",
   "target_path": "C:\\Users\\pintu\\Downloads\\Veridict\\target-app",
-  "timestamp": "2026-11-22T21:41:35.699754",
-  "duration_seconds": 0.16,
-  "compliance_score": 0,
+  "timestamp": "2026-11-22T22:58:56.338160",
+  "duration_seconds": 0.17,
+  "compliance_score": 29,
   "grade": "F",
   "summary": {
     "total_findings": 36,
@@ -181,9 +181,9 @@
           "IN_DOB"
         ],
         "finding_ids": [
-          "F-AE5440",
-          "F-3C8F13",
-          "F-BC3617"
+          "F-6398F6",
+          "F-2F2CCE",
+          "F-AC85B1"
         ],
         "metadata": {
           "file": "frontend/index.html",
@@ -200,11 +200,11 @@
           "IN_UPI"
         ],
         "finding_ids": [
-          "F-77FEE6",
-          "F-52E818",
-          "F-9A1A18",
-          "F-B22DE7",
-          "F-C9D9E7"
+          "F-E1933A",
+          "F-D52B9F",
+          "F-0CBCEF",
+          "F-2C1004",
+          "F-F6D383"
         ],
         "metadata": {
           "file": "backend/seed_data.py",
@@ -219,18 +219,18 @@
           "IN_AADHAAR"
         ],
         "finding_ids": [
-          "F-77FEE6",
-          "F-73A7D7",
-          "F-E4B924",
-          "F-603AE6",
-          "F-6E6FE5",
-          "F-CB7840",
-          "F-E9F0A8",
-          "F-CDD58A",
-          "F-8F57B6",
-          "F-12A11C",
-          "F-66B2FC",
-          "F-6B1338"
+          "F-E1933A",
+          "F-A9E5AA",
+          "F-5FA247",
+          "F-0B93BB",
+          "F-3F85E9",
+          "F-A1763A",
+          "F-5150D6",
+          "F-3848ED",
+          "F-D3645A",
+          "F-097ADE",
+          "F-F3E92A",
+          "F-56AB3D"
         ],
         "metadata": {
           "classification": "Government ID",
@@ -245,18 +245,18 @@
           "IN_PAN"
         ],
         "finding_ids": [
-          "F-73A7D7",
-          "F-E4B924",
-          "F-603AE6",
-          "F-6E6FE5",
-          "F-CB7840",
-          "F-E9F0A8",
-          "F-CDD58A",
-          "F-8F57B6",
-          "F-12A11C",
-          "F-66B2FC",
-          "F-52E818",
-          "F-9A1A18"
+          "F-A9E5AA",
+          "F-5FA247",
+          "F-0B93BB",
+          "F-3F85E9",
+          "F-A1763A",
+          "F-5150D6",
+          "F-3848ED",
+          "F-D3645A",
+          "F-097ADE",
+          "F-F3E92A",
+          "F-D52B9F",
+          "F-0CBCEF"
         ],
         "metadata": {
           "classification": "Financial ID",
@@ -272,16 +272,16 @@
           "IN_MOBILE"
         ],
         "finding_ids": [
-          "F-E4B924",
-          "F-603AE6",
-          "F-6E6FE5",
-          "F-CB7840",
-          "F-E9F0A8",
-          "F-CDD58A",
-          "F-8F57B6",
-          "F-12A11C",
-          "F-B22DE7",
-          "F-C9D9E7"
+          "F-5FA247",
+          "F-0B93BB",
+          "F-3F85E9",
+          "F-A1763A",
+          "F-5150D6",
+          "F-3848ED",
+          "F-D3645A",
+          "F-097ADE",
+          "F-2C1004",
+          "F-F6D383"
         ],
         "metadata": {
           "classification": "Payment & Contact",
@@ -296,7 +296,7 @@
           "IN_DOB"
         ],
         "finding_ids": [
-          "F-25A092"
+          "F-C1EB84"
         ],
         "metadata": {
           "classification": "Minor Gating Field",
@@ -312,7 +312,7 @@
           "IN_MOBILE"
         ],
         "finding_ids": [
-          "F-25A092"
+          "F-C1EB84"
         ],
         "metadata": {
           "endpoint": "POST /api/auth/register"
@@ -327,8 +327,8 @@
           "IN_PAN"
         ],
         "finding_ids": [
-          "F-73A7D7",
-          "F-4E7EF2"
+          "F-A9E5AA",
+          "F-697CC6"
         ],
         "metadata": {
           "endpoint": "POST /api/kyc/verify"
@@ -344,9 +344,9 @@
           "IN_UPI"
         ],
         "finding_ids": [
-          "F-9D3A7F",
-          "F-F890E6",
-          "F-01051E"
+          "F-4380A4",
+          "F-4F84F7",
+          "F-426482"
         ],
         "metadata": {
           "endpoint": "GET /api/users/{id}"
@@ -361,7 +361,7 @@
           "IN_PAN"
         ],
         "finding_ids": [
-          "F-66B2FC"
+          "F-F3E92A"
         ],
         "metadata": {
           "file": "backend/services/ai_risk.py"
@@ -377,16 +377,16 @@
           "IN_UPI"
         ],
         "finding_ids": [
-          "F-E4B924",
-          "F-603AE6",
-          "F-6E6FE5",
-          "F-CB7840",
-          "F-E9F0A8",
-          "F-CDD58A",
-          "F-8F57B6",
-          "F-12A11C",
-          "F-986D56",
-          "F-16EFBA"
+          "F-5FA247",
+          "F-0B93BB",
+          "F-3F85E9",
+          "F-A1763A",
+          "F-5150D6",
+          "F-3848ED",
+          "F-D3645A",
+          "F-097ADE",
+          "F-AFC763",
+          "F-76106D"
         ],
         "metadata": {
           "file": "backend/schema.sql"
@@ -402,8 +402,8 @@
           "IN_MOBILE"
         ],
         "finding_ids": [
-          "F-73A7D7",
-          "F-015F5C"
+          "F-A9E5AA",
+          "F-7B60A4"
         ],
         "metadata": {
           "file": "infra/logrotate.conf"
@@ -417,8 +417,8 @@
           "IDENTITY_DOCUMENTS"
         ],
         "finding_ids": [
-          "F-D78D90",
-          "F-BF7710"
+          "F-3E5A6F",
+          "F-E05461"
         ],
         "metadata": {
           "file": "infra/main.tf"
@@ -433,8 +433,8 @@
           "IN_PAN"
         ],
         "finding_ids": [
-          "F-FB60D4",
-          "F-6B1338"
+          "F-77F90E",
+          "F-56AB3D"
         ],
         "metadata": {
           "endpoint": "POST /api/partner-sync"
@@ -449,7 +449,7 @@
           "IN_PAN"
         ],
         "finding_ids": [
-          "F-66B2FC"
+          "F-F3E92A"
         ],
         "metadata": {
           "destination": "api.openai.com"
@@ -463,7 +463,7 @@
           "BEHAVIORAL_TELEMETRY"
         ],
         "finding_ids": [
-          "F-3C8F13"
+          "F-2F2CCE"
         ],
         "metadata": {
           "file": "frontend/index.html"
@@ -477,7 +477,7 @@
         "target": "elem_dob",
         "label": "Collect DOB",
         "compliant": false,
-        "finding_id": "F-AE5440",
+        "finding_id": "F-6398F6",
         "act_section": "Section 6"
       },
       {
@@ -504,7 +504,7 @@
         "target": "elem_aadhaar",
         "label": "Hardcoded Aadhaar Fixture",
         "compliant": false,
-        "finding_id": "F-77FEE6",
+        "finding_id": "F-E1933A",
         "act_section": "Section 8(5)"
       },
       {
@@ -513,7 +513,7 @@
         "target": "srv_auth",
         "label": "Register Minor Without Consent",
         "compliant": false,
-        "finding_id": "F-25A092",
+        "finding_id": "F-C1EB84",
         "act_section": "Section 9(1)"
       },
       {
@@ -540,7 +540,7 @@
         "target": "srv_user_api",
         "label": "Expose via IDOR Lookup",
         "compliant": false,
-        "finding_id": "F-9D3A7F",
+        "finding_id": "F-4380A4",
         "act_section": "Section 8(5)"
       },
       {
@@ -549,7 +549,7 @@
         "target": "sink_analytics",
         "label": "Unconditional Beacon",
         "compliant": false,
-        "finding_id": "F-3C8F13",
+        "finding_id": "F-2F2CCE",
         "act_section": "Section 4"
       },
       {
@@ -558,7 +558,7 @@
         "target": "sink_logs",
         "label": "Raw PII Logger.info()",
         "compliant": false,
-        "finding_id": "F-73A7D7",
+        "finding_id": "F-A9E5AA",
         "act_section": "Section 8(5)"
       },
       {
@@ -567,7 +567,7 @@
         "target": "sink_db",
         "label": "Store Plaintext PII",
         "compliant": false,
-        "finding_id": "F-12A11C",
+        "finding_id": "F-097ADE",
         "act_section": "Section 8(5)"
       },
       {
@@ -576,7 +576,7 @@
         "target": "srv_ai_risk",
         "label": "Forward PII to AI Risk",
         "compliant": false,
-        "finding_id": "F-66B2FC",
+        "finding_id": "F-F3E92A",
         "act_section": "Section 8(5)"
       },
       {
@@ -585,7 +585,7 @@
         "target": "sink_openai",
         "label": "ChatCompletions (Raw PII)",
         "compliant": false,
-        "finding_id": "F-66B2FC",
+        "finding_id": "F-F3E92A",
         "act_section": "Section 8(5)"
       },
       {
@@ -594,7 +594,7 @@
         "target": "sink_partner",
         "label": "Unguarded Sync (No Consent)",
         "compliant": false,
-        "finding_id": "F-FB60D4",
+        "finding_id": "F-77F90E",
         "act_section": "Section 6"
       },
       {
@@ -603,14 +603,14 @@
         "target": "sink_s3",
         "label": "Upload Doc (Public Read)",
         "compliant": false,
-        "finding_id": "F-D78D90",
+        "finding_id": "F-3E5A6F",
         "act_section": "Section 8(5)"
       }
     ]
   },
   "findings": [
     {
-      "id": "F-25A092",
+      "id": "F-C1EB84",
       "check_id": "CHD-001",
       "title": "Under-18 user registered without verifiable parental consent (CHD-001: DPDP Act §9)",
       "category": "children",
@@ -621,7 +621,7 @@
       "severity_reason": "DPDP Act Section 9(1): Section 9(1) prohibits processing children's data without verifiable parental consent. Accepting DOB without an age gate or parental consent flow is a direct statutory violation.\n. Statutory exposure band: Up to ₹200 crore.",
       "evidence": {
         "file": "backend/main.py",
-        "line": 125,
+        "line": 127,
         "snippet": "VIOLATION CHD-001 & CHD-002: Accepts date of birth for minor (<18) without verifiable parental consent check.",
         "data_types": [],
         "masked_sample": null
@@ -652,7 +652,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-77FEE6",
+      "id": "F-E1933A",
       "check_id": "DISC-001",
       "title": "Verhoeff-valid Aadhaar number detected in code/seed data (XXXX-XXXX-4152)",
       "category": "Data Discovery & Inventory",
@@ -696,7 +696,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-73A7D7",
+      "id": "F-A9E5AA",
       "check_id": "LOG-001",
       "title": "Raw PII field logged to stdout/logger (LOG-001: DPDP Act §8)",
       "category": "logging",
@@ -707,7 +707,7 @@
       "severity_reason": "DPDP Act Section 8(5): Rule 6(1)(a) and (c) require masking/obfuscation of personal data before storage in logs. Passing raw Aadhaar, PAN, or phone to logger.info, print(), or console.log directly violates this obligation.\n. Statutory exposure band: Up to ₹250 crore.",
       "evidence": {
         "file": "backend/main.py",
-        "line": 170,
+        "line": 172,
         "snippet": "VIOLATION LOG-001 & LOG-002: Logs plaintext Aadhaar, PAN, and Phone directly to stdout/logger.",
         "data_types": [],
         "masked_sample": null
@@ -738,7 +738,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-4E7EF2",
+      "id": "F-697CC6",
       "check_id": "LOG-002",
       "title": "Full request payload logged (LOG-002: DPDP Act §8)",
       "category": "logging",
@@ -749,7 +749,7 @@
       "severity_reason": "DPDP Act Section 8(5): Runtime log inspection proving unmasked PII in container stdout is irrefutable evidence of a live logging safeguard violation.\n. Statutory exposure band: Up to ₹250 crore.",
       "evidence": {
         "file": "backend/main.py",
-        "line": 222,
+        "line": 224,
         "snippet": "logger.info(f\"Simulating webhook dispatch to partner '{payload.partner_id}' with user PII payload.\")",
         "data_types": [],
         "masked_sample": null
@@ -780,7 +780,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-E4B924",
+      "id": "F-5FA247",
       "check_id": "SEC-001",
       "title": "PII field 'phone' (IN_MOBILE) defined as plaintext without encryption",
       "category": "Security Safeguards",
@@ -824,7 +824,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-603AE6",
+      "id": "F-0B93BB",
       "check_id": "SEC-001",
       "title": "PII field 'aadhaar' (IN_AADHAAR) defined as plaintext without encryption",
       "category": "Security Safeguards",
@@ -868,7 +868,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-6E6FE5",
+      "id": "F-3F85E9",
       "check_id": "SEC-001",
       "title": "PII field 'pan' (IN_PAN) defined as plaintext without encryption",
       "category": "Security Safeguards",
@@ -912,7 +912,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-CB7840",
+      "id": "F-A1763A",
       "check_id": "SEC-001",
       "title": "PII field 'upi_id' (IN_UPI) defined as plaintext without encryption",
       "category": "Security Safeguards",
@@ -956,7 +956,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-E9F0A8",
+      "id": "F-5150D6",
       "check_id": "SEC-001",
       "title": "Plaintext PII column 'phone' (IN_MOBILE) stored without encryption in table 'users'",
       "category": "Security Safeguards",
@@ -1000,7 +1000,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-CDD58A",
+      "id": "F-3848ED",
       "check_id": "SEC-001",
       "title": "Plaintext PII column 'aadhaar' (IN_AADHAAR) stored without encryption in table 'users'",
       "category": "Security Safeguards",
@@ -1044,7 +1044,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-8F57B6",
+      "id": "F-D3645A",
       "check_id": "SEC-001",
       "title": "Plaintext PII column 'pan' (IN_PAN) stored without encryption in table 'users'",
       "category": "Security Safeguards",
@@ -1088,7 +1088,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-12A11C",
+      "id": "F-097ADE",
       "check_id": "SEC-001",
       "title": "Plaintext PII column 'upi_id' (IN_UPI) stored without encryption in table 'users'",
       "category": "Security Safeguards",
@@ -1132,7 +1132,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-EC3D74",
+      "id": "F-CB94A6",
       "check_id": "SEC-003",
       "title": "Hardcoded secret in environment/config file (SEC-003: DPDP Act §8)",
       "category": "security",
@@ -1174,7 +1174,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-9D3A7F",
+      "id": "F-4380A4",
       "check_id": "SEC-005",
       "title": "User KYC data endpoint lacks authentication (IDOR vulnerability) (SEC-005: DPDP Act §8)",
       "category": "security",
@@ -1185,7 +1185,7 @@
       "severity_reason": "DPDP Act Section 8(5): Rule 6(1)(b) mandates access controls on personal data systems. An API that returns any user's KYC record without authentication or authorization is an Insecure Direct Object Reference (IDOR) and a critical safeguard failure.\n. Statutory exposure band: Up to ₹250 crore.",
       "evidence": {
         "file": "backend/main.py",
-        "line": 250,
+        "line": 252,
         "snippet": "@app.get(\"/api/users/{user_id}\")",
         "data_types": [],
         "masked_sample": null
@@ -1216,7 +1216,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-D78D90",
+      "id": "F-3E5A6F",
       "check_id": "SEC-008",
       "title": "S3 bucket public ACL / public access enabled: data exposed (SEC-008: DPDP Act §8)",
       "category": "security",
@@ -1258,7 +1258,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-66B2FC",
+      "id": "F-F3E92A",
       "check_id": "TP-002",
       "title": "Raw Indian PII forwarded to third-party LLM API (TP-002: DPDP Act §8)",
       "category": "third_party",
@@ -1300,7 +1300,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-B76D50",
+      "id": "F-96615C",
       "check_id": "BR-001",
       "title": "Missing Data Breach Incident Response Runbook (Mandatory under DPDP Rules Rule 7)",
       "category": "Breach Response & Governance",
@@ -1342,7 +1342,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-FB60D4",
+      "id": "F-77F90E",
       "check_id": "CON-001",
       "title": "PII shared with partner without consent check (CON-001: DPDP Act §6)",
       "category": "consent",
@@ -1353,7 +1353,7 @@
       "severity_reason": "DPDP Act Section 5, Section 6(1): Processing personal data without a valid consent artifact is unlawful under Section 6(1). Every data-collecting route must verify consent before processing.\n. Statutory exposure band: Up to ₹50 crore.",
       "evidence": {
         "file": "backend/main.py",
-        "line": 197,
+        "line": 199,
         "snippet": "VIOLATION CON-001, CON-004, CON-005, TP-004:",
         "data_types": [],
         "masked_sample": null
@@ -1384,7 +1384,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-AE5440",
+      "id": "F-6398F6",
       "check_id": "CON-006",
       "title": "'Accept Only' consent banner lacks an equal-prominence 'Reject' option (Dark Pattern)",
       "category": "Consent Architecture",
@@ -1426,7 +1426,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-52E818",
+      "id": "F-D52B9F",
       "check_id": "DISC-002",
       "title": "Permanent Account Number (PAN) detected in code/seed data (ABCPE****F)",
       "category": "Data Discovery & Inventory",
@@ -1470,7 +1470,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-9A1A18",
+      "id": "F-0CBCEF",
       "check_id": "DISC-002",
       "title": "Permanent Account Number (PAN) detected in code/seed data (XYZPV****K)",
       "category": "Data Discovery & Inventory",
@@ -1514,7 +1514,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-B22DE7",
+      "id": "F-2C1004",
       "check_id": "DISC-003",
       "title": "UPI Virtual Private Address (VPA) detected in code/seed data (ra****@okaxis)",
       "category": "Data Discovery & Inventory",
@@ -1558,7 +1558,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-C9D9E7",
+      "id": "F-F6D383",
       "check_id": "DISC-003",
       "title": "UPI Virtual Private Address (VPA) detected in code/seed data (pr****@ybl)",
       "category": "Data Discovery & Inventory",
@@ -1602,7 +1602,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-015F5C",
+      "id": "F-7B60A4",
       "check_id": "LOG-003",
       "title": "Log rotation set to 7 days (< 365 required by DPDP Rules Rule 8)",
       "category": "retention",
@@ -1644,7 +1644,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-F890E6",
+      "id": "F-4F84F7",
       "check_id": "RET-002",
       "title": "User deletion performs soft-delete only; PII retained in database (RET-002: DPDP Act §8)",
       "category": "retention",
@@ -1655,7 +1655,7 @@
       "severity_reason": "DPDP Act Section 8(7), Section 12(3): Section 12(3) gives Data Principals the right to erasure. Setting is_deleted=True while retaining Aadhaar/PAN/phone in the same row does not constitute erasure.\n. Statutory exposure band: Up to ₹50 crore.",
       "evidence": {
         "file": "backend/main.py",
-        "line": 287,
+        "line": 289,
         "snippet": "VIOLATION RET-002: Soft delete only — sets is_deleted = 1 but leaves raw PII intact in database.",
         "data_types": [],
         "masked_sample": null
@@ -1686,7 +1686,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-01051E",
+      "id": "F-426482",
       "check_id": "SEC-006",
       "title": "API response returns raw unmasked Aadhaar and PAN (SEC-006: DPDP Act §8)",
       "category": "security",
@@ -1697,7 +1697,7 @@
       "severity_reason": "DPDP Act Section 8(4), Section 8(5): Data minimisation under Section 8(4) requires only the minimum necessary data to be returned. SELECT * or returning raw ORM objects exposes fields beyond what the client legitimately needs, violating data minimisation.\n. Statutory exposure band: Up to ₹250 crore.",
       "evidence": {
         "file": "backend/main.py",
-        "line": 216,
+        "line": 218,
         "snippet": "\"aadhaar\": user[\"aadhaar\"],  # VIOLATION TP-004: Unminimized sensitive PII transfer",
         "data_types": [],
         "masked_sample": null
@@ -1728,7 +1728,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-CC551B",
+      "id": "F-FF184F",
       "check_id": "SEC-007",
       "title": "Dockerfile USER root: container runs as root (SEC-007)",
       "category": "security",
@@ -1770,7 +1770,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-A914BC",
+      "id": "F-B626FD",
       "check_id": "SEC-009",
       "title": "DEBUG mode enabled in production environment (SEC-009: DPDP Act §8)",
       "category": "security",
@@ -1812,7 +1812,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-0D3DFB",
+      "id": "F-26D0B7",
       "check_id": "SEC-009",
       "title": "DEBUG mode enabled in production environment (SEC-009: DPDP Act §8)",
       "category": "security",
@@ -1854,7 +1854,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-3C8F13",
+      "id": "F-2F2CCE",
       "check_id": "TP-001",
       "title": "Third-party tracking beacon (Segment / Custom Analytics) triggered unconditionally without prior consent",
       "category": "Third-Party & Cross-Border",
@@ -1898,7 +1898,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-6B1338",
+      "id": "F-56AB3D",
       "check_id": "TP-004",
       "title": "Aadhaar shared in outbound payload without consent check (TP-004: DPDP Act §6)",
       "category": "third_party",
@@ -1909,8 +1909,8 @@
       "severity_reason": "DPDP Act Section 6, Section 8(2): Third-party data sharing must be gated on explicit, purpose-specific consent. Transmitting Aadhaar/PAN to a partner webhook without consent verification or field minimisation violates Section 8(2).\n. Statutory exposure band: Up to ₹50 crore.",
       "evidence": {
         "file": "backend/main.py",
-        "line": 216,
-        "snippet": "\"aadhaar\": user[\"aadhaar\"],  # VIOLATION TP-004: Unminimized sensitive PII transfer",
+        "line": 213,
+        "snippet": "external_sync_payload = {",
         "data_types": [],
         "masked_sample": null
       },
@@ -1940,7 +1940,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-BC3617",
+      "id": "F-AC85B1",
       "check_id": "CON-007",
       "title": "Privacy notice / consent interface omits mandatory Grievance Officer / DPO contact details",
       "category": "Consent Architecture",
@@ -1982,7 +1982,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-986D56",
+      "id": "F-AFC763",
       "check_id": "RET-001",
       "title": "Data model stores PII but lacks retention TTL / automated expiry specification",
       "category": "Data Retention & Erasure",
@@ -2029,7 +2029,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-16EFBA",
+      "id": "F-76106D",
       "check_id": "RET-001",
       "title": "Table 'users' stores PII but lacks retention TTL or expiry column",
       "category": "Data Retention & Erasure",
@@ -2076,7 +2076,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-BF7710",
+      "id": "F-E05461",
       "check_id": "TP-003",
       "title": "Cloud region 'us-east-1' is outside India (requires ap-south-1/2, asia-south1/2, or India Azure region)",
       "category": "third_party",
@@ -2118,7 +2118,7 @@
       "status": "OPEN"
     },
     {
-      "id": "F-C6E775",
+      "id": "F-8805BA",
       "check_id": "RGT-001",
       "title": "Missing Data Principal Rights endpoint for personal data summary / access",
       "category": "Data Principal Rights",

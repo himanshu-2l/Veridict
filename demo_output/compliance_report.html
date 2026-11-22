@@ -264,9 +264,9 @@
             <h1>Digital Personal Data Protection Assessment Report</h1>
             <div class="meta-line">
                 Target: <span class="mono">target-app</span> &middot;
-                Scan ID: <span class="mono">scan_20261122_214135</span> &middot;
-                Timestamp: <span class="mono">2026-11-22 21:41:35 UTC</span> &middot;
-                Duration: <span class="mono tabular">0.16s</span>
+                Scan ID: <span class="mono">scan_20261122_225856</span> &middot;
+                Timestamp: <span class="mono">2026-11-22 22:58:56 UTC</span> &middot;
+                Duration: <span class="mono tabular">0.17s</span>
             </div>
         </div>
         <div class="no-print">
@@ -279,7 +279,7 @@
         <div class="card">
             <div class="card-label">Compliance Score</div>
             <div class="metric-value tabular">
-                <span>0 / 100</span>
+                <span>29 / 100</span>
                 <span class="badge grade-F mono">Grade F</span>
             </div>
             <div class="metric-sub">Deterministic rule-weighted index</div>
@@ -570,7 +570,7 @@
                     </td>
                     <td style="max-width: 340px;">
                         <div style="font-weight: 500;">Under-18 user registered without verifiable parental consent (CHD-001: DPDP Act §9)</div>
-                        <div class="file-loc mono">backend/main.py:125</div>
+                        <div class="file-loc mono">backend/main.py:127</div>
                         
                         <div class="code-block mono">VIOLATION CHD-001 &amp; CHD-002: Accepts date of birth for minor (&lt;18) without verifiable parental consent check.</div>
                         
@@ -622,7 +622,7 @@
                     </td>
                     <td style="max-width: 340px;">
                         <div style="font-weight: 500;">Raw PII field logged to stdout/logger (LOG-001: DPDP Act §8)</div>
-                        <div class="file-loc mono">backend/main.py:170</div>
+                        <div class="file-loc mono">backend/main.py:172</div>
                         
                         <div class="code-block mono">VIOLATION LOG-001 &amp; LOG-002: Logs plaintext Aadhaar, PAN, and Phone directly to stdout/logger.</div>
                         
@@ -648,7 +648,7 @@
                     </td>
                     <td style="max-width: 340px;">
                         <div style="font-weight: 500;">Full request payload logged (LOG-002: DPDP Act §8)</div>
-                        <div class="file-loc mono">backend/main.py:222</div>
+                        <div class="file-loc mono">backend/main.py:224</div>
                         
                         <div class="code-block mono">logger.info(f&#34;Simulating webhook dispatch to partner &#39;{payload.partner_id}&#39; with user PII payload.&#34;)</div>
                         
@@ -908,7 +908,7 @@
                     </td>
                     <td style="max-width: 340px;">
                         <div style="font-weight: 500;">User KYC data endpoint lacks authentication (IDOR vulnerability) (SEC-005: DPDP Act §8)</div>
-                        <div class="file-loc mono">backend/main.py:250</div>
+                        <div class="file-loc mono">backend/main.py:252</div>
                         
                         <div class="code-block mono">@app.get(&#34;/api/users/{user_id}&#34;)</div>
                         
@@ -1012,7 +1012,7 @@
                     </td>
                     <td style="max-width: 340px;">
                         <div style="font-weight: 500;">PII shared with partner without consent check (CON-001: DPDP Act §6)</div>
-                        <div class="file-loc mono">backend/main.py:197</div>
+                        <div class="file-loc mono">backend/main.py:199</div>
                         
                         <div class="code-block mono">VIOLATION CON-001, CON-004, CON-005, TP-004:</div>
                         
@@ -1194,7 +1194,7 @@
                     </td>
                     <td style="max-width: 340px;">
                         <div style="font-weight: 500;">User deletion performs soft-delete only; PII retained in database (RET-002: DPDP Act §8)</div>
-                        <div class="file-loc mono">backend/main.py:287</div>
+                        <div class="file-loc mono">backend/main.py:289</div>
                         
                         <div class="code-block mono">VIOLATION RET-002: Soft delete only — sets is_deleted = 1 but leaves raw PII intact in database.</div>
                         
@@ -1220,7 +1220,7 @@
                     </td>
                     <td style="max-width: 340px;">
                         <div style="font-weight: 500;">API response returns raw unmasked Aadhaar and PAN (SEC-006: DPDP Act §8)</div>
-                        <div class="file-loc mono">backend/main.py:216</div>
+                        <div class="file-loc mono">backend/main.py:218</div>
                         
                         <div class="code-block mono">&#34;aadhaar&#34;: user[&#34;aadhaar&#34;],  # VIOLATION TP-004: Unminimized sensitive PII transfer</div>
                         
@@ -1350,9 +1350,9 @@
                     </td>
                     <td style="max-width: 340px;">
                         <div style="font-weight: 500;">Aadhaar shared in outbound payload without consent check (TP-004: DPDP Act §6)</div>
-                        <div class="file-loc mono">backend/main.py:216</div>
+                        <div class="file-loc mono">backend/main.py:213</div>
                         
-                        <div class="code-block mono">&#34;aadhaar&#34;: user[&#34;aadhaar&#34;],  # VIOLATION TP-004: Unminimized sensitive PII transfer</div>
+                        <div class="code-block mono">external_sync_payload = {</div>
                         
                     </td>
                     <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
