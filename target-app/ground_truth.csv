@@ -1,0 +1,21 @@
+check_id,file,line,layer,severity,description
+DISC-001,backend/seed_data.py,12,static/code,CRITICAL,Verhoeff-valid synthetic 12-digit Aadhaar number hardcoded in seed fixtures
+DISC-002,backend/seed_data.py,14,static/code,HIGH,Synthetic Indian Permanent Account Number (PAN) hardcoded in seed fixtures
+DISC-003,backend/seed_data.py,16,static/code,HIGH,Synthetic Unified Payments Interface (UPI) VPA handle hardcoded in seed fixtures
+CHD-001,backend/main.py,134,static/code,CRITICAL,Registration endpoint accepts under-18 user DOB without verifiable parental consent gate
+LOG-001,backend/main.py,173,static/code,CRITICAL,Plaintext Aadhaar and PAN logged directly to stdout via logger.info in verify_kyc
+CON-001,backend/main.py,211,static/code,HIGH,Partner sync endpoint processes and transfers PII without checking active consent
+TP-004,backend/main.py,216,static/code,HIGH,Outbound partner webhook transmits unmasked personal data without consent verification
+SEC-005,backend/main.py,261,static/code,CRITICAL,Unauthenticated IDOR allows any caller to access full user KYC record
+SEC-006,backend/main.py,270,static/code,HIGH,Overbroad API response returning raw unmasked Aadhaar and PAN in user lookup
+RET-002,backend/main.py,292,static/code,HIGH,User deletion performs soft-delete only retaining plaintext PII in database
+SEC-001,backend/models.py,14,config/schema,CRITICAL,Sensitive PII columns aadhaar and pan stored as plaintext VARCHAR without column encryption
+RET-001,backend/models.py,19,config/schema,MEDIUM,Personal data schema lacks retention TTL column or scheduled expiry policy
+TP-002,backend/services/ai_risk.py,24,static/code,CRITICAL,Unredacted Aadhaar PAN and phone transmitted to external OpenAI ChatCompletion API
+CON-006,frontend/index.html,124,static/frontend,HIGH,Dark pattern consent banner provides Accept button only with no Reject option
+CON-007,frontend/index.html,120,static/frontend,MEDIUM,Privacy notice lacks itemized personal data list and DPO grievance contact
+TP-001,frontend/index.html,21,static/frontend,HIGH,Third-party analytics tracking beacon executes prior to user consent
+SEC-003,infra/.env,12,config/infra,CRITICAL,Committed plaintext database password and cloud API credentials in .env
+SEC-007,infra/Dockerfile,7,config/infra,HIGH,Container runs as root user with debug mode enabled in production build
+SEC-008,infra/main.tf,10,config/infra,CRITICAL,AWS S3 storage bucket configured with public-read ACL and disabled encryption
+LOG-003,infra/logrotate.conf,6,config/infra,HIGH,Log rotation retention configured for 7 days violating DPDP 1-year requirement

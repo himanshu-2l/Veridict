@@ -1,0 +1,20 @@
+# KycPay Backend Container Definition
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# VIOLATION SEC-007: Container explicitly executes as privileged root user
+USER root
+
+# VIOLATION SEC-007: Production image built with verbose DEBUG mode enabled
+ENV DEBUG=True
+ENV PYTHONUNBUFFERED=1
+
+COPY requirements.txt /app/
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . /app/
+
+EXPOSE 8000
+
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
