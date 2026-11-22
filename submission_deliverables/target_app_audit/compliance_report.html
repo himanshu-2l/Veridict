@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPDP-Proof Compliance Assessment Report — target-app</title>
+    <style>
+        :root {
+            --bg-canvas: #FAFAFA;
+            --bg-surface: #FFFFFF;
+            --bg-subtle: #F4F4F5;
+            --bg-code: #0F172A;
+            --border-hairline: #E4E4E7;
+            --text-primary: #09090B;
+            --text-secondary: #52525B;
+            --text-muted: #71717A;
+            --accent-primary: #0F172A;
+        }
+        * { box-sizing: border-box; }
+        @page {
+            size: A4 landscape;
+            margin: 14mm;
+        }
+        body {
+            margin: 0;
+            padding: 32px 24px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-primary);
+            background-color: var(--bg-canvas);
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid var(--border-hairline);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+        }
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .brand-mark {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid var(--text-primary);
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .brand-name {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+        .meta-line {
+            margin-top: 6px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .btn-print {
+            background: var(--accent-primary);
+            color: #FFFFFF;
+            border: 1px solid var(--accent-primary);
+            border-radius: 4px;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        /* Cards & Grids */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 6px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+        .metrics-grid .card, .two-col .card {
+            margin-bottom: 0;
+        }
+        .card-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .metric-value {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+        .metric-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0 0 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .section-count {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid transparent;
+            line-height: 1.4;
+        }
+        .sev-CRITICAL, .grade-F, .grade-D {
+            color: #B91C1C;
+            background: #FEF2F2;
+            border-color: #FECACA;
+        }
+        .sev-HIGH, .grade-C {
+            color: #B45309;
+            background: #FFFBEB;
+            border-color: #FDE68A;
+        }
+        .sev-MEDIUM, .grade-B {
+            color: #1D4ED8;
+            background: #EFF6FF;
+            border-color: #BFDBFE;
+        }
+        .sev-LOW {
+            color: #475569;
+            background: #F8FAFC;
+            border-color: #E2E8F0;
+        }
+        .badge-pass, .grade-A {
+            color: #047857;
+            background: #ECFDF5;
+            border-color: #A7F3D0;
+        }
+        .badge-neutral {
+            color: var(--text-secondary);
+            background: var(--bg-subtle);
+            border-color: var(--border-hairline);
+        }
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        th {
+            text-align: left;
+            padding: 8px 10px;
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border-top: 1px solid var(--border-hairline);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-hairline);
+            vertical-align: top;
+            color: var(--text-primary);
+        }
+        tr:last-child td { border-bottom: none; }
+        .code-block {
+            background: var(--bg-code);
+            color: #E2E8F0;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-top: 6px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .file-loc {
+            color: var(--text-secondary);
+            font-size: 11px;
+            margin-top: 3px;
+        }
+        .footer {
+            border-top: 1px solid var(--border-hairline);
+            margin-top: 28px;
+            padding-top: 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        @media print {
+            body { background: #FFFFFF; padding: 0; }
+            .no-print { display: none; }
+            .card { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <header class="header">
+        <div>
+            <div class="brand-row">
+                <span class="brand-mark mono">DP</span>
+                <span class="brand-name">DPDP-Proof v1.0 &middot; Technical Compliance Audit</span>
+            </div>
+            <h1>Digital Personal Data Protection Assessment Report</h1>
+            <div class="meta-line">
+                Target: <span class="mono">target-app</span> &middot;
+                Scan ID: <span class="mono">scan_20261122_230956</span> &middot;
+                Timestamp: <span class="mono">2026-11-22 23:09:56 UTC</span> &middot;
+                Duration: <span class="mono tabular">0.23s</span>
+            </div>
+        </div>
+        <div class="no-print">
+            <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+        </div>
+    </header>
+
+    <!-- Executive Metric Strip -->
+    <section class="metrics-grid">
+        <div class="card">
+            <div class="card-label">Compliance Score</div>
+            <div class="metric-value tabular">
+                <span>29 / 100</span>
+                <span class="badge grade-F mono">Grade F</span>
+            </div>
+            <div class="metric-sub">Deterministic rule-weighted index</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Total Violations</div>
+            <div class="metric-value tabular mono">36</div>
+            <div class="metric-sub mono tabular">
+                16 Crit &middot; 15 High &middot; 4 Med &middot; 1 Low
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Max Statutory Exposure</div>
+            <div class="metric-value tabular mono" style="color: #B91C1C;">
+                Up to &#8377;250 Cr
+            </div>
+            <div class="metric-sub">DPDP Act 2023 Schedule ceiling</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Personal Data Inventory</div>
+            <div class="metric-value tabular mono">6 Types</div>
+            <div class="metric-sub mono tabular">
+                3 Storage &middot; 3 Outbound/AI Sinks
+            </div>
+        </div>
+    </section>
+
+    <!-- Statutory Exposure Ledger & PBOM Summary -->
+    <section class="two-col">
+        <div class="card">
+            <div class="section-title">
+                <span>Statutory Penalty Exposure Ledger</span>
+                <span class="section-count mono">DPDP Act 2023 Schedule</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Statutory Tier</th>
+                        <th>Ceiling</th>
+                        <th>Findings</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td>Tier 1: Major Security / Safeguard Breach (Up to ₹250 Cr)</td>
+                        <td class="mono tabular" style="color: #B91C1C; font-weight: 600;">&#8377;250 Cr</td>
+                        <td class="mono tabular">24</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Tier 2: Children Privacy / Breach Reporting (Up to ₹200 Cr)</td>
+                        <td class="mono tabular" style="color: #B91C1C; font-weight: 600;">&#8377;200 Cr</td>
+                        <td class="mono tabular">2</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Tier 3: Notice, Consent &amp; Rights Default (Up to ₹50 Cr)</td>
+                        <td class="mono tabular" style="color: #B91C1C; font-weight: 600;">&#8377;50 Cr</td>
+                        <td class="mono tabular">10</td>
+                    </tr>
+                    
+                    
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <div class="section-title">
+                <span>Personal Data Bill of Materials (PBOM)</span>
+                <span class="section-count mono">6 Elements</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Personal Data Element</th>
+                        <th>PII Code</th>
+                        <th>Locations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td>
+                            <div style="font-weight: 500;">Aadhaar Number</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Official Government Identifier (UIDAI)</div>
+                        </td>
+                        <td class="mono">IN_AADHAAR</td>
+                        <td class="mono" style="font-size: 11px; color: var(--text-secondary);">backend/main.py, backend/models.py, backend/schema.sql, backend/seed_data.py, backend/services/ai_risk.py</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <div style="font-weight: 500;">Permanent Account Number (PAN)</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Financial &amp; Tax Identifier</div>
+                        </td>
+                        <td class="mono">IN_PAN</td>
+                        <td class="mono" style="font-size: 11px; color: var(--text-secondary);">backend/main.py, backend/models.py, backend/schema.sql, backend/seed_data.py, backend/services/ai_risk.py</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <div style="font-weight: 500;">UPI Virtual Private Address (VPA)</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Payment &amp; Banking Identifier</div>
+                        </td>
+                        <td class="mono">IN_UPI</td>
+                        <td class="mono" style="font-size: 11px; color: var(--text-secondary);">backend/models.py, backend/schema.sql, backend/seed_data.py</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <div style="font-weight: 500;">Mobile Number</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Direct Contact Identifier</div>
+                        </td>
+                        <td class="mono">IN_MOBILE</td>
+                        <td class="mono" style="font-size: 11px; color: var(--text-secondary);">backend/main.py, backend/services/ai_risk.py</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <div style="font-weight: 500;">Date of Birth / Age</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Special Category (Age Verification / Child Data)</div>
+                        </td>
+                        <td class="mono">IN_DOB</td>
+                        <td class="mono" style="font-size: 11px; color: var(--text-secondary);">backend/main.py</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <div style="font-weight: 500;">Behavioral Analytics / Cookies</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Behavioral Telemetry</div>
+                        </td>
+                        <td class="mono">BEHAVIORAL_TELEMETRY</td>
+                        <td class="mono" style="font-size: 11px; color: var(--text-secondary);">frontend/index.html</td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- PBOM Sinks Table -->
+    <section class="card">
+        <div class="section-title">
+            <span>Data Storage, Third-Party &amp; AI Processing Sinks</span>
+            <span class="section-count mono">PBOM Sinks</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sink Name</th>
+                    <th>Type &amp; Location</th>
+                    <th>Safeguard Posture</th>
+                    <th>Data Types</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td style="font-weight: 500;">users (Primary Database Table)</td>
+                    <td>
+                        <div>Relational Database (SQLite/PostgreSQL)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-muted);">backend/schema.sql, backend/models.py</div>
+                    </td>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">
+                            Plaintext
+                        </span>
+                        <span class="badge sev-HIGH mono">
+                            No TTL
+                        </span>
+                    </td>
+                    <td class="mono" style="font-size: 11px;">IN_AADHAAR, IN_PAN, IN_UPI, IN_MOBILE, IN_DOB</td>
+                </tr>
+                
+                <tr>
+                    <td style="font-weight: 500;">kycpay-user-documents (AWS S3 Bucket)</td>
+                    <td>
+                        <div>Cloud Object Storage (AWS S3)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-muted);">infra/main.tf</div>
+                    </td>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">
+                            Plaintext
+                        </span>
+                        <span class="badge sev-HIGH mono">
+                            No TTL
+                        </span>
+                    </td>
+                    <td class="mono" style="font-size: 11px;">IDENTITY_DOCUMENTS</td>
+                </tr>
+                
+                <tr>
+                    <td style="font-weight: 500;">/var/log/kycpay/app.log</td>
+                    <td>
+                        <div>Application Log File</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-muted);">infra/logrotate.conf</div>
+                    </td>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">
+                            Plaintext
+                        </span>
+                        <span class="badge sev-HIGH mono">
+                            No TTL
+                        </span>
+                    </td>
+                    <td class="mono" style="font-size: 11px;">IN_AADHAAR, IN_PAN, IN_MOBILE</td>
+                </tr>
+                
+                
+                <tr>
+                    <td style="font-weight: 500;">Partner Verification Webhook</td>
+                    <td>
+                        <div>External FinTech Partner API</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-muted);">https://partner.fintech-api.internal/v1/kyc/sync</div>
+                    </td>
+                    <td>
+                        <span class="badge sev-HIGH mono">
+                            No Consent Gate
+                        </span>
+                    </td>
+                    <td class="mono" style="font-size: 11px;">IN_AADHAAR, IN_PAN, IN_MOBILE</td>
+                </tr>
+                
+                <tr>
+                    <td style="font-weight: 500;">External Analytics Provider</td>
+                    <td>
+                        <div>Client-Side Behavioral Tracker</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-muted);">https://analytics.track.provider/collect</div>
+                    </td>
+                    <td>
+                        <span class="badge sev-HIGH mono">
+                            No Consent Gate
+                        </span>
+                    </td>
+                    <td class="mono" style="font-size: 11px;">BEHAVIORAL_TELEMETRY</td>
+                </tr>
+                
+                
+                <tr>
+                    <td style="font-weight: 500;">OpenAI Risk Engine (gpt-4o)</td>
+                    <td>
+                        <div>Third-Party Generative AI API (gpt-4o)</div>
+                    </td>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">
+                            Unredacted PII
+                        </span>
+                    </td>
+                    <td class="mono" style="font-size: 11px;">IN_AADHAAR, IN_PAN, IN_MOBILE</td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Detailed Findings Table -->
+    <section class="card">
+        <div class="section-title">
+            <span>DPDP Act 2023 &amp; Rules 2025 Findings</span>
+            <span class="section-count mono tabular">36 Findings</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Severity</th>
+                    <th>Check ID</th>
+                    <th>DPDP Provision &amp; Certainty</th>
+                    <th>Finding &amp; Masked Evidence</th>
+                    <th>Penalty Band</th>
+                    <th>Remediation Guidance</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">CHD-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 9(1)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 10, Rule 11, Rule 12</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Under-18 user registered without verifiable parental consent (CHD-001: DPDP Act §9)</div>
+                        <div class="file-loc mono">backend/main.py:127</div>
+                        
+                        <div class="code-block mono">VIOLATION CHD-001 &amp; CHD-002: Accepts date of birth for minor (&lt;18) without verifiable parental consent check.</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹200 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Add deterministic age gate: if age &lt; 18, return HTTP 403 requiring verifiable parental consent token. Implement the parental consent verification flow (OTP to parent&#39;s registered mobile, or DigiLocker-based verification).
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">DISC-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(4), Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Verhoeff-valid Aadhaar number detected in code/seed data (XXXX-XXXX-4152)</div>
+                        <div class="file-loc mono">backend/seed_data.py:12</div>
+                        
+                        <div class="code-block mono">&#34;aadhaar&#34;: &#34;XXXX-XXXX-4152&#34;,</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Remove all hardcoded Aadhaar numbers. Use synthetic Verhoeff-valid test fixtures generated at runtime (never committed). Store real Aadhaar encrypted at rest.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">LOG-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a), Rule 6(1)(c)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Raw PII field logged to stdout/logger (LOG-001: DPDP Act §8)</div>
+                        <div class="file-loc mono">backend/main.py:172</div>
+                        
+                        <div class="code-block mono">VIOLATION LOG-001 &amp; LOG-002: Logs plaintext Aadhaar, PAN, and Phone directly to stdout/logger.</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Replace all `logger.info(f&#34;...{payload.aadhaar}...&#34;)` with `logger.info(f&#34;...{mask_pii(payload.aadhaar)}...&#34;)`. Implement a central `mask_pii()` utility that truncates/hashes sensitive identifiers.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">LOG-002</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a), Rule 6(1)(c)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Full request payload logged (LOG-002: DPDP Act §8)</div>
+                        <div class="file-loc mono">backend/main.py:224</div>
+                        
+                        <div class="code-block mono">logger.info(f&#34;Simulating webhook dispatch to partner &#39;{payload.partner_id}&#39; with user PII payload.&#34;)</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Apply PATCH-LOG-MASK. After patching, re-run the KYC endpoint and confirm Aadhaar/PAN no longer appear in `docker logs` output.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">SEC-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">PII field &#39;phone&#39; (IN_MOBILE) defined as plaintext without encryption</div>
+                        <div class="file-loc mono">backend/models.py:11</div>
+                        
+                        <div class="code-block mono">phone: str</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">SEC-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">PII field &#39;aadhaar&#39; (IN_AADHAAR) defined as plaintext without encryption</div>
+                        <div class="file-loc mono">backend/models.py:14</div>
+                        
+                        <div class="code-block mono">aadhaar: str</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">SEC-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">PII field &#39;pan&#39; (IN_PAN) defined as plaintext without encryption</div>
+                        <div class="file-loc mono">backend/models.py:15</div>
+                        
+                        <div class="code-block mono">pan: str</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">SEC-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">PII field &#39;upi_id&#39; (IN_UPI) defined as plaintext without encryption</div>
+                        <div class="file-loc mono">backend/models.py:16</div>
+                        
+                        <div class="code-block mono">upi_id: str</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">SEC-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Plaintext PII column &#39;phone&#39; (IN_MOBILE) stored without encryption in table &#39;users&#39;</div>
+                        <div class="file-loc mono">backend/schema.sql:9</div>
+                        
+                        <div class="code-block mono">dob DATE NOT NULL,</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">SEC-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Plaintext PII column &#39;aadhaar&#39; (IN_AADHAAR) stored without encryption in table &#39;users&#39;</div>
+                        <div class="file-loc mono">backend/schema.sql:12</div>
+                        
+                        <div class="code-block mono">pan VARCHAR(10) NOT NULL,</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">SEC-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Plaintext PII column &#39;pan&#39; (IN_PAN) stored without encryption in table &#39;users&#39;</div>
+                        <div class="file-loc mono">backend/schema.sql:13</div>
+                        
+                        <div class="code-block mono">upi_id VARCHAR(50) NOT NULL,</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">SEC-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Plaintext PII column &#39;upi_id&#39; (IN_UPI) stored without encryption in table &#39;users&#39;</div>
+                        <div class="file-loc mono">backend/schema.sql:14</div>
+                        
+                        <div class="code-block mono">is_deleted BOOLEAN DEFAULT 0,</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">SEC-003</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Hardcoded secret in environment/config file (SEC-003: DPDP Act §8)</div>
+                        <div class="file-loc mono">infra/.env:12</div>
+                        
+                        <div class="code-block mono">DB_PASSWORD=[REDACTED]</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Rotate all exposed credentials immediately. Remove from repository history (git filter-repo). Inject secrets via CI/CD environment variables or a secrets manager. Add pre-commit secret scanning hooks (Gitleaks).
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">SEC-005</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(b)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">User KYC data endpoint lacks authentication (IDOR vulnerability) (SEC-005: DPDP Act §8)</div>
+                        <div class="file-loc mono">backend/main.py:252</div>
+                        
+                        <div class="code-block mono">@app.get(&#34;/api/users/{user_id}&#34;)</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Add JWT/Bearer authentication to all PII routes. Enforce ownership check: the authenticated user may only access their own record. Use FastAPI Depends(get_current_user) + ownership assertion.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">SEC-008</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a), Rule 6(1)(b)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">S3 bucket public ACL / public access enabled: data exposed (SEC-008: DPDP Act §8)</div>
+                        <div class="file-loc mono">infra/main.tf:10</div>
+                        
+                        <div class="code-block mono">acl    = &#34;public-read&#34;</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Set acl = &#34;private&#34;. Enable server_side_encryption_configuration with AES256 or aws:kms. Set block_public_acls, block_public_policy, ignore_public_acls, restrict_public_buckets all to true.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-CRITICAL mono">CRITICAL</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">TP-002</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(1), Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">interpretive</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Raw Indian PII forwarded to third-party LLM API (TP-002: DPDP Act §8)</div>
+                        <div class="file-loc mono">backend/services/ai_risk.py:11</div>
+                        
+                        <div class="code-block mono">VIOLATION TP-002: Passes raw user PII (Aadhaar, PAN, phone) directly into external LLM API without redaction.</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Wrap all outbound LLM calls with `redact_pii_before_llm(prompt)` using Presidio anonymization. Never pass raw Aadhaar/PAN/phone in prompt strings. Log redacted versions only.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-HIGH mono">HIGH</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">BR-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(6)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 7</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Missing Data Breach Incident Response Runbook (Mandatory under DPDP Rules Rule 7)</div>
+                        <div class="file-loc mono">docs/ (missing runbook):1</div>
+                        
+                        <div class="code-block mono">No breach response procedure found. DPDP Rules 2025 Rule 7 requires 6-hour intimation to Data Protection Board.</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹200 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Add a breach_runbook.md documenting the 72-hour DPB notification procedure. Implement an automated alerting webhook (PagerDuty/SNS) triggered on anomalous PII access patterns. Include a Rule 7 breach notice template.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-HIGH mono">HIGH</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">CON-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 5, Section 6(1)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 3, Rule 4</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">PII shared with partner without consent check (CON-001: DPDP Act §6)</div>
+                        <div class="file-loc mono">backend/main.py:199</div>
+                        
+                        <div class="code-block mono">VIOLATION CON-001, CON-004, CON-005, TP-004:</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹50 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Inject a FastAPI dependency `require_active_consent(user_id, purpose)` on every route that collects or processes personal data. Reject with HTTP 403 if no valid consent record exists.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-HIGH mono">HIGH</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">CON-006</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 6(1)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 3</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">&#39;Accept Only&#39; consent banner lacks an equal-prominence &#39;Reject&#39; option (Dark Pattern)</div>
+                        <div class="file-loc mono">frontend/index.html:124</div>
+                        
+                        <div class="code-block mono">&lt;button onclick=&#34;acceptAllCookies()&#34; class=&#34;bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded&#34;&gt;</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹50 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Add a &#39;Reject&#39; or &#39;Manage Preferences&#39; button with equivalent visual prominence to the &#39;Accept&#39; button. Record the rejection in consent_logs.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-HIGH mono">HIGH</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">DISC-002</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Permanent Account Number (PAN) detected in code/seed data (ABCPE****F)</div>
+                        <div class="file-loc mono">backend/seed_data.py:14</div>
+                        
+                        <div class="code-block mono">&#34;pan&#34;: &#34;ABCPE****F&#34;,</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Remove hardcoded PANs from source code. Use environment variables or secrets manager. Mask PAN as ABCDE****F in any logs or API responses.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-HIGH mono">HIGH</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">DISC-002</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Permanent Account Number (PAN) detected in code/seed data (XYZPV****K)</div>
+                        <div class="file-loc mono">backend/seed_data.py:27</div>
+                        
+                        <div class="code-block mono">&#34;pan&#34;: &#34;XYZPV****K&#34;,</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Remove hardcoded PANs from source code. Use environment variables or secrets manager. Mask PAN as ABCDE****F in any logs or API responses.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-HIGH mono">HIGH</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">DISC-003</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">UPI Virtual Private Address (VPA) detected in code/seed data (ra****@okaxis)</div>
+                        <div class="file-loc mono">backend/seed_data.py:16</div>
+                        
+                        <div class="code-block mono">&#34;upi_id&#34;: &#34;ra****@okaxis&#34;,</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Remove UPI/GSTIN/IFSC from code and test fixtures. Use Presidio masking in all API responses referencing these identifiers.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-HIGH mono">HIGH</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">DISC-003</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">UPI Virtual Private Address (VPA) detected in code/seed data (pr****@ybl)</div>
+                        <div class="file-loc mono">backend/seed_data.py:28</div>
+                        
+                        <div class="code-block mono">&#34;upi_id&#34;: &#34;pr****@ybl&#34;,</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Remove UPI/GSTIN/IFSC from code and test fixtures. Use Presidio masking in all API responses referencing these identifiers.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-HIGH mono">HIGH</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">LOG-003</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(e), Rule 8(3)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Log rotation set to 7 days (&lt; 365 required by DPDP Rules Rule 8)</div>
+                        <div class="file-loc mono">infra/logrotate.conf:6</div>
+                        
+                        <div class="code-block mono">rotate 7</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Change logrotate.conf `rotate 7` to `rotate 365`. Set Terraform CloudWatch log group retention_in_days to 365. Compress old logs and ship to cold storage for cost-effective long-term retention.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-HIGH mono">HIGH</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">RET-002</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(7), Section 12(3)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 8</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">User deletion performs soft-delete only; PII retained in database (RET-002: DPDP Act §8)</div>
+                        <div class="file-loc mono">backend/main.py:289</div>
+                        
+                        <div class="code-block mono">VIOLATION RET-002: Soft delete only — sets is_deleted = 1 but leaves raw PII intact in database.</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹50 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Implement cryptographic shredding: NULL out all PII columns (or encrypt with a discarded key) before setting is_deleted=True. Add a hard-delete path for DSAR erasure requests that removes the row entirely.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-HIGH mono">HIGH</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">SEC-006</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(4), Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(a)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">interpretive</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">API response returns raw unmasked Aadhaar and PAN (SEC-006: DPDP Act §8)</div>
+                        <div class="file-loc mono">backend/main.py:218</div>
+                        
+                        <div class="code-block mono">&#34;aadhaar&#34;: user[&#34;aadhaar&#34;],  # VIOLATION TP-004: Unminimized sensitive PII transfer</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Define explicit Pydantic response models with only required fields. Mask sensitive identifiers (Aadhaar -&gt; XXXX-XXXX-9012, PAN -&gt; ABCDE****F) in all API responses. Never use `SELECT *` in ORM queries.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-HIGH mono">HIGH</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">SEC-007</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6(1)(b)</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">interpretive</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Dockerfile USER root: container runs as root (SEC-007)</div>
+                        <div class="file-loc mono">infra/Dockerfile:7</div>
+                        
+                        <div class="code-block mono">USER root</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Add `USER appuser` after package installation in Dockerfile. Create a non-root system user. Bind database to 127.0.0.1 not 0.0.0.0. Remove DEBUG=True from production environment.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-HIGH mono">HIGH</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">SEC-009</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">DEBUG mode enabled in production environment (SEC-009: DPDP Act §8)</div>
+                        <div class="file-loc mono">infra/.env:5</div>
+                        
+                        <div class="code-block mono">DEBUG=True</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Set DEBUG=False in production. Add a generic error handler that logs details internally but returns only a sanitized error ID to clients. Remove inline exception details from API responses.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-HIGH mono">HIGH</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">SEC-009</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(5)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 6</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">DEBUG mode enabled in production environment (SEC-009: DPDP Act §8)</div>
+                        <div class="file-loc mono">infra/Dockerfile:10</div>
+                        
+                        <div class="code-block mono">ENV DEBUG=True</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹250 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Set DEBUG=False in production. Add a generic error handler that logs details internally but returns only a sanitized error ID to clients. Remove inline exception details from API responses.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-HIGH mono">HIGH</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">TP-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 6(1), Section 8(1)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 3</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Third-party tracking beacon (Segment / Custom Analytics) triggered unconditionally without prior consent</div>
+                        <div class="file-loc mono">frontend/index.html:21</div>
+                        
+                        <div class="code-block mono">analytics.track(&#34;page_view&#34;, { url: window.location.href, referrer: document.referrer });</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹50 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Initialize analytics SDKs only after user consent is recorded. Gate all analytics.track() / gtag() / fbq() calls behind a consent check wrapper. Load third-party scripts dynamically post-consent only.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-HIGH mono">HIGH</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">TP-004</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 6, Section 8(2)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 3</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Aadhaar shared in outbound payload without consent check (TP-004: DPDP Act §6)</div>
+                        <div class="file-loc mono">backend/main.py:213</div>
+                        
+                        <div class="code-block mono">external_sync_payload = {</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹50 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Add a consent gate to the partner sync route. Only transmit the minimum necessary fields. Mask Aadhaar/PAN in partner payloads. Log the data transfer with purpose and recipient for audit.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-MEDIUM mono">MEDIUM</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">CON-007</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 5, Section 8(9)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 3, Rule 9</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Privacy notice / consent interface omits mandatory Grievance Officer / DPO contact details</div>
+                        <div class="file-loc mono">frontend/index.html:114</div>
+                        
+                        <div class="code-block mono">&lt;!-- VIOLATION CON-006 &amp; CON-007: Dark Pattern Accept-Only Consent Banner without Reject Option &amp; Missing DPO Contact --&gt;</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹50 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Update privacy notice to list each data type (Aadhaar, PAN, UPI, phone, email), purpose, retention period, withdrawal link, and Grievance Officer email/phone with response timelines.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-MEDIUM mono">MEDIUM</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">RET-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(7)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 8</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Data model stores PII but lacks retention TTL / automated expiry specification</div>
+                        <div class="file-loc mono">backend/models.py:19</div>
+                        
+                        <div class="code-block mono"># VIOLATION RET-001: Missing retention TTL column (e.g. data_retention_expiry_date) or cleanup policy</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹50 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Add a `data_retention_expires_at TIMESTAMPTZ` column. Create a scheduled database job (pg_cron or Celery beat) that hard-deletes expired records and logs the deletion to an audit table.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-MEDIUM mono">MEDIUM</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">RET-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(7)</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 8</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Table &#39;users&#39; stores PII but lacks retention TTL or expiry column</div>
+                        <div class="file-loc mono">backend/schema.sql:4</div>
+                        
+                        <div class="code-block mono">CREATE TABLE users (contains 4 PII columns, no retention_ttl)</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹50 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Add a `data_retention_expires_at TIMESTAMPTZ` column. Create a scheduled database job (pg_cron or Celery beat) that hard-deletes expired records and logs the deletion to an audit table.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-MEDIUM mono">MEDIUM</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">TP-003</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 16</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 15</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">interpretive</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Cloud region &#39;us-east-1&#39; is outside India (requires ap-south-1/2, asia-south1/2, or India Azure region)</div>
+                        <div class="file-loc mono">infra/main.tf:4</div>
+                        
+                        <div class="code-block mono">region = &#34;us-east-1&#34;</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹50 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Change Terraform provider region to ap-south-1 (Mumbai) or ap-south-2 (Hyderabad). Update S3 bucket region. Add data residency policy tag to all resources storing personal data.
+
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <span class="badge sev-LOW mono">LOW</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">RGT-001</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">Section 8(9), Section 11, Section 13</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">Rule 9</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">settled</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">Missing Data Principal Rights endpoint for personal data summary / access</div>
+                        <div class="file-loc mono">backend/main.py:1</div>
+                        
+                        <div class="code-block mono">No GET /api/users/{id}/summary or data export endpoint implemented (DPDP Act §11 Right to Information).</div>
+                        
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        Up to ₹50 crore
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        Add GET /api/user/data-summary endpoint returning all personal data categories held, purpose, and retention period. Publish Grievance Officer name, email, and 30-day response SLA in privacy notice and API /api/privacy endpoint.
+
+                    </td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </section>
+
+    <footer class="footer">
+        <div>
+            Automated technical compliance assessment aligned to DPDP Act, 2023 &amp; DPDP Rules, 2025. Indicates engineering risk bands, not formal legal counsel.
+        </div>
+        <div class="mono" style="white-space: nowrap;">
+            DPDP-Proof &middot; Deterministic &middot; Offline-First
+        </div>
+    </footer>
+
+</div>
+</body>
+</html>

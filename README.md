@@ -1,195 +1,94 @@
-# Veridict (DPDP-Proof)
-> **India's First Continuous Static & Dynamic Compliance Guardrail for the Digital Personal Data Protection Act, 2023 & Draft Rules, 2025.**
-
-[![DPDP Rules 2025 Compliant](https://img.shields.io/badge/DPDP%20Rules%202025-Verified-blue)](rules/RULES.md)
-[![Static Engine Tests](https://img.shields.io/badge/Tests-65%2F65%20Passing-brightgreen)](tests/)
-[![Ground Truth Recall](https://img.shields.io/badge/Vulnerability%20Recall-100%25%20(20%2F20)-success)](target-app/ground_truth.csv)
-[![SARIF 2.1.0](https://img.shields.io/badge/OASIS-SARIF%202.1.0-orange)](reports/sarif_writer.py)
-[![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
+# DPDP-Proof (Veridict)
+> **Continuous Static & Dynamic Compliance Guardrail for India's Digital Personal Data Protection Act, 2023 & DPDP Rules, 2025.**
 
 ---
 
-## 📌 Executive Summary
+## 1. The Problem & May 13, 2027 Statutory Deadline
 
-India's **Digital Personal Data Protection Act (DPDP Act 2023)** and **DPDP Draft Rules 2025** enforce strict statutory accountability on Data Fiduciaries, backed by penalties of up to **₹250 Crore per violation**.
+Under India's **Digital Personal Data Protection Act, 2023 (DPDP Act)** and **DPDP Rules, 2025**, Data Fiduciaries face statutory penalties of up to **₹250 Crore per violation** (Schedule 1), with full enforcement compliance deadlines culminating on **May 13, 2027**.
 
-Most engineering teams rely on manual spreadsheets or generic privacy checklists. **Veridict (DPDP-Proof)** bridges the chasm between Indian statutory law and production codebases. It provides:
-1. **Multi-Modal Static Analysis**: 35 statutory checks spanning code (Semgrep), cloud infrastructure (Terraform / Checkov), secrets (Gitleaks), schemas (SQL / ORM), and consent notices.
-2. **Indian PII Recognition Engine**: Mathematical Verhoeff checksum validation for Aadhaar (preventing arbitrary 12-digit false positives), alongside PAN entity codes, GSTIN mod-36, IFSC, and UPI VPAs.
-3. **Personal Data Bill of Materials (PBOM)**: Automatic discovery and inventory of personal data elements, classified by storage type, retention schedules, and 3rd-party destinations.
-4. **Interactive Data-Flow DAG**: 4-column source-to-sink visual graph highlighting violating cross-border flows (`S.16`) and unconsented syncs (`S.6`).
-5. **Deterministic Runtime Prober & Auto-Fixer**: 6 live API exploit probes with local-only safety boundaries and instant Red-to-Green automated `.diff` patch application.
-6. **Statutory Penalty Exposure Ledger**: Dynamic quantification of civil liability across Schedule 1 penalty bands in ₹ Crores.
-7. **Official Report Generation**: SARIF 2.1.0 (for GitHub Security tab), Swiss executive HTML/PDF audit certificates, and auto-drafted **Rule 7 Breach Intimations** for the Data Protection Board of India (DPBI).
+Engineering teams lack a code-level automated guardrail that maps actual software artifacts (application code, SQL/ORM schemas, Terraform cloud configs, secrets, consent banners, and live API endpoints) directly to Indian statutory sections (`Section 5`, `Section 6`, `Section 8(5)`, `Section 9`, `Section 16`, `Rule 3`, `Rule 7`). **DPDP-Proof** closes this gap with a deterministic, local-first, static-to-dynamic verification and auto-remediation loop.
 
 ---
 
-## 🏛️ Architecture Overview
+## 2. Closed-Loop Architecture
 
 ```mermaid
-flowchart TD
-    subgraph Input["Input Target Codebase & Infrastructure"]
-        Src["Application Code (Python/FastAPI/Node)"]
-        IaC["Terraform (AWS/GCP/Azure Regions)"]
-        Schema["SQL Schemas & ORM Models"]
-        UI["Notice & Consent Banners (HTML/JSX)"]
-    end
-
-    subgraph Engine["Veridict Core Engine"]
-        Semgrep["Semgrep AST Scanner"]
-        Checkov["IaC & Cloud Region Scanner"]
-        Secrets["Secret & Credential Scanner"]
-        Notice["Rule 3 Notice & Dark Pattern Linter"]
-        IndianPII["Indian PII Detector (Verhoeff Aadhaar, PAN, GSTIN)"]
-    end
-
-    subgraph Mapper["Statutory Mapping & Scorer"]
-        Catalog["DPDP Catalog (35 Statutory Checks)"]
-        Scorer["Weighted Penalty & Grade Engine (A+ to F)"]
-        GraphGen["4-Column Source-to-Sink Data Flow DAG"]
-        PBOMGen["Personal Data Bill of Materials (PBOM)"]
-    end
-
-    subgraph ProberFixer["Dynamic Prober & Auto-Fixer"]
-        Prober["Live Runtime Prober (6 Localhost Probes)"]
-        Fixer["Automated Red-to-Green .diff Patch Engine"]
-    end
-
-    subgraph Output["Reports & Interfaces"]
-        CLI["Rich Typer CLI (`dpdp-proof`)"]
-        Dash["Anti-Slop React + Vite Dashboard"]
-        SARIF["SARIF 2.1.0 (GitHub Code Scanning)"]
-        ExecReport["Swiss Executive Audit Report (HTML/PDF)"]
-        Rule7Draft["DPDP Rule 7 Breach Notification Draft"]
-    end
-
-    Input --> Engine
-    Engine --> IndianPII
-    IndianPII --> Mapper
-    Catalog --> Mapper
-    Mapper --> Output
-    ProberFixer <--> Dash
-    ProberFixer <--> CLI
+flowchart LR
+    A[Target Codebase & Infra] --> B[Multi-Modal Static Engine]
+    B --> C[Indian PII Detector<br/>Verhoeff Aadhaar / PAN / GSTIN]
+    C --> D[Statutory Mapper & PBOM<br/>35+ DPDP Checks]
+    D --> E[Interactive Dashboard & CLI]
+    E --> F[Live Localhost API Prober<br/>6 Deterministic Exploits]
+    F --> G[Auto-Fixer .diff Engine]
+    G -->|Reload & Re-Scan| F
+    D --> H[SARIF / PDF / Rule 7 Breach Draft]
 ```
 
 ---
 
-## 🎯 35 Statutory DPDP Checks
+## 3. Ecosystem Surfaces
 
-| Category | Checks Covered | DPDP Act 2023 | DPDP Rules 2025 | Max Statutory Penalty |
-|---|---|---|---|---|
-| **Notice & Transparency (NOT)** | Clear notice, 22 languages, standalone itemized consent, DPO contact | Section 5, 8(9) | Rule 3, Rule 3(2) | ₹50 Crore |
-| **Consent Lifecycle (CON)** | Explicit affirmative consent, no dark patterns, withdrawal mechanism | Section 6, 6(1), 6(4) | Rule 4 | ₹50 Crore |
-| **Security Safeguards (SEC)** | Reasonable safeguards, storage encryption, credential leaks, access controls | Section 8(5) | — | ₹250 Crore |
-| **Breach Governance (BR)** | 72-hour board intimation, data principal notification, incident runbook | Section 8(6) | Rule 7, Form 1 | ₹200 Crore |
-| **Data Retention (RET)** | Purpose completion erasure, log retention >= 1 year (CERT-In) | Section 8(7), 8(8) | Rule 8 | ₹50 Crore |
-| **Rights & DSAR (RGT)** | Right to access, rectification, erasure, grievance redressal | Section 11, 12, 13 | Rule 6 | ₹50 Crore |
-| **Children & Minor Data (CHD)** | Age verification, verifiable parental consent, no behavioral tracking | Section 9(1), 9(2), 9(3) | Rule 9 | ₹200 Crore |
-| **Cross-Border Transfers (TP)** | Prohibited country restrictions, Indian cloud region confinement | Section 16 | — | ₹250 Crore |
-| **Logging & Audit (LOG)** | PII leakage in application logs, CERT-In compliant log retention | Section 8(5) | CERT-In Directions | ₹250 Crore |
-
-*Full technical definitions, certainty classifications, and remediation guidance are in [`rules/RULES.md`](rules/RULES.md).*
+| Surface | Location | Capability |
+|---|---|---|
+| **Static & Statutory Engine** | [`engine/`](engine/) | FastAPI `:8080` orchestrator combining Semgrep/AST, Checkov/Terraform India-region checks, Gitleaks/entropy secrets, SQL/ORM schema parser, and Rule 3 notice/dark-pattern linter. |
+| **Indian PII Recognizer** | [`engine/detectors/indian_pii.py`](engine/detectors/indian_pii.py) | Mathematical Verhoeff checksum for Aadhaar (zero random 12-digit false positives), PAN entity code validation, GSTIN mod-36, IFSC, UPI VPA, and Indian mobile numbers. |
+| **Live Runtime Prober** | [`prober/runtime_verifier.py`](prober/runtime_verifier.py) | Localhost-guarded (`127.0.0.1` / `localhost` / `target-app`) dynamic verifier running 6 live exploit probes (`CON-004`, `CON-005`, `RET-003`, `CHD-002`, `SEC-005`, `LOG-002`). |
+| **Closed-Loop Auto-Fixer** | [`fixer/patch_engine.py`](fixer/patch_engine.py) | Unified `.diff` patch generator & applicator with health-polled reload waiting (`wait_for_target_reload`) for instant Red-to-Green verification. |
+| **Executive Workbench UI** | [`dashboard/`](dashboard/) | React 18 + Vite + Tailwind light-mode workbench (`:5173`) featuring Overview, Findings Triage, React Flow Data-Flow DAG, Live Probe & Fix, and Reports/PBOM. |
+| **Typer & Rich CLI** | [`cli/app.py`](cli/app.py) | `scan`, `rules`, `probe`, `fix`, and `evaluate` commands for local developers and CI pipelines. |
+| **Chrome MV3 Side-Panel** | [`extension/`](extension/) | Pre-consent browser inspector detecting pre-consent cookies/trackers (`TP-001`), Accept-Only banners (`CON-006`), and missing DPO/withdrawal links (`CON-007`), syncing live to `:8080`. |
+| **GitHub Composite Action** | [`action/`](action/) | CI/CD gate (`action.yml`) running static scans, failing PRs on Critical violations, and uploading OASIS SARIF 2.1.0 to GitHub Code Scanning. |
 
 ---
 
-## 🚀 Quick Start
+## 4. Verified Metrics & Test Results
 
-### 1. Prerequisites
-- Python 3.10+
-- Node.js 18+ (for dashboard)
-- Optional: `semgrep`, `checkov`, `gitleaks` (built-in regex/AST fallbacks included for air-gapped environments)
+| Benchmark / Suite | Result | Details |
+|---|---|---|
+| **Ground Truth Recall** | **100.0% (20 / 20)** | Zero false negatives across all 20 planted flaws in `target-app/ground_truth.csv` |
+| **Ground Truth Precision** | **80.0% (F1: 88.9%)** | All 5 additional findings (`BR-001`, `LOG-002`, `RGT-001`, `SEC-009`, `TP-003`) are genuine planted flaws in `target-app/` |
+| **Automated Test Suite** | **65 / 65 Passing** | `pytest tests/ -v` covering Indian PII checksums, prober, auto-fixer, and FastAPI REST endpoints |
+| **Live Red-to-Green Loop** | **Score 29 → 80+** | Applying flagship patches flips live runtime probes from `FAIL` to `PASS` on `:8000` |
+| **PDF & Report Export** | **340 KB+ PDF** | Deterministic WeasyPrint / headless Chromium PDF, HTML, SARIF 2.1.0, PBOM JSON, and Rule 7 draft |
 
-### 2. Installation
+---
+
+## 5. One-Command Quick Start
+
+### Option A: Instant Native Stage Demo (Windows, <3 seconds)
+```powershell
+.\start_demo.ps1
+```
+- **Dashboard UI:** http://localhost:5173/
+- **Engine API Docs:** http://127.0.0.1:8080/docs
+- **Vulnerable Target App (`KycPay`):** http://127.0.0.1:8000/docs
+- Stop all services: `.\stop_demo.ps1` | Reset target-app: `.\reset_demo.ps1`
+
+### Option B: Offline Docker Compose
 ```bash
-git clone https://github.com/himanshu-2l/Veridict.git
-cd Veridict
-
-# Set up Python virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: .\venv\Scripts\activate
-pip install -r target-app/requirements.txt
-pip install typer rich fastapi uvicorn httpx pydantic weasyprint
+docker compose up --build
 ```
 
-### 3. CLI Usage
-
-Run a full static audit on any codebase or infrastructure folder:
+### CLI Commands
 ```bash
-python cli/app.py scan ./target-app --out ./audit_out
-```
-
-Inspect the official 35-rule statutory catalog:
-```bash
-python cli/app.py rules
-```
-
-Execute the local runtime prober against your staging API:
-```bash
-python cli/app.py probe http://localhost:8000
-```
-
-Apply automated compliance patches:
-```bash
-python cli/app.py fix ./target-app --patch CON-004
-```
-
-Benchmark accuracy against ground truth:
-```bash
-python cli/app.py evaluate ./target-app --ground-truth ./target-app/ground_truth.csv
+python -m cli.app scan ./target-app --out ./demo_output
+python -m cli.app evaluate ./target-app ./target-app/ground_truth.csv
+python -m cli.app rules
+python -m pytest tests/ -v
 ```
 
 ---
 
-## 🖥️ Launching the Dashboard
+## 6. Deliverables Index (`submission_deliverables/`)
 
-```bash
-# Terminal 1: Launch Backend Engine API
-python -m engine.main --port 8080
-
-# Terminal 2: Launch Vite Dashboard
-cd dashboard
-npm install
-npm run dev
-```
-
-Open **`http://localhost:5173`** to access the technical workbench:
-- **Overview**: Real-time compliance grade (A+ to F), statutory penalty exposure ledger, and cross-layer coverage.
-- **Findings Triage**: Filter by severity, layer, certainty, and section with slide-over code evidence.
-- **Data-Flow Graph**: Interactive React Flow diagram showing personal data source-to-sink pathways and violating edges.
-- **Live Probes & Auto-Fix**: One-click Red-to-Green exploit prober and unified `.diff` patch deployment.
-- **Reports & PBOM**: Instant download of SARIF, Executive PDF/HTML, and Rule 7 breach notification drafts.
+- [`submission_deliverables/RULES.md`](submission_deliverables/RULES.md) — Complete 45-check DPDP Act 2023 & Rules 2025 statutory ruleset.
+- [`submission_deliverables/ground_truth_metrics.txt`](submission_deliverables/ground_truth_metrics.txt) — Verified 20/20 (100% recall) evaluation output.
+- [`submission_deliverables/target_app_audit/`](submission_deliverables/target_app_audit/) — Full `findings.json`, `pbom.json`, `report.sarif`, `compliance_report.html`, `compliance_report.pdf`, and `breach_draft_rule7.md`.
+- [`submission_deliverables/external_repo_proof/`](submission_deliverables/external_repo_proof/) — Generalization scan proof executed on a codebase outside `target-app/`.
 
 ---
 
-## 🧪 Deliberately Vulnerable Target App (`KYCPay`)
+## 7. Legal Disclaimer
 
-The repository includes `target-app/`, a fintech payment service intentionally seeded with **20 real-world DPDP violations**:
-- Plaintext Aadhaar and PAN storage in SQLite (`SEC-001`, `DISC-005`)
-- Unmasked Aadhaar leaks in application log streams (`LOG-002`)
-- Pre-ticked consent checkboxes & missing DPO contact details (`CON-002`, `CON-007`)
-- Third-party data sync without valid consent token (`CON-004`)
-- Children's account registration without parental verification (`CHD-002`)
-- CloudWatch logs set to 14 days retention instead of 365 days (`LOG-003`)
-- S3 bucket configured in US-East with public read access (`TP-003`, `SEC-008`)
-
-Reset `target-app/` to pristine vulnerable state at any time:
-```bash
-python target-app/reset_target.py
-```
-
----
-
-## 🔬 Test Suite & Ground Truth Verification
-
-```bash
-# Run all unit and integration test suites (65 passing tests)
-pytest tests/ -v
-
-# Verify 100% ground truth recall against target-app
-python tests/verify_scan_recall.py
-```
-
----
-
-## 📄 License
-Released under the [MIT License](LICENSE).
+*DPDP-Proof performs automated static and dynamic technical compliance assessments aligned to the Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025. Outputs indicate engineering risk bands and statutory penalty exposure ceilings for remediation guidance and do not constitute formal legal counsel.*

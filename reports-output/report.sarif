@@ -658,7 +658,7 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 125,
+                  "startLine": 127,
                   "snippet": {
                     "text": "VIOLATION CHD-001 & CHD-002: Accepts date of birth for minor (<18) without verifiable parental consent check."
                   }
@@ -667,10 +667,10 @@
             }
           ],
           "partialFingerprints": {
-            "primaryLocationLineHash": "818eb0e5c603d792"
+            "primaryLocationLineHash": "b195d7bd688c398b"
           },
           "properties": {
-            "finding_id": "F-4639C9",
+            "finding_id": "F-993492",
             "severity": "CRITICAL",
             "severity_score": 95,
             "source_engine": "static_code",
@@ -705,7 +705,7 @@
             "primaryLocationLineHash": "e4b27d8c45e64885"
           },
           "properties": {
-            "finding_id": "F-698AC1",
+            "finding_id": "F-072DA6",
             "severity": "CRITICAL",
             "severity_score": 95,
             "source_engine": "static_code",
@@ -740,7 +740,7 @@
             "primaryLocationLineHash": "fa47ae8257d49a9e"
           },
           "properties": {
-            "finding_id": "F-6AB09B",
+            "finding_id": "F-F2AD3D",
             "severity": "CRITICAL",
             "severity_score": 95,
             "source_engine": "schema_parser",
@@ -775,7 +775,7 @@
             "primaryLocationLineHash": "62b815f4bda2f6f4"
           },
           "properties": {
-            "finding_id": "F-64E084",
+            "finding_id": "F-6C7829",
             "severity": "CRITICAL",
             "severity_score": 95,
             "source_engine": "schema_parser",
@@ -810,7 +810,7 @@
             "primaryLocationLineHash": "40520c77c2e92e7e"
           },
           "properties": {
-            "finding_id": "F-5DE875",
+            "finding_id": "F-110F0F",
             "severity": "CRITICAL",
             "severity_score": 95,
             "source_engine": "schema_parser",
@@ -845,7 +845,7 @@
             "primaryLocationLineHash": "19305fef30c93714"
           },
           "properties": {
-            "finding_id": "F-D104BF",
+            "finding_id": "F-64A3AD",
             "severity": "CRITICAL",
             "severity_score": 95,
             "source_engine": "schema_parser",
@@ -880,7 +880,7 @@
             "primaryLocationLineHash": "8d3462230d466a04"
           },
           "properties": {
-            "finding_id": "F-BD15CD",
+            "finding_id": "F-D3C3C7",
             "severity": "CRITICAL",
             "severity_score": 95,
             "source_engine": "schema_parser",
@@ -915,7 +915,7 @@
             "primaryLocationLineHash": "68b11f0ea93afeaa"
           },
           "properties": {
-            "finding_id": "F-0C7B7D",
+            "finding_id": "F-92D2FE",
             "severity": "CRITICAL",
             "severity_score": 95,
             "source_engine": "schema_parser",
@@ -950,7 +950,7 @@
             "primaryLocationLineHash": "83ec34a7a6f7a029"
           },
           "properties": {
-            "finding_id": "F-FB3392",
+            "finding_id": "F-0D3275",
             "severity": "CRITICAL",
             "severity_score": 95,
             "source_engine": "schema_parser",
@@ -985,7 +985,7 @@
             "primaryLocationLineHash": "e7e172b29dbd5e95"
           },
           "properties": {
-            "finding_id": "F-5B4000",
+            "finding_id": "F-AC0266",
             "severity": "CRITICAL",
             "severity_score": 95,
             "source_engine": "schema_parser",
@@ -1020,7 +1020,7 @@
             "primaryLocationLineHash": "4003b6edb9ab2077"
           },
           "properties": {
-            "finding_id": "F-02B6CA",
+            "finding_id": "F-9280A8",
             "severity": "CRITICAL",
             "severity_score": 95,
             "source_engine": "iac",
@@ -1043,7 +1043,7 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 257,
+                  "startLine": 259,
                   "snippet": {
                     "text": "@app.get(\"/api/users/{user_id}\")"
                   }
@@ -1052,10 +1052,10 @@
             }
           ],
           "partialFingerprints": {
-            "primaryLocationLineHash": "27562506ada39807"
+            "primaryLocationLineHash": "e93ea3e9e20cd70a"
           },
           "properties": {
-            "finding_id": "F-54E2B8",
+            "finding_id": "F-39FB17",
             "severity": "CRITICAL",
             "severity_score": 95,
             "source_engine": "static_code",
@@ -1090,7 +1090,7 @@
             "primaryLocationLineHash": "97ef8f50d8281df9"
           },
           "properties": {
-            "finding_id": "F-E28499",
+            "finding_id": "F-F5D45B",
             "severity": "CRITICAL",
             "severity_score": 95,
             "source_engine": "iac",
@@ -1125,7 +1125,7 @@
             "primaryLocationLineHash": "8e91ec60846b16dc"
           },
           "properties": {
-            "finding_id": "F-E27987",
+            "finding_id": "F-7C8944",
             "severity": "CRITICAL",
             "severity_score": 95,
             "source_engine": "static_code",
@@ -1160,7 +1160,7 @@
             "primaryLocationLineHash": "a475eb8b1715156c"
           },
           "properties": {
-            "finding_id": "F-9CA3BC",
+            "finding_id": "F-EB4358",
             "severity": "HIGH",
             "severity_score": 75,
             "source_engine": "static_code",
@@ -1195,7 +1195,7 @@
             "primaryLocationLineHash": "f89e859b157d56c0"
           },
           "properties": {
-            "finding_id": "F-2EE706",
+            "finding_id": "F-B8A571",
             "severity": "HIGH",
             "severity_score": 75,
             "source_engine": "notice_linter",
@@ -1230,7 +1230,7 @@
             "primaryLocationLineHash": "9368808a6e12662b"
           },
           "properties": {
-            "finding_id": "F-10A4F6",
+            "finding_id": "F-9337B1",
             "severity": "HIGH",
             "severity_score": 75,
             "source_engine": "static_code",
@@ -1265,7 +1265,7 @@
             "primaryLocationLineHash": "40b677972b1be78b"
           },
           "properties": {
-            "finding_id": "F-F1D99A",
+            "finding_id": "F-302543",
             "severity": "HIGH",
             "severity_score": 75,
             "source_engine": "static_code",
@@ -1300,7 +1300,7 @@
             "primaryLocationLineHash": "0b275e9b37fc5ad2"
           },
           "properties": {
-            "finding_id": "F-FD0EFB",
+            "finding_id": "F-836C54",
             "severity": "HIGH",
             "severity_score": 75,
             "source_engine": "static_code",
@@ -1335,7 +1335,7 @@
             "primaryLocationLineHash": "623a228fc4f130e6"
           },
           "properties": {
-            "finding_id": "F-A2976C",
+            "finding_id": "F-CE73E5",
             "severity": "HIGH",
             "severity_score": 75,
             "source_engine": "static_code",
@@ -1370,7 +1370,7 @@
             "primaryLocationLineHash": "a5cfee5c7bc91458"
           },
           "properties": {
-            "finding_id": "F-CE0C6E",
+            "finding_id": "F-DA5680",
             "severity": "HIGH",
             "severity_score": 75,
             "source_engine": "iac",
@@ -1393,7 +1393,7 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 294,
+                  "startLine": 296,
                   "snippet": {
                     "text": "VIOLATION RET-002: Soft delete only \u2014 sets is_deleted = 1 but leaves raw PII intact in database."
                   }
@@ -1402,10 +1402,10 @@
             }
           ],
           "partialFingerprints": {
-            "primaryLocationLineHash": "5a7dddc5dee1d09b"
+            "primaryLocationLineHash": "c121e21470fa7572"
           },
           "properties": {
-            "finding_id": "F-DE9BFF",
+            "finding_id": "F-D40E03",
             "severity": "HIGH",
             "severity_score": 75,
             "source_engine": "static_code",
@@ -1428,7 +1428,7 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 262,
+                  "startLine": 264,
                   "snippet": {
                     "text": "VIOLATION SEC-006: Overbroad API response exposing full sensitive PII record (raw Aadhaar, PAN, phone)."
                   }
@@ -1437,10 +1437,10 @@
             }
           ],
           "partialFingerprints": {
-            "primaryLocationLineHash": "06019e88893ac781"
+            "primaryLocationLineHash": "2b3ff50c4c078fac"
           },
           "properties": {
-            "finding_id": "F-033790",
+            "finding_id": "F-DD6170",
             "severity": "HIGH",
             "severity_score": 75,
             "source_engine": "static_code",
@@ -1475,7 +1475,7 @@
             "primaryLocationLineHash": "e7968331cf0eb818"
           },
           "properties": {
-            "finding_id": "F-3B277E",
+            "finding_id": "F-293CF3",
             "severity": "HIGH",
             "severity_score": 75,
             "source_engine": "iac",
@@ -1510,7 +1510,7 @@
             "primaryLocationLineHash": "eb7ad50b9d135b78"
           },
           "properties": {
-            "finding_id": "F-C49352",
+            "finding_id": "F-581718",
             "severity": "HIGH",
             "severity_score": 75,
             "source_engine": "static_code",
@@ -1545,7 +1545,7 @@
             "primaryLocationLineHash": "39715a82b773d56b"
           },
           "properties": {
-            "finding_id": "F-4D8E54",
+            "finding_id": "F-57B740",
             "severity": "HIGH",
             "severity_score": 75,
             "source_engine": "static_code",
@@ -1580,7 +1580,7 @@
             "primaryLocationLineHash": "6a5150c0787bc97f"
           },
           "properties": {
-            "finding_id": "F-6D7F63",
+            "finding_id": "F-DF127A",
             "severity": "HIGH",
             "severity_score": 75,
             "source_engine": "notice_linter",
@@ -1615,7 +1615,7 @@
             "primaryLocationLineHash": "a1fc3473ce42d5d6"
           },
           "properties": {
-            "finding_id": "F-394A1B",
+            "finding_id": "F-EFEEA8",
             "severity": "MEDIUM",
             "severity_score": 45,
             "source_engine": "notice_linter",
@@ -1650,7 +1650,7 @@
             "primaryLocationLineHash": "98cf06f11388586c"
           },
           "properties": {
-            "finding_id": "F-C0445B",
+            "finding_id": "F-03C0C8",
             "severity": "MEDIUM",
             "severity_score": 45,
             "source_engine": "schema_parser",
@@ -1685,7 +1685,7 @@
             "primaryLocationLineHash": "f7e424cd01563c95"
           },
           "properties": {
-            "finding_id": "F-DB5D69",
+            "finding_id": "F-B55628",
             "severity": "MEDIUM",
             "severity_score": 45,
             "source_engine": "schema_parser",
@@ -1720,7 +1720,7 @@
             "primaryLocationLineHash": "40fbb556791cf2e6"
           },
           "properties": {
-            "finding_id": "F-8B8CEE",
+            "finding_id": "F-ABB7E0",
             "severity": "MEDIUM",
             "severity_score": 45,
             "source_engine": "iac",
@@ -1755,7 +1755,7 @@
             "primaryLocationLineHash": "0f80056692da50f6"
           },
           "properties": {
-            "finding_id": "F-37DF3D",
+            "finding_id": "F-454207",
             "severity": "LOW",
             "severity_score": 20,
             "source_engine": "static_code",

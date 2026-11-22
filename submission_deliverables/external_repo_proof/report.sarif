@@ -1,0 +1,1029 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "DPDP-Proof",
+          "semanticVersion": "1.0.0",
+          "informationUri": "https://github.com/dpdp-proof/dpdp-proof",
+          "rules": [
+            {
+              "id": "DISC-001",
+              "name": "DISC001_VerhoeffValidAadhaarNumberDetectedInCodeSeedDataXxxxXxxx",
+              "shortDescription": {
+                "text": "Verhoeff-valid Aadhaar number detected in code/seed data (XXXX-XXXX-0003)"
+              },
+              "fullDescription": {
+                "text": "DPDP Act Section 8(4), Section 8(5): Data Fiduciary must protect personal data including sensitive identifiers from unnecessary disclosure. Hardcoded Aadhaar in source or test fixtures constitutes unprotected exposure of government-issued biometric linkage IDs.\n. Statutory exposure band: Up to \u20b9250 crore."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "DPDP Act Section: Section 8(4), Section 8(5)\nRule Reference: Rule 6(1)(a)\nStatutory Exposure: Up to \u20b9250 crore\nRemediation: Remove all hardcoded Aadhaar numbers. Use synthetic Verhoeff-valid test fixtures generated at runtime (never committed). Store real Aadhaar encrypted at rest.\n",
+                "markdown": "### DISC-001: Verhoeff-valid Aadhaar number detected in code/seed data (XXXX-XXXX-0003)\n\n**DPDP Act**: `Section 8(4), Section 8(5)` | **Rule**: `Rule 6(1)(a)`\n\n**Statutory Exposure**: `Up to \u20b9250 crore`\n\n**Remediation Guidance**:\nRemove all hardcoded Aadhaar numbers. Use synthetic Verhoeff-valid test fixtures generated at runtime (never committed). Store real Aadhaar encrypted at rest.\n"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "privacy",
+                  "dpdp",
+                  "Data Discovery & Inventory"
+                ],
+                "security-severity": "9.5",
+                "precision": "high",
+                "act_section": "Section 8(4), Section 8(5)",
+                "max_penalty_inr_crore": 250,
+                "certainty": "settled"
+              }
+            },
+            {
+              "id": "SEC-001",
+              "name": "SEC001_PlaintextPiiColumnMobileInMobileStoredWithoutEncryptionIn",
+              "shortDescription": {
+                "text": "Plaintext PII column 'mobile' (IN_MOBILE) stored without encryption in table 'customers'"
+              },
+              "fullDescription": {
+                "text": "DPDP Act Section 8(5): Rule 6(1)(a) mandates reasonable security safeguards proportionate to the sensitivity of personal data. Plaintext storage of Aadhaar, PAN, or bank account numbers is a direct violation of this obligation.\n. Statutory exposure band: Up to \u20b9250 crore."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "DPDP Act Section: Section 8(5)\nRule Reference: Rule 6(1)(a)\nStatutory Exposure: Up to \u20b9250 crore\nRemediation: Encrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.\n",
+                "markdown": "### SEC-001: Plaintext PII column 'mobile' (IN_MOBILE) stored without encryption in table 'customers'\n\n**DPDP Act**: `Section 8(5)` | **Rule**: `Rule 6(1)(a)`\n\n**Statutory Exposure**: `Up to \u20b9250 crore`\n\n**Remediation Guidance**:\nEncrypt sensitive columns using AES-256-GCM at the application layer before insertion. Store only encrypted ciphertext + IV in VARCHAR/BYTEA column. Maintain a key rotation schedule.\n"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "privacy",
+                  "dpdp",
+                  "Security Safeguards"
+                ],
+                "security-severity": "9.5",
+                "precision": "high",
+                "act_section": "Section 8(5)",
+                "max_penalty_inr_crore": 250,
+                "certainty": "settled"
+              }
+            },
+            {
+              "id": "BR-001",
+              "name": "BR001_MissingDataBreachIncidentResponseRunbookMandatoryUnderDpdp",
+              "shortDescription": {
+                "text": "Missing Data Breach Incident Response Runbook (Mandatory under DPDP Rules Rule 7)"
+              },
+              "fullDescription": {
+                "text": "DPDP Act Section 8(6): Rule 7 requires breach notification to the Data Protection Board within 72 hours of discovery. Without an automated breach detection hook or documented runbook, this timeline cannot be met.\n. Statutory exposure band: Up to \u20b9200 crore."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "DPDP Act Section: Section 8(6)\nRule Reference: Rule 7\nStatutory Exposure: Up to \u20b9200 crore\nRemediation: Add a breach_runbook.md documenting the 72-hour DPB notification procedure. Implement an automated alerting webhook (PagerDuty/SNS) triggered on anomalous PII access patterns. Include a Rule 7 breach notice template.\n",
+                "markdown": "### BR-001: Missing Data Breach Incident Response Runbook (Mandatory under DPDP Rules Rule 7)\n\n**DPDP Act**: `Section 8(6)` | **Rule**: `Rule 7`\n\n**Statutory Exposure**: `Up to \u20b9200 crore`\n\n**Remediation Guidance**:\nAdd a breach_runbook.md documenting the 72-hour DPB notification procedure. Implement an automated alerting webhook (PagerDuty/SNS) triggered on anomalous PII access patterns. Include a Rule 7 breach notice template.\n"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "privacy",
+                  "dpdp",
+                  "Breach Response & Governance"
+                ],
+                "security-severity": "7.8",
+                "precision": "high",
+                "act_section": "Section 8(6)",
+                "max_penalty_inr_crore": 200,
+                "certainty": "settled"
+              }
+            },
+            {
+              "id": "CON-003",
+              "name": "CON003_MissingConsentWithdrawalEndpointMandatoryUnderDpdpAct64",
+              "shortDescription": {
+                "text": "Missing Consent Withdrawal Endpoint (Mandatory under DPDP Act \u00a76(4))"
+              },
+              "fullDescription": {
+                "text": "DPDP Act Section 6(4): Section 6(4) mandates withdrawal must be as easy as giving consent. The application must expose a discoverable withdrawal endpoint and link it from the consent UI.\n. Statutory exposure band: Up to \u20b950 crore."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "DPDP Act Section: Section 6(4)\nRule Reference: Rule 4\nStatutory Exposure: Up to \u20b950 crore\nRemediation: Add POST /api/consent/withdraw endpoint and link it prominently from the privacy notice / cookie banner UI.\n",
+                "markdown": "### CON-003: Missing Consent Withdrawal Endpoint (Mandatory under DPDP Act \u00a76(4))\n\n**DPDP Act**: `Section 6(4)` | **Rule**: `Rule 4`\n\n**Statutory Exposure**: `Up to \u20b950 crore`\n\n**Remediation Guidance**:\nAdd POST /api/consent/withdraw endpoint and link it prominently from the privacy notice / cookie banner UI.\n"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "privacy",
+                  "dpdp",
+                  "Consent Architecture"
+                ],
+                "security-severity": "7.8",
+                "precision": "high",
+                "act_section": "Section 6(4)",
+                "max_penalty_inr_crore": 50,
+                "certainty": "settled"
+              }
+            },
+            {
+              "id": "DISC-002",
+              "name": "DISC002_PermanentAccountNumberPanDetectedInCodeSeedDataBnzpmF",
+              "shortDescription": {
+                "text": "Permanent Account Number (PAN) detected in code/seed data (BNZPM****F)"
+              },
+              "fullDescription": {
+                "text": "DPDP Act Section 8(5): PAN is financial personal data whose exposure without necessity contravenes reasonable security safeguard obligations under Section 8(5).\n. Statutory exposure band: Up to \u20b9250 crore."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "DPDP Act Section: Section 8(5)\nRule Reference: Rule 6(1)(a)\nStatutory Exposure: Up to \u20b9250 crore\nRemediation: Remove hardcoded PANs from source code. Use environment variables or secrets manager. Mask PAN as ABCDE****F in any logs or API responses.\n",
+                "markdown": "### DISC-002: Permanent Account Number (PAN) detected in code/seed data (BNZPM****F)\n\n**DPDP Act**: `Section 8(5)` | **Rule**: `Rule 6(1)(a)`\n\n**Statutory Exposure**: `Up to \u20b9250 crore`\n\n**Remediation Guidance**:\nRemove hardcoded PANs from source code. Use environment variables or secrets manager. Mask PAN as ABCDE****F in any logs or API responses.\n"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "privacy",
+                  "dpdp",
+                  "Data Discovery & Inventory"
+                ],
+                "security-severity": "7.8",
+                "precision": "high",
+                "act_section": "Section 8(5)",
+                "max_penalty_inr_crore": 250,
+                "certainty": "settled"
+              }
+            },
+            {
+              "id": "DISC-003",
+              "name": "DISC003_UpiVirtualPrivateAddressVpaDetectedInCodeSeedDataRoOkaxi",
+              "shortDescription": {
+                "text": "UPI Virtual Private Address (VPA) detected in code/seed data (ro****@okaxis)"
+              },
+              "fullDescription": {
+                "text": "DPDP Act Section 8(5): Financial identifiers including GSTIN, IFSC codes, and UPI VPAs constitute personal financial data whose unnecessary exposure in code is a safeguard failure.\n. Statutory exposure band: Up to \u20b9250 crore."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "DPDP Act Section: Section 8(5)\nRule Reference: Rule 6(1)(a)\nStatutory Exposure: Up to \u20b9250 crore\nRemediation: Remove UPI/GSTIN/IFSC from code and test fixtures. Use Presidio masking in all API responses referencing these identifiers.\n",
+                "markdown": "### DISC-003: UPI Virtual Private Address (VPA) detected in code/seed data (ro****@okaxis)\n\n**DPDP Act**: `Section 8(5)` | **Rule**: `Rule 6(1)(a)`\n\n**Statutory Exposure**: `Up to \u20b9250 crore`\n\n**Remediation Guidance**:\nRemove UPI/GSTIN/IFSC from code and test fixtures. Use Presidio masking in all API responses referencing these identifiers.\n"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "privacy",
+                  "dpdp",
+                  "Data Discovery & Inventory"
+                ],
+                "security-severity": "7.8",
+                "precision": "high",
+                "act_section": "Section 8(5)",
+                "max_penalty_inr_crore": 250,
+                "certainty": "settled"
+              }
+            },
+            {
+              "id": "RET-001",
+              "name": "RET001_TableCustomersStoresPiiButLacksRetentionTtlOrExpiryColumn",
+              "shortDescription": {
+                "text": "Table 'customers' stores PII but lacks retention TTL or expiry column"
+              },
+              "fullDescription": {
+                "text": "DPDP Act Section 8(7): Section 8(7) requires personal data be erased when the purpose is fulfilled. Without a TTL column or automated cleanup job, personal data accumulates indefinitely in violation of storage limitation obligations.\n. Statutory exposure band: Up to \u20b950 crore."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "help": {
+                "text": "DPDP Act Section: Section 8(7)\nRule Reference: Rule 8\nStatutory Exposure: Up to \u20b950 crore\nRemediation: Add a `data_retention_expires_at TIMESTAMPTZ` column. Create a scheduled database job (pg_cron or Celery beat) that hard-deletes expired records and logs the deletion to an audit table.\n",
+                "markdown": "### RET-001: Table 'customers' stores PII but lacks retention TTL or expiry column\n\n**DPDP Act**: `Section 8(7)` | **Rule**: `Rule 8`\n\n**Statutory Exposure**: `Up to \u20b950 crore`\n\n**Remediation Guidance**:\nAdd a `data_retention_expires_at TIMESTAMPTZ` column. Create a scheduled database job (pg_cron or Celery beat) that hard-deletes expired records and logs the deletion to an audit table.\n"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "privacy",
+                  "dpdp",
+                  "Data Retention & Erasure"
+                ],
+                "security-severity": "5.0",
+                "precision": "high",
+                "act_section": "Section 8(7)",
+                "max_penalty_inr_crore": 50,
+                "certainty": "settled"
+              }
+            },
+            {
+              "id": "RGT-001",
+              "name": "RGT001_MissingDataPrincipalRightsEndpointForPersonalDataSummaryA",
+              "shortDescription": {
+                "text": "Missing Data Principal Rights endpoint for personal data summary / access"
+              },
+              "fullDescription": {
+                "text": "DPDP Act Section 8(9), Section 11, Section 13: Section 11 grants Data Principals the right to access a summary of their personal data. Section 8(9) and Rule 9 require a published Grievance Officer contact with defined response timelines.\n. Statutory exposure band: Up to \u20b950 crore."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "help": {
+                "text": "DPDP Act Section: Section 8(9), Section 11, Section 13\nRule Reference: Rule 9\nStatutory Exposure: Up to \u20b950 crore\nRemediation: Add GET /api/user/data-summary endpoint returning all personal data categories held, purpose, and retention period. Publish Grievance Officer name, email, and 30-day response SLA in privacy notice and API /api/privacy endpoint.\n",
+                "markdown": "### RGT-001: Missing Data Principal Rights endpoint for personal data summary / access\n\n**DPDP Act**: `Section 8(9), Section 11, Section 13` | **Rule**: `Rule 9`\n\n**Statutory Exposure**: `Up to \u20b950 crore`\n\n**Remediation Guidance**:\nAdd GET /api/user/data-summary endpoint returning all personal data categories held, purpose, and retention period. Publish Grievance Officer name, email, and 30-day response SLA in privacy notice and API /api/privacy endpoint.\n"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "privacy",
+                  "dpdp",
+                  "Data Principal Rights"
+                ],
+                "security-severity": "2.5",
+                "precision": "high",
+                "act_section": "Section 8(9), Section 11, Section 13",
+                "max_penalty_inr_crore": 50,
+                "certainty": "settled"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "DISC-001",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Verhoeff-valid Aadhaar number detected in code/seed data (XXXX-XXXX-0003) (Section 8(4), Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "snippet": {
+                    "text": "\"aadhaar_no\": \"XXXX-XXXX-0003\","
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "79fb376493fbab1c"
+          },
+          "properties": {
+            "finding_id": "F-8EA3A2",
+            "severity": "CRITICAL",
+            "severity_score": 95,
+            "source_engine": "static_code",
+            "act_section": "Section 8(4), Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "DISC-001",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Verhoeff-valid Aadhaar number detected in code/seed data (XXXX-XXXX-0035) (Section 8(4), Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 53,
+                  "snippet": {
+                    "text": "\"aadhaar_no\": \"XXXX-XXXX-0035\","
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fa9fd0faadebc9f0"
+          },
+          "properties": {
+            "finding_id": "F-E7FF29",
+            "severity": "CRITICAL",
+            "severity_score": 95,
+            "source_engine": "static_code",
+            "act_section": "Section 8(4), Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "DISC-001",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Verhoeff-valid Aadhaar number detected in code/seed data (XXXX-XXXX-0061) (Section 8(4), Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "db/seed.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "snippet": {
+                    "text": "('Rohan Test', 'XXXX-XXXX-0061', 'CLMPK****H', 'XXXXX-45671', 'rohan2@dvdpa-demo.in', 'ro****@okaxis', '2010-01-30');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f76ef1a5c163e2e8"
+          },
+          "properties": {
+            "finding_id": "F-CC95B3",
+            "severity": "CRITICAL",
+            "severity_score": 95,
+            "source_engine": "static_code",
+            "act_section": "Section 8(4), Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "DISC-001",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Verhoeff-valid Aadhaar number detected in code/seed data (XXXX-XXXX-0074) (Section 8(4), Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "fixtures/customers.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "snippet": {
+                    "text": "\"aadhaar_no\": \"XXXX-XXXX-0074\","
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2840c26731d4b878"
+          },
+          "properties": {
+            "finding_id": "F-46FCA0",
+            "severity": "CRITICAL",
+            "severity_score": 95,
+            "source_engine": "static_code",
+            "act_section": "Section 8(4), Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "SEC-001",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Plaintext PII column 'mobile' (IN_MOBILE) stored without encryption in table 'customers' (Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "db/schema.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "snippet": {
+                    "text": "email         TEXT,"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "830ffa5099c2663d"
+          },
+          "properties": {
+            "finding_id": "F-83D264",
+            "severity": "CRITICAL",
+            "severity_score": 95,
+            "source_engine": "schema_parser",
+            "act_section": "Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "SEC-001",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Plaintext PII column 'upi_id' (IN_UPI) stored without encryption in table 'customers' (Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "db/schema.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "snippet": {
+                    "text": "dob           DATE,"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "217f1e00d6620fbf"
+          },
+          "properties": {
+            "finding_id": "F-125F82",
+            "severity": "CRITICAL",
+            "severity_score": 95,
+            "source_engine": "schema_parser",
+            "act_section": "Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "SEC-001",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Plaintext PII column 'voter_id' (IN_VOTER) stored without encryption in table 'kyc_documents' (Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "db/schema.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "snippet": {
+                    "text": "dl_no         VARCHAR(20),"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2dddff22506bdb89"
+          },
+          "properties": {
+            "finding_id": "F-2A0179",
+            "severity": "CRITICAL",
+            "severity_score": 95,
+            "source_engine": "schema_parser",
+            "act_section": "Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "SEC-001",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Plaintext PII field 'mobile' (IN_MOBILE) in Prisma model 'Customer' (Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prisma/schema.prisma",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "snippet": {
+                    "text": "email      String?"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5b95671a99836bb8"
+          },
+          "properties": {
+            "finding_id": "F-164D3A",
+            "severity": "CRITICAL",
+            "severity_score": 95,
+            "source_engine": "schema_parser",
+            "act_section": "Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "BR-001",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "Missing Data Breach Incident Response Runbook (Mandatory under DPDP Rules Rule 7) (Section 8(6) | Up to \u20b9200 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/ (missing runbook)",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "No breach response procedure found. DPDP Rules 2025 Rule 7 requires 6-hour intimation to Data Protection Board."
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a475eb8b1715156c"
+          },
+          "properties": {
+            "finding_id": "F-C957E7",
+            "severity": "HIGH",
+            "severity_score": 75,
+            "source_engine": "static_code",
+            "act_section": "Section 8(6)",
+            "max_penalty_inr_crore": 200
+          }
+        },
+        {
+          "ruleId": "CON-003",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "Missing Consent Withdrawal Endpoint (Mandatory under DPDP Act \u00a76(4)) (Section 6(4) | Up to \u20b950 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "backend/main.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "No consent withdrawal route (e.g. POST /api/consent/withdraw) implemented."
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8bfd196104e3cb19"
+          },
+          "properties": {
+            "finding_id": "F-D4372E",
+            "severity": "HIGH",
+            "severity_score": 75,
+            "source_engine": "static_code",
+            "act_section": "Section 6(4)",
+            "max_penalty_inr_crore": 50
+          }
+        },
+        {
+          "ruleId": "DISC-002",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "Permanent Account Number (PAN) detected in code/seed data (BNZPM****F) (Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "snippet": {
+                    "text": "\"pan_no\": \"BNZPM****F\","
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a0534f5767caae01"
+          },
+          "properties": {
+            "finding_id": "F-97A125",
+            "severity": "HIGH",
+            "severity_score": 75,
+            "source_engine": "static_code",
+            "act_section": "Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "DISC-002",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "Permanent Account Number (PAN) detected in code/seed data (AKDPS****Q) (Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 54,
+                  "snippet": {
+                    "text": "\"pan_no\": \"AKDPS****Q\","
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "47262b44fe621352"
+          },
+          "properties": {
+            "finding_id": "F-26B391",
+            "severity": "HIGH",
+            "severity_score": 75,
+            "source_engine": "static_code",
+            "act_section": "Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "DISC-002",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "Permanent Account Number (PAN) detected in code/seed data (CLMPK****H) (Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "db/seed.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "snippet": {
+                    "text": "('Rohan Test', 'XXXX-XXXX-0061', 'CLMPK****H', 'XXXXX-45671', 'rohan2@dvdpa-demo.in', 'ro****@okaxis', '2010-01-30');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b9ec56b894c35522"
+          },
+          "properties": {
+            "finding_id": "F-CABAD0",
+            "severity": "HIGH",
+            "severity_score": 75,
+            "source_engine": "static_code",
+            "act_section": "Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "DISC-002",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "Permanent Account Number (PAN) detected in code/seed data (BNZPM****F) (Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "fixtures/customers.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "snippet": {
+                    "text": "\"pan_no\": \"BNZPM****F\","
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "747d9b078136fe84"
+          },
+          "properties": {
+            "finding_id": "F-7DDA43",
+            "severity": "HIGH",
+            "severity_score": 75,
+            "source_engine": "static_code",
+            "act_section": "Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "DISC-003",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "UPI Virtual Private Address (VPA) detected in code/seed data (ro****@okaxis) (Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "snippet": {
+                    "text": "\"upi_id\": \"ro****@okaxis\","
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e5b2897f06a25b6f"
+          },
+          "properties": {
+            "finding_id": "F-A4AA83",
+            "severity": "HIGH",
+            "severity_score": 75,
+            "source_engine": "static_code",
+            "act_section": "Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "DISC-003",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "UPI Virtual Private Address (VPA) detected in code/seed data (pr****@ybl) (Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 57,
+                  "snippet": {
+                    "text": "\"upi_id\": \"pr****@ybl\","
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1cf110692f636c97"
+          },
+          "properties": {
+            "finding_id": "F-770A31",
+            "severity": "HIGH",
+            "severity_score": 75,
+            "source_engine": "static_code",
+            "act_section": "Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "DISC-003",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "UPI Virtual Private Address (VPA) detected in code/seed data (ro****@okaxis) (Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "db/seed.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "snippet": {
+                    "text": "('Rohan Test', 'XXXX-XXXX-0061', 'CLMPK****H', 'XXXXX-45671', 'rohan2@dvdpa-demo.in', 'ro****@okaxis', '2010-01-30');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f51ab0f522b61f7f"
+          },
+          "properties": {
+            "finding_id": "F-D5A203",
+            "severity": "HIGH",
+            "severity_score": 75,
+            "source_engine": "static_code",
+            "act_section": "Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "DISC-003",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "UPI Virtual Private Address (VPA) detected in code/seed data (pr****@ybl) (Section 8(5) | Up to \u20b9250 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "fixtures/customers.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "snippet": {
+                    "text": "\"upi_id\": \"pr****@ybl\","
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "eba07300fd768695"
+          },
+          "properties": {
+            "finding_id": "F-9C2421",
+            "severity": "HIGH",
+            "severity_score": 75,
+            "source_engine": "static_code",
+            "act_section": "Section 8(5)",
+            "max_penalty_inr_crore": 250
+          }
+        },
+        {
+          "ruleId": "RET-001",
+          "ruleIndex": 6,
+          "level": "warning",
+          "message": {
+            "text": "Table 'customers' stores PII but lacks retention TTL or expiry column (Section 8(7) | Up to \u20b950 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "db/schema.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "snippet": {
+                    "text": "CREATE TABLE customers (contains 2 PII columns, no retention_ttl)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d804d5884d4b14cb"
+          },
+          "properties": {
+            "finding_id": "F-79FECB",
+            "severity": "MEDIUM",
+            "severity_score": 45,
+            "source_engine": "schema_parser",
+            "act_section": "Section 8(7)",
+            "max_penalty_inr_crore": 50
+          }
+        },
+        {
+          "ruleId": "RET-001",
+          "ruleIndex": 6,
+          "level": "warning",
+          "message": {
+            "text": "Table 'kyc_documents' stores PII but lacks retention TTL or expiry column (Section 8(7) | Up to \u20b950 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "db/schema.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "snippet": {
+                    "text": "CREATE TABLE kyc_documents (contains 1 PII columns, no retention_ttl)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8d487b3b6d610843"
+          },
+          "properties": {
+            "finding_id": "F-0304B8",
+            "severity": "MEDIUM",
+            "severity_score": 45,
+            "source_engine": "schema_parser",
+            "act_section": "Section 8(7)",
+            "max_penalty_inr_crore": 50
+          }
+        },
+        {
+          "ruleId": "RET-001",
+          "ruleIndex": 6,
+          "level": "warning",
+          "message": {
+            "text": "Prisma model 'Customer' stores PII without retention TTL field (Section 8(7) | Up to \u20b950 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prisma/schema.prisma",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "snippet": {
+                    "text": "model Customer (contains 1 PII fields, no retention TTL)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2f66f523af2455e8"
+          },
+          "properties": {
+            "finding_id": "F-274E97",
+            "severity": "MEDIUM",
+            "severity_score": 45,
+            "source_engine": "schema_parser",
+            "act_section": "Section 8(7)",
+            "max_penalty_inr_crore": 50
+          }
+        },
+        {
+          "ruleId": "RGT-001",
+          "ruleIndex": 7,
+          "level": "note",
+          "message": {
+            "text": "Missing Data Principal Rights endpoint for personal data summary / access (Section 8(9), Section 11, Section 13 | Up to \u20b950 crore)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "backend/main.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "No GET /api/users/{id}/summary or data export endpoint implemented (DPDP Act \u00a711 Right to Information)."
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0f80056692da50f6"
+          },
+          "properties": {
+            "finding_id": "F-EE738B",
+            "severity": "LOW",
+            "severity_score": 20,
+            "source_engine": "static_code",
+            "act_section": "Section 8(9), Section 11, Section 13",
+            "max_penalty_inr_crore": 50
+          }
+        }
+      ]
+    }
+  ]
+}
