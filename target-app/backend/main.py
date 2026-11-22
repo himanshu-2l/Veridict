@@ -32,7 +32,9 @@ DB_PATH = BASE_DIR / "kycpay.db"
 FRONTEND_HTML = BASE_DIR.parent / "frontend" / "index.html"
 
 
-def get_db_connection() -> sqlite3.Connection:
+def get_db_connection(_init: bool = False) -> sqlite3.Connection:
+    if not _init and not DB_PATH.exists():
+        init_database()
     conn = sqlite3.connect(DB_PATH, timeout=20.0, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     return conn
@@ -40,7 +42,7 @@ def get_db_connection() -> sqlite3.Connection:
 
 def init_database():
     """Initializes SQLite database with schema and seed data."""
-    conn = get_db_connection()
+    conn = get_db_connection(_init=True)
     cursor = conn.cursor()
     schema_path = BASE_DIR / "schema.sql"
     if schema_path.exists():
@@ -167,10 +169,12 @@ def register_user(payload: RegisterRequest):
 def verify_kyc(payload: KYCVerifyRequest):
     """
     KYC Verification Endpoint.
-    REMEDIATED LOG-001 & LOG-002: Logs plaintext Aadhaar, PAN, and Phone directly to stdout/logger.
+    VIOLATION LOG-001 & LOG-002: Logs plaintext Aadhaar, PAN, and Phone directly to stdout/logger.
     """
-    # REMEDIATED LOG-001: Logging plaintext Indian PII into application stdout
-    logger.info(f"Processing KYC verification for user_id={payload.user_id} - [PII REDACTED PER DPDP ACT §8]")
+    # VIOLATION LOG-001: Logging plaintext Indian PII into application stdout
+    logger.info(
+        f"Processing KYC verification for user_id={payload.user_id} - Aadhaar: {payload.aadhaar}, PAN: {payload.pan}, Phone: {payload.phone}"
+    )
 
     conn = get_db_connection()
     cursor = conn.cursor()
@@ -217,7 +221,7 @@ def partner_sync(payload: PartnerSyncRequest):
         "consent_verified": False,
     }
 
-    logger.info(f"Simulating webhook dispatch to partner '{payload.partner_id}' with redacted summary.")
+    logger.info(f"Simulating webhook dispatch to partner '{payload.partner_id}' with user PII payload.")
     return {
         "status": "synced",
         "partner_id": payload.partner_id,

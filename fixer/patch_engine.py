@@ -20,6 +20,8 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+import httpx
+
 FLAGSHIP_PATCH_IDS = [
     "PATCH-LOG-MASK",
     "PATCH-CONSENT-GATE",
@@ -238,6 +240,46 @@ def preview_patch(patch_id: str, target_path: str) -> Dict[str, Any]:
     }
 
 
+def _normalize_loopback(base_url: str) -> str:
+    return base_url.replace("://localhost", "://127.0.0.1").rstrip("/")
+
+
+def _is_target_reachable(base_url: str) -> bool:
+    health_url = f"{_normalize_loopback(base_url)}/health"
+    try:
+        resp = httpx.get(health_url, timeout=0.4)
+        return resp.status_code == 200
+    except Exception:
+        return False
+
+
+def wait_for_target_reload(base_url: str, timeout: float = 8.0) -> bool:
+    """
+    Waits for `uvicorn --reload` on Windows to finish restarting after a file edit.
+    Sleeps 0.8s initially, then polls GET /health every 0.3s until HTTP 200 succeeds
+    twice consecutively (or timeout expires cleanly).
+    """
+    health_url = f"{_normalize_loopback(base_url)}/health"
+    time.sleep(0.8)
+    deadline = time.monotonic() + max(0.5, timeout - 0.8)
+    consecutive_ok = 0
+
+    while time.monotonic() < deadline:
+        try:
+            resp = httpx.get(health_url, timeout=1.0)
+            if resp.status_code == 200:
+                consecutive_ok += 1
+                if consecutive_ok >= 2:
+                    return True
+            else:
+                consecutive_ok = 0
+        except Exception:
+            consecutive_ok = 0
+        time.sleep(0.3)
+
+    return False
+
+
 def apply_patch(
     patch_id: str,
     target_path: str,
@@ -247,7 +289,7 @@ def apply_patch(
     dry_run: bool = False,
 ) -> Dict[str, Any]:
     """
-    Applies a deterministic patch, optionally waits for target `--reload`,
+    Applies a deterministic patch, waits for target `--reload` if live,
     re-runs static scan + live API probes, and returns before/after score delta.
     """
     from engine.orchestrator import run_static_scan
@@ -266,12 +308,13 @@ def apply_patch(
     rel, orig, patched, desc = transformer(root)
     diff = _make_diff(rel, orig, patched) if orig else ""
     applied = False
+    target_alive = run_probe and not dry_run and _is_target_reachable(probe_url)
 
     if diff and not dry_run:
         (root / rel).write_text(patched, encoding="utf-8")
         applied = True
-        if wait_reload_sec > 0:
-            time.sleep(wait_reload_sec)
+        if run_probe and (target_alive or wait_reload_sec > 0):
+            wait_for_target_reload(probe_url, timeout=max(8.0, wait_reload_sec))
 
     after_scan = run_static_scan(str(root))
     probes: List[Dict[str, Any]] = []
@@ -320,7 +363,11 @@ def apply_all_patches(target_path: str, dry_run: bool = False) -> List[Dict[str,
     return results
 
 
-def reset_target_app(target_path: str, wait_reload_sec: float = 0.0) -> Dict[str, Any]:
+def reset_target_app(
+    target_path: str,
+    wait_reload_sec: float = 0.0,
+    probe_url: str = "http://localhost:8000",
+) -> Dict[str, Any]:
     """
     Restores target-app/ from its `.clean_backup/` snapshot and removes runtime SQLite DB/logs,
     then re-runs the baseline static scan.
@@ -331,6 +378,8 @@ def reset_target_app(target_path: str, wait_reload_sec: float = 0.0) -> Dict[str
     backup_dir = root / ".clean_backup"
     if not backup_dir.exists():
         raise FileNotFoundError(f"Clean backup directory not found at {backup_dir}")
+
+    target_alive = _is_target_reachable(probe_url)
 
     for runtime_file in [root / "backend" / "kycpay.db", root / "backend" / "kycpay.log"]:
         if runtime_file.exists():
@@ -351,8 +400,8 @@ def reset_target_app(target_path: str, wait_reload_sec: float = 0.0) -> Dict[str
         elif src.is_file():
             shutil.copy2(src, dst)
 
-    if wait_reload_sec > 0:
-        time.sleep(wait_reload_sec)
+    if target_alive or wait_reload_sec > 0:
+        wait_for_target_reload(probe_url, timeout=max(8.0, wait_reload_sec))
 
     scan_res = run_static_scan(str(root))
     return {

@@ -32,7 +32,9 @@ DB_PATH = BASE_DIR / "kycpay.db"
 FRONTEND_HTML = BASE_DIR.parent / "frontend" / "index.html"
 
 
-def get_db_connection() -> sqlite3.Connection:
+def get_db_connection(_init: bool = False) -> sqlite3.Connection:
+    if not _init and not DB_PATH.exists():
+        init_database()
     conn = sqlite3.connect(DB_PATH, timeout=20.0, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     return conn
@@ -40,7 +42,7 @@ def get_db_connection() -> sqlite3.Connection:
 
 def init_database():
     """Initializes SQLite database with schema and seed data."""
-    conn = get_db_connection()
+    conn = get_db_connection(_init=True)
     cursor = conn.cursor()
     schema_path = BASE_DIR / "schema.sql"
     if schema_path.exists():
