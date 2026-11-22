@@ -1,0 +1,63 @@
+{
+  "name": "dpdp-proof-vscode",
+  "displayName": "DPDP-Proof Compliance Guardrail",
+  "description": "Real-time DPDP Act 2023 & Rules 2025 compliance diagnostics, Verhoeff Aadhaar/PAN detection, statutory penalty tooltips, and one-click Red-to-Green Quick Fixes inside VS Code.",
+  "version": "1.0.0",
+  "publisher": "dpdp-proof",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "dpdpProof.scanWorkspace",
+        "title": "DPDP-Proof: Audit Entire Workspace"
+      },
+      {
+        "command": "dpdpProof.scanCurrentFile",
+        "title": "DPDP-Proof: Scan Current File"
+      },
+      {
+        "command": "dpdpProof.openDashboard",
+        "title": "DPDP-Proof: Open Executive Workbench"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "dpdpProof.scanCurrentFile",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DPDP-Proof",
+      "properties": {
+        "dpdpProof.engineUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8080",
+          "description": "URL of the local DPDP-Proof FastAPI Compliance Engine"
+        },
+        "dpdpProof.dashboardUrl": {
+          "type": "string",
+          "default": "http://localhost:5173",
+          "description": "URL of the DPDP-Proof Executive Dashboard"
+        },
+        "dpdpProof.scanOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically audit workspace/file for DPDP violations on save"
+        }
+      }
+    }
+  }
+}
