@@ -1,0 +1,72 @@
+rules:
+  - id: dpdp-log001-pii-in-logger-python
+    patterns:
+      - pattern: logging.info(..., $PII, ...)
+      - pattern: logging.debug(..., $PII, ...)
+      - pattern: logging.warning(..., $PII, ...)
+      - pattern: logging.error(..., $PII, ...)
+      - pattern: logger.info(..., $PII, ...)
+      - pattern: logger.debug(..., $PII, ...)
+      - pattern: logger.warning(..., $PII, ...)
+      - pattern: logger.error(..., $PII, ...)
+      - pattern: print(..., $PII, ...)
+      - pattern-regex: 'logger\.\w+\(.*\b(aadhaar|pan|phone|upi|aadhar|dob|mobile|passport)\b.*\)'
+    message: >
+      DPDP LOG-001 (Section 8(5), Rule 6(1)(a)/(c)): Personal data identifier
+      appears to be logged directly without masking. Replace with mask_pii() helper.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      check_id: LOG-001
+      dpdp_section: "Section 8(5)"
+      rule_ref: "Rule 6(1)(a), Rule 6(1)(c)"
+      penalty_band: "Up to ₹250 crore"
+      patch_id: PATCH-LOG-MASK
+      category: logging
+      cwe: "CWE-532"
+      confidence: HIGH
+
+  - id: dpdp-log001-pii-fstring-python
+    pattern-regex: 'logger\.\w+\(f["\'].*\{[^}]*(aadhaar|pan|phone|upi_id|mobile|dob|passport)[^}]*\}.*["\']'
+    message: >
+      DPDP LOG-001 (Section 8(5), Rule 6(1)(a)): F-string with personal data field
+      name passed directly to logger. Use mask_pii_value() before interpolating.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      check_id: LOG-001
+      dpdp_section: "Section 8(5)"
+      rule_ref: "Rule 6(1)(a)"
+      penalty_band: "Up to ₹250 crore"
+      patch_id: PATCH-LOG-MASK
+      category: logging
+
+  - id: dpdp-log001-print-pii-python
+    pattern-regex: 'print\(.*\b(aadhaar|pan|phone|upi|passport|dob)\b.*\)'
+    message: >
+      DPDP LOG-001 (Section 8(5), Rule 6(1)(a)): print() used with personal data
+      field name. Use logger with mask_pii_value() instead.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      check_id: LOG-001
+      dpdp_section: "Section 8(5)"
+      rule_ref: "Rule 6(1)(a)"
+      penalty_band: "Up to ₹250 crore"
+      patch_id: PATCH-LOG-MASK
+      category: logging
+
+  - id: dpdp-log001-pii-in-console-js
+    pattern-regex: 'console\.(log|info|debug|warn|error)\(.*\b(aadhaar|pan|phone|upi|passport|dob)\b.*\)'
+    message: >
+      DPDP LOG-001 (Section 8(5), Rule 6(1)(a)): console.log() used with personal
+      data field. Remove or mask PII before logging in JavaScript/TypeScript.
+    languages: [javascript, typescript]
+    severity: ERROR
+    metadata:
+      check_id: LOG-001
+      dpdp_section: "Section 8(5)"
+      rule_ref: "Rule 6(1)(a)"
+      penalty_band: "Up to ₹250 crore"
+      patch_id: PATCH-LOG-MASK
+      category: logging
