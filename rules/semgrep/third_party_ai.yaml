@@ -1,0 +1,99 @@
+rules:
+  - id: dpdp-tp001-analytics-before-consent-js
+    patterns:
+      - pattern-regex: >
+          (?:analytics\.(track|identify|page)|gtag\(|fbq\(|mixpanel\.(track|identify)|_paq\.push|
+          ga\(|dataLayer\.push|posthog\.(capture|identify))
+    message: >
+      DPDP TP-001 (Section 6(1), Section 8(1), Rule 3): Third-party analytics SDK
+      call detected. If this executes before user consent is captured, it constitutes
+      an unconditional consent bypass. Gate all analytics calls behind a consent check.
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      check_id: TP-001
+      dpdp_section: "Section 6(1), Section 8(1)"
+      rule_ref: "Rule 3"
+      penalty_band: "Up to ₹50 crore"
+      category: third_party
+      cwe: "CWE-359"
+      confidence: MEDIUM
+
+  - id: dpdp-tp002-llm-pii-python-openai
+    patterns:
+      - pattern: |
+          $CLIENT.chat.completions.create(..., messages=[..., {"role": ..., "content": $CONTENT}, ...], ...)
+      - pattern: |
+          openai.ChatCompletion.create(..., messages=[..., {"role": ..., "content": $CONTENT}, ...], ...)
+    message: >
+      DPDP TP-002 (Section 8(1), Section 8(5), Rule 6(1)(a)): OpenAI LLM API call
+      detected. If personal data (Aadhaar, PAN, phone) is embedded in the prompt
+      content, this constitutes unredacted third-party PII transmission. Apply
+      redact_pii_before_llm() before constructing the prompt.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      check_id: TP-002
+      dpdp_section: "Section 8(1), Section 8(5)"
+      rule_ref: "Rule 6(1)(a)"
+      penalty_band: "Up to ₹250 crore"
+      patch_id: PATCH-LLM-REDACT
+      category: third_party
+      confidence: MEDIUM
+
+  - id: dpdp-tp002-llm-pii-fstring-python
+    pattern-regex: >
+      (openai|anthropic|google\.generativeai|genai|cohere)\.\w+.*\b(aadhaar|pan|phone|upi|aadhar|dob)\b
+    message: >
+      DPDP TP-002 (Section 8(1), Rule 6(1)(a)): LLM SDK call contains a reference
+      to a personal data field name. Verify the prompt does not embed raw PII.
+      Apply redact_pii_before_llm() to all prompt strings.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      check_id: TP-002
+      dpdp_section: "Section 8(1)"
+      rule_ref: "Rule 6(1)(a)"
+      penalty_band: "Up to ₹250 crore"
+      patch_id: PATCH-LLM-REDACT
+      category: third_party
+      confidence: HIGH
+
+  - id: dpdp-tp002-llm-anthropic-python
+    pattern-regex: 'anthropic\.Anthropic\(\)\.messages\.create\('
+    message: >
+      DPDP TP-002: Anthropic API call detected. Ensure personal data is redacted
+      before including in message content. Apply redact_pii_before_llm().
+    languages: [python]
+    severity: WARNING
+    metadata:
+      check_id: TP-002
+      dpdp_section: "Section 8(1)"
+      rule_ref: "Rule 6(1)(a)"
+      penalty_band: "Up to ₹250 crore"
+      patch_id: PATCH-LLM-REDACT
+      category: third_party
+
+  - id: dpdp-tp004-unguarded-outbound-share-python
+    patterns:
+      - pattern: |
+          requests.post($URL, json={..., "$KEY": $PII, ...})
+      - pattern: |
+          httpx.post($URL, json={..., "$KEY": $PII, ...})
+    pattern-regex: >
+      (?:requests|httpx)\.(post|put)\([^)]*\b(aadhaar|pan|phone|upi|dob|passport)\b[^)]*\)
+    message: >
+      DPDP TP-004 (Section 6, Section 8(2)): Outbound HTTP request with potential
+      personal data field reference. If no active consent is verified before this
+      call, it constitutes unguarded third-party PII sharing. Add require_active_consent()
+      check before this outbound call.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      check_id: TP-004
+      dpdp_section: "Section 6, Section 8(2)"
+      rule_ref: "Rule 3"
+      penalty_band: "Up to ₹50 crore"
+      patch_id: PATCH-CONSENT-GATE
+      category: third_party
+      confidence: MEDIUM
