@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPDP-Proof Compliance Assessment Report — {{ scan.target_name }}</title>
+    <style>
+        :root {
+            --bg-canvas: #FAFAFA;
+            --bg-surface: #FFFFFF;
+            --bg-subtle: #F4F4F5;
+            --bg-code: #0F172A;
+            --border-hairline: #E4E4E7;
+            --text-primary: #09090B;
+            --text-secondary: #52525B;
+            --text-muted: #71717A;
+            --accent-primary: #0F172A;
+        }
+        * { box-sizing: border-box; }
+        @page {
+            size: A4 landscape;
+            margin: 14mm;
+        }
+        body {
+            margin: 0;
+            padding: 32px 24px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-primary);
+            background-color: var(--bg-canvas);
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid var(--border-hairline);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+        }
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .brand-mark {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid var(--text-primary);
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .brand-name {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+        .meta-line {
+            margin-top: 6px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .btn-print {
+            background: var(--accent-primary);
+            color: #FFFFFF;
+            border: 1px solid var(--accent-primary);
+            border-radius: 4px;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        /* Cards & Grids */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 6px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+        .metrics-grid .card, .two-col .card {
+            margin-bottom: 0;
+        }
+        .card-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .metric-value {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+        .metric-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0 0 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .section-count {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid transparent;
+            line-height: 1.4;
+        }
+        .sev-CRITICAL, .grade-F, .grade-D {
+            color: #B91C1C;
+            background: #FEF2F2;
+            border-color: #FECACA;
+        }
+        .sev-HIGH, .grade-C {
+            color: #B45309;
+            background: #FFFBEB;
+            border-color: #FDE68A;
+        }
+        .sev-MEDIUM, .grade-B {
+            color: #1D4ED8;
+            background: #EFF6FF;
+            border-color: #BFDBFE;
+        }
+        .sev-LOW {
+            color: #475569;
+            background: #F8FAFC;
+            border-color: #E2E8F0;
+        }
+        .badge-pass, .grade-A {
+            color: #047857;
+            background: #ECFDF5;
+            border-color: #A7F3D0;
+        }
+        .badge-neutral {
+            color: var(--text-secondary);
+            background: var(--bg-subtle);
+            border-color: var(--border-hairline);
+        }
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        th {
+            text-align: left;
+            padding: 8px 10px;
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border-top: 1px solid var(--border-hairline);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-hairline);
+            vertical-align: top;
+            color: var(--text-primary);
+        }
+        tr:last-child td { border-bottom: none; }
+        .code-block {
+            background: var(--bg-code);
+            color: #E2E8F0;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-top: 6px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .file-loc {
+            color: var(--text-secondary);
+            font-size: 11px;
+            margin-top: 3px;
+        }
+        .footer {
+            border-top: 1px solid var(--border-hairline);
+            margin-top: 28px;
+            padding-top: 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        @media print {
+            body { background: #FFFFFF; padding: 0; }
+            .no-print { display: none; }
+            .card { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <header class="header">
+        <div>
+            <div class="brand-row">
+                <span class="brand-mark mono">DP</span>
+                <span class="brand-name">DPDP-Proof v1.0 &middot; Technical Compliance Audit</span>
+            </div>
+            <h1>Digital Personal Data Protection Assessment Report</h1>
+            <div class="meta-line">
+                Target: <span class="mono">{{ scan.target_name }}</span> &middot;
+                Scan ID: <span class="mono">{{ scan.scan_id }}</span> &middot;
+                Timestamp: <span class="mono">{{ scan.timestamp.strftime('%Y-%m-%d %H:%M:%S UTC') }}</span> &middot;
+                Duration: <span class="mono tabular">{{ scan.duration_seconds }}s</span>
+            </div>
+        </div>
+        <div class="no-print">
+            <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+        </div>
+    </header>
+
+    <!-- Executive Metric Strip -->
+    <section class="metrics-grid">
+        <div class="card">
+            <div class="card-label">Compliance Score</div>
+            <div class="metric-value tabular">
+                <span>{{ scan.compliance_score }} / 100</span>
+                <span class="badge grade-{{ scan.grade }} mono">Grade {{ scan.grade }}</span>
+            </div>
+            <div class="metric-sub">Deterministic rule-weighted index</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Total Violations</div>
+            <div class="metric-value tabular mono">{{ scan.summary.total_findings }}</div>
+            <div class="metric-sub mono tabular">
+                {{ scan.summary.critical }} Crit &middot; {{ scan.summary.high }} High &middot; {{ scan.summary.medium }} Med &middot; {{ scan.summary.low }} Low
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Max Statutory Exposure</div>
+            <div class="metric-value tabular mono" style="color: #B91C1C;">
+                Up to &#8377;{{ scan.summary.max_statutory_exposure_inr_crore }} Cr
+            </div>
+            <div class="metric-sub">DPDP Act 2023 Schedule ceiling</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Personal Data Inventory</div>
+            <div class="metric-value tabular mono">{{ scan.pbom.data_elements|length }} Types</div>
+            <div class="metric-sub mono tabular">
+                {{ scan.pbom.storage_sinks|length }} Storage &middot; {{ scan.pbom.third_party_sinks|length + scan.pbom.ai_sinks|length }} Outbound/AI Sinks
+            </div>
+        </div>
+    </section>
+
+    <!-- Statutory Exposure Ledger & PBOM Summary -->
+    <section class="two-col">
+        <div class="card">
+            <div class="section-title">
+                <span>Statutory Penalty Exposure Ledger</span>
+                <span class="section-count mono">DPDP Act 2023 Schedule</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Statutory Tier</th>
+                        <th>Ceiling</th>
+                        <th>Findings</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for band in scan.summary.exposure_by_band %}
+                    <tr>
+                        <td>{{ band.band }}</td>
+                        <td class="mono tabular" style="color: #B91C1C; font-weight: 600;">&#8377;{{ band.max_crore }} Cr</td>
+                        <td class="mono tabular">{{ band.findings_count }}</td>
+                    </tr>
+                    {% endfor %}
+                    {% if not scan.summary.exposure_by_band %}
+                    <tr>
+                        <td colspan="3" style="color: var(--text-muted);">No statutory penalty exposures triggered.</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <div class="section-title">
+                <span>Personal Data Bill of Materials (PBOM)</span>
+                <span class="section-count mono">{{ scan.pbom.data_elements|length }} Elements</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Personal Data Element</th>
+                        <th>PII Code</th>
+                        <th>Locations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for elem in scan.pbom.data_elements %}
+                    <tr>
+                        <td>
+                            <div style="font-weight: 500;">{{ elem.name }}</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">{{ elem.dpdp_category }}</div>
+                        </td>
+                        <td class="mono">{{ elem.pii_type }}</td>
+                        <td class="mono" style="font-size: 11px; color: var(--text-secondary);">{{ elem.locations|join(', ') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- PBOM Sinks Table -->
+    <section class="card">
+        <div class="section-title">
+            <span>Data Storage, Third-Party &amp; AI Processing Sinks</span>
+            <span class="section-count mono">PBOM Sinks</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sink Name</th>
+                    <th>Type &amp; Location</th>
+                    <th>Safeguard Posture</th>
+                    <th>Data Types</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sink in scan.pbom.storage_sinks %}
+                <tr>
+                    <td style="font-weight: 500;">{{ sink.name }}</td>
+                    <td>
+                        <div>{{ sink.sink_type }}</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-muted);">{{ sink.location }}</div>
+                    </td>
+                    <td>
+                        <span class="badge {% if sink.encrypted %}badge-pass{% else %}sev-CRITICAL{% endif %} mono">
+                            {% if sink.encrypted %}Encrypted{% else %}Plaintext{% endif %}
+                        </span>
+                        <span class="badge {% if sink.has_ttl %}badge-pass{% else %}sev-HIGH{% endif %} mono">
+                            {% if sink.has_ttl %}TTL Set{% else %}No TTL{% endif %}
+                        </span>
+                    </td>
+                    <td class="mono" style="font-size: 11px;">{{ sink.pii_types|join(', ') }}</td>
+                </tr>
+                {% endfor %}
+                {% for tp in scan.pbom.third_party_sinks %}
+                <tr>
+                    <td style="font-weight: 500;">{{ tp.name }}</td>
+                    <td>
+                        <div>{{ tp.service_type }}</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-muted);">{{ tp.endpoint }}</div>
+                    </td>
+                    <td>
+                        <span class="badge {% if tp.consent_gated %}badge-pass{% else %}sev-HIGH{% endif %} mono">
+                            {% if tp.consent_gated %}Consent-Gated{% else %}No Consent Gate{% endif %}
+                        </span>
+                    </td>
+                    <td class="mono" style="font-size: 11px;">{{ tp.pii_types|join(', ') }}</td>
+                </tr>
+                {% endfor %}
+                {% for ai in scan.pbom.ai_sinks %}
+                <tr>
+                    <td style="font-weight: 500;">{{ ai.name }}</td>
+                    <td>
+                        <div>{{ ai.service_type }} ({{ ai.model }})</div>
+                    </td>
+                    <td>
+                        <span class="badge {% if ai.redacted %}badge-pass{% else %}sev-CRITICAL{% endif %} mono">
+                            {% if ai.redacted %}PII Redacted{% else %}Unredacted PII{% endif %}
+                        </span>
+                    </td>
+                    <td class="mono" style="font-size: 11px;">{{ ai.pii_types|join(', ') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Detailed Findings Table -->
+    <section class="card">
+        <div class="section-title">
+            <span>DPDP Act 2023 &amp; Rules 2025 Findings</span>
+            <span class="section-count mono tabular">{{ scan.findings|length }} Findings</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Severity</th>
+                    <th>Check ID</th>
+                    <th>DPDP Provision &amp; Certainty</th>
+                    <th>Finding &amp; Masked Evidence</th>
+                    <th>Penalty Band</th>
+                    <th>Remediation Guidance</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in scan.findings %}
+                <tr>
+                    <td>
+                        <span class="badge sev-{{ f.severity.value }} mono">{{ f.severity.value }}</span>
+                    </td>
+                    <td class="mono" style="font-weight: 600; white-space: nowrap;">{{ f.check_id }}</td>
+                    <td style="white-space: nowrap;">
+                        <div class="mono" style="font-weight: 500;">{{ f.dpdp.act_section or 'Section 8' }}</div>
+                        <div class="mono" style="font-size: 11px; color: var(--text-secondary);">{{ f.dpdp.rule_ref or 'Rules 2025' }}</div>
+                        <span class="badge badge-neutral mono" style="margin-top: 4px; font-size: 10px;">{{ f.dpdp.certainty.value }}</span>
+                    </td>
+                    <td style="max-width: 340px;">
+                        <div style="font-weight: 500;">{{ f.title }}</div>
+                        <div class="file-loc mono">{{ f.evidence.file }}:{{ f.evidence.line }}</div>
+                        {% if f.evidence.snippet %}
+                        <div class="code-block mono">{{ f.evidence.snippet }}</div>
+                        {% endif %}
+                    </td>
+                    <td class="mono tabular" style="color: #B91C1C; font-weight: 600; white-space: nowrap;">
+                        {{ f.dpdp.penalty_band }}
+                    </td>
+                    <td style="max-width: 260px; color: var(--text-secondary);">
+                        {{ f.remediation.summary }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <footer class="footer">
+        <div>
+            Automated technical compliance assessment aligned to DPDP Act, 2023 &amp; DPDP Rules, 2025. Indicates engineering risk bands, not formal legal counsel.
+        </div>
+        <div class="mono" style="white-space: nowrap;">
+            DPDP-Proof &middot; Deterministic &middot; Offline-First
+        </div>
+    </footer>
+
+</div>
+</body>
+</html>
