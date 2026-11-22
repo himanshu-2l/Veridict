@@ -18,6 +18,10 @@ from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from engine.generators.notice_generator import (
+    generate_consent_artifact,
+    generate_rule3_notice,
+)
 from engine.models import DynamicProof, ScanResult
 from engine.orchestrator import run_static_scan
 from fixer.patch_engine import (
@@ -288,6 +292,21 @@ def ingest_browser_probe(payload: BrowserProbePayload) -> Dict[str, Any]:
     return telemetry_record
 
 
+@app.get("/api/reports/notice-rule3")
+def get_rule3_multilingual_notice(lang: str = "en"):
+    """Generates a localized DPDP Rules 2025 Rule 3(1) Eighth Schedule consent notice from PBOM."""
+    scan = _ensure_scan_loaded()
+    res = generate_rule3_notice(scan, lang=lang)
+    return Response(content=res["html"], media_type="text/html")
+
+
+@app.get("/api/reports/consent-artifact")
+def get_rule4_consent_artifact() -> Dict[str, Any]:
+    """Generates a DPDP Rules 2025 Rule 4 SHA-256 tamper-evident consent artifact JSON."""
+    scan = _ensure_scan_loaded()
+    return generate_consent_artifact(scan)
+
+
 @app.get("/api/reports/{fmt}")
 def download_report(fmt: str):
     """Generates and returns downloadable compliance reports in pdf, html, sarif, pbom, breach, or json."""
@@ -333,3 +352,12 @@ def download_report(fmt: str):
         )
 
     raise HTTPException(status_code=400, detail=f"Unsupported report format '{fmt}'. Expected: pdf, html, sarif, pbom, breach, json.")
+
+
+if __name__ == "__main__":
+    import uvicorn
+    port = 8080
+    if len(sys.argv) > 2 and sys.argv[1] == "--port":
+        port = int(sys.argv[2])
+    uvicorn.run("engine.main:app", host="0.0.0.0", port=port, reload=False)
+

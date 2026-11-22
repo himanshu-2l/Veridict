@@ -274,6 +274,14 @@ export function getReportDownloadUrl(format: 'pdf' | 'html' | 'sarif' | 'pbom' |
   return `${API_BASE}/api/reports/${format}`;
 }
 
+export function getRule3NoticeUrl(lang: string): string {
+  return `${API_BASE}/api/reports/notice-rule3?lang=${encodeURIComponent(lang)}`;
+}
+
+export function getConsentArtifactUrl(): string {
+  return `${API_BASE}/api/reports/consent-artifact`;
+}
+
 export async function fetchBreachDraftMarkdown(): Promise<string> {
   const res = await fetch(`${API_BASE}/api/reports/breach`);
   if (!res.ok) {

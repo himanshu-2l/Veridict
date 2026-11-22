@@ -152,7 +152,9 @@ export const DataFlowView: React.FC<DataFlowViewProps> = ({ scan, onPatchApplied
           stroke: violating ? '#DC2626' : '#94A3B8',
           strokeWidth: violating ? 2 : 1.5,
           strokeDasharray: violating ? '5 4' : undefined,
+          cursor: violating ? 'pointer' : 'default',
         },
+        interactionWidth: 20,
         labelStyle: {
           fontSize: 10,
           fontFamily: 'JetBrains Mono, monospace',

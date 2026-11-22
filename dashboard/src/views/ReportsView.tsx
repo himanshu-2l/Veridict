@@ -10,7 +10,9 @@ import {
 } from 'lucide-react';
 import {
   fetchBreachDraftMarkdown,
+  getConsentArtifactUrl,
   getReportDownloadUrl,
+  getRule3NoticeUrl,
   type ScanResult,
 } from '../api';
 import { StatusBadge } from '../components/Badges';
@@ -71,6 +73,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ scan }) => {
             </a>
             <a
               href={getReportDownloadUrl('pdf')}
+              download="dpdp_compliance_report.pdf"
               target="_blank"
               rel="noreferrer"
               className="flex-1 py-1.5 px-2.5 rounded border border-zinc-300 bg-white hover:bg-[#F4F4F5] text-[#09090B] text-xs font-medium inline-flex items-center justify-center gap-1.5"
@@ -159,6 +162,46 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ scan }) => {
               Preview
             </button>
           </div>
+        </div>
+      </div>
+
+      {/* Rule 3 Eighth Schedule Notice & Rule 4 Consent Artifact Generator */}
+      <div className="bg-white border border-[#E4E4E7] rounded-md px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div className="text-xs font-mono uppercase tracking-wider text-[#52525B]">
+            Auto-Generated Compliance Artifacts (From PBOM)
+          </div>
+          <div className="text-sm font-semibold text-[#09090B] mt-0.5">
+            DPDP Rules 2025 — Rule 3 Vernacular Consent Notices (8th Schedule) &amp; Rule 4 Consent Ledger
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { code: 'en', label: 'EN' },
+            { code: 'hi', label: 'हिन्दी (HI)' },
+            { code: 'ta', label: 'தமிழ் (TA)' },
+            { code: 'te', label: 'తెలుగు (TE)' },
+            { code: 'bn', label: 'বাংলা (BN)' },
+            { code: 'mr', label: 'मराठी (MR)' },
+          ].map((lang) => (
+            <a
+              key={lang.code}
+              href={getRule3NoticeUrl(lang.code)}
+              target="_blank"
+              rel="noreferrer"
+              className="px-2.5 py-1 rounded border border-zinc-300 bg-white hover:bg-[#F4F4F5] text-xs font-medium text-[#09090B]"
+            >
+              {lang.label}
+            </a>
+          ))}
+          <a
+            href={getConsentArtifactUrl()}
+            target="_blank"
+            rel="noreferrer"
+            className="ml-1 px-3 py-1 rounded bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-medium inline-flex items-center gap-1.5"
+          >
+            <Download className="w-3 h-3" /> Rule 4 SHA-256 Artifact
+          </a>
         </div>
       </div>
 

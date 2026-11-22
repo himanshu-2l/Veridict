@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   CheckCircle2,
+  Loader2,
   Lock,
   Play,
   RotateCcw,
@@ -348,8 +349,12 @@ export const LiveProbeView: React.FC<LiveProbeViewProps> = ({
                   disabled={applying || !activePreview.applicable}
                   className="px-3.5 py-1.5 rounded bg-[#0F172A] hover:bg-[#1E293B] disabled:opacity-50 text-xs font-medium text-white inline-flex items-center gap-1.5"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  {applying ? 'Applying, Re-Scanning & Re-Probing...' : 'Apply Patch & Verify Live'}
+                  {applying ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                  )}
+                  {applying ? 'Applying & Reloading :8000...' : 'Apply Patch & Verify Live'}
                 </button>
               </div>
             </div>
