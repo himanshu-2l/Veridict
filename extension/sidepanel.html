@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DPDP-Proof Pre-Consent Inspector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="panel-shell">
+    <header class="panel-header">
+      <div class="brand-row">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        <div>
+          <h1 class="brand-title">DPDP-Proof</h1>
+          <p class="brand-sub">Pre-Consent Browser Inspector</p>
+        </div>
+      </div>
+      <span id="page-score-pill" class="badge-score mono">--/100</span>
+    </header>
+
+    <section class="target-card">
+      <div class="target-row">
+        <span class="target-label">Active Origin</span>
+        <button id="btn-highlight" class="btn-chip" type="button">Highlight DOM</button>
+      </div>
+      <div id="active-url" class="target-url mono">Scanning active tab...</div>
+      <div class="action-row">
+        <button id="btn-rescan" class="btn btn-secondary" type="button">Re-Inspect</button>
+        <button id="btn-sync" class="btn btn-primary" type="button">Sync Findings to Dashboard</button>
+      </div>
+      <div id="sync-status" class="sync-status hidden" role="status"></div>
+    </section>
+
+    <section class="summary-strip">
+      <div class="stat-box">
+        <span class="stat-label">Violations</span>
+        <span id="stat-violations" class="stat-value mono">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Trackers</span>
+        <span id="stat-trackers" class="stat-value mono">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Pre-Cookies</span>
+        <span id="stat-cookies" class="stat-value mono">0</span>
+      </div>
+    </section>
+
+    <section class="findings-section">
+      <h2 class="section-heading">Detected Pre-Consent Violations</h2>
+      <div id="violations-list" class="violations-list">
+        <div class="empty-state">Click Re-Inspect to audit active DOM and network trackers before consent.</div>
+      </div>
+    </section>
+
+    <section id="network-evidence-section" class="findings-section hidden">
+      <h2 class="section-heading">Pre-Consent Network &amp; Cookie Telemetry</h2>
+      <div id="telemetry-details" class="telemetry-box mono"></div>
+    </section>
+
+    <footer class="panel-footer">
+      <span>DPDP Act 2023 · Rules 2025</span>
+      <span class="mono">127.0.0.1:8080</span>
+    </footer>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

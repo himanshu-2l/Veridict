@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "DPDP-Proof Pre-Consent Inspector",
+  "version": "1.1.0",
+  "description": "Live DPDP Act 2023 & Rules 2025 pre-consent network tracker, cookie, dark-pattern symmetry, and Rule 3 notice inspector.",
+  "permissions": [
+    "activeTab",
+    "cookies",
+    "scripting",
+    "sidePanel",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8080/*",
+    "http://127.0.0.1:8080/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open DPDP-Proof Inspector"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost:8000/*",
+        "http://127.0.0.1:8000/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
