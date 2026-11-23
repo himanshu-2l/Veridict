@@ -21,6 +21,7 @@ const statEvents = document.getElementById("stat-events");
 const statTrackers = document.getElementById("stat-trackers");
 const fieldsBadge = document.getElementById("fields-badge");
 const streamBadge = document.getElementById("stream-badge");
+const flowMinimapBox = document.getElementById("flow-minimap-box");
 const collectedFieldsList = document.getElementById("collected-fields-list");
 const liveEventsList = document.getElementById("live-events-list");
 const violationsList = document.getElementById("violations-list");
@@ -50,6 +51,84 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function renderFlowMinimap(telemetry) {
+  if (!flowMinimapBox) return;
+  const fields = telemetry.collected_fields || [];
+  const trackers = telemetry.pre_consent_trackers || [];
+  const cookies = telemetry.pre_consent_cookies || [];
+  const events = telemetry.intercepted_events || [];
+  const isShieldOn = Boolean(telemetry.shield_enabled);
+
+  const uniquePii = Array.from(new Set(fields.map((f) => f.piiType)));
+  const piiSummary = uniquePii.slice(0, 3).join(", ") || "DOM Inputs";
+  const hasMinor = uniquePii.includes("MINOR_DOB_UNDER_18");
+  const hasUnconsentedDom = fields.some((f) => !f.consentGated) || hasMinor;
+
+  const firstPartyEvt = events.find((e) => e.destinationKind === "FIRST_PARTY_API");
+  const firstPartyLabel = firstPartyEvt ? `${firstPartyEvt.method} ${firstPartyEvt.path}` : "POST /api/kyc/verify";
+  const trackerHost = trackers[0] || "thirdparty-tracker.com";
+  const hasTrackerLeak = (trackers.length > 0 || cookies.length > 0) && !isShieldOn;
+
+  const topStroke = hasUnconsentedDom ? "#DC2626" : "#94A3B8";
+  const leftStroke = fields.length > 0 ? "#DC2626" : "#94A3B8";
+  const rightStroke = isShieldOn ? "#15803D" : hasTrackerLeak ? "#DC2626" : "#94A3B8";
+
+  flowMinimapBox.innerHTML = `
+    <svg viewBox="0 0 310 218" width="100%" height="218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live Personal Data Flow Graph">
+      <defs>
+        <marker id="arr-red" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#DC2626" />
+        </marker>
+        <marker id="arr-green" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#15803D" />
+        </marker>
+        <marker id="arr-slate" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#94A3B8" />
+        </marker>
+      </defs>
+
+      <!-- Tier 1: DOM Form Source Node -->
+      <rect x="25" y="6" width="260" height="44" rx="5" fill="#FFFFFF" stroke="${hasUnconsentedDom ? "#FECACA" : "#E4E4E7"}" stroke-width="1.5"/>
+      <text x="35" y="21" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#64748B" font-weight="600">1. DATA SOURCE · DOM FORMS (${fields.length} FIELDS)</text>
+      <text x="35" y="37" font-family="Inter, sans-serif" font-size="10.5" fill="#0F172A" font-weight="700">${escapeHtml(piiSummary.slice(0, 36))}</text>
+      <rect x="228" y="13" width="48" height="15" rx="3" fill="${hasMinor ? "#FEF2F2" : "#F1F5F9"}" stroke="${hasMinor ? "#FECACA" : "#E4E4E7"}"/>
+      <text x="252" y="23.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="${hasMinor ? "#DC2626" : "#475569"}" font-weight="700">${hasMinor ? "S.9(1)" : "S.6(1)"}</text>
+
+      <!-- Edge 1: Source -> Browser Runtime -->
+      <line x1="155" y1="50" x2="155" y2="82" stroke="${topStroke}" stroke-width="1.75" ${hasUnconsentedDom ? 'stroke-dasharray="4 3" class="flow-edge-anim"' : ""} marker-end="url(#${hasUnconsentedDom ? "arr-red" : "arr-slate"})"/>
+      <rect x="112" y="57" width="86" height="14" rx="3" fill="#FEF2F2" stroke="#FECACA"/>
+      <text x="155" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#B91C1C" font-weight="600">${hasMinor ? "MINOR <18 PII" : "UNGATED PII"}</text>
+
+      <!-- Tier 2: Browser JS & Cookie/Storage Runtime -->
+      <rect x="35" y="84" width="240" height="40" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="155" y="100" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569" font-weight="600">2. BROWSER RUNTIME HOOK (MAIN WORLD)</text>
+      <text x="155" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0F172A" font-weight="600">fetch() · XHR · cookies(${cookies.length}) · events(${events.length})</text>
+
+      <!-- Edge 2A: Runtime -> 1st-Party API Sink -->
+      <path d="M 110 124 L 75 158" fill="none" stroke="${leftStroke}" stroke-width="1.75" ${fields.length > 0 ? 'stroke-dasharray="4 3" class="flow-edge-anim"' : ""} marker-end="url(#${fields.length > 0 ? "arr-red" : "arr-slate"})"/>
+      <rect x="38" y="133" width="58" height="13" rx="3" fill="#FEF2F2" stroke="#FECACA"/>
+      <text x="67" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#B91C1C" font-weight="700">S.8(5) RAW</text>
+
+      <!-- Edge 2B: Runtime -> 3rd-Party Tracker Sink -->
+      <path d="M 200 124 L 235 158" fill="none" stroke="${rightStroke}" stroke-width="1.75" ${hasTrackerLeak ? 'stroke-dasharray="4 3" class="flow-edge-anim"' : ""} marker-end="url(#${isShieldOn ? "arr-green" : hasTrackerLeak ? "arr-red" : "arr-slate"})"/>
+      <rect x="204" y="133" width="72" height="13" rx="3" fill="${isShieldOn ? "#F0FDF4" : "#FEF2F2"}" stroke="${isShieldOn ? "#BBF7D0" : "#FECACA"}"/>
+      <text x="240" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="${isShieldOn ? "#15803D" : "#B91C1C"}" font-weight="700">${isShieldOn ? "SHIELD BLOCK" : "TP-001 LEAK"}</text>
+
+      <!-- Tier 3A: 1st-Party API Sink -->
+      <rect x="6" y="160" width="142" height="50" rx="5" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
+      <text x="14" y="175" font-family="JetBrains Mono, monospace" font-size="8" fill="#64748B" font-weight="600">3A. 1ST-PARTY API SINK</text>
+      <text x="14" y="190" font-family="JetBrains Mono, monospace" font-size="9" fill="#0F172A" font-weight="700">${escapeHtml(firstPartyLabel.slice(0, 21))}</text>
+      <text x="14" y="202" font-family="JetBrains Mono, monospace" font-size="8" fill="#DC2626" font-weight="600">LOG-002 · ₹250 Cr</text>
+
+      <!-- Tier 3B: 3rd-Party Tracker Sink -->
+      <rect x="162" y="160" width="142" height="50" rx="5" fill="#FFFFFF" stroke="${isShieldOn ? "#BBF7D0" : "#FECACA"}" stroke-width="1.5"/>
+      <text x="170" y="175" font-family="JetBrains Mono, monospace" font-size="8" fill="#64748B" font-weight="600">3B. 3RD-PARTY SINK</text>
+      <text x="170" y="190" font-family="JetBrains Mono, monospace" font-size="9" fill="#0F172A" font-weight="700">${escapeHtml(trackerHost.slice(0, 21))}</text>
+      <text x="170" y="202" font-family="JetBrains Mono, monospace" font-size="8" fill="${isShieldOn ? "#15803D" : "#DC2626"}" font-weight="700">${isShieldOn ? "BLOCKED (HTTP 403)" : "PRE-CONSENT · ₹50 Cr"}</text>
+    </svg>
+  `;
 }
 
 function renderCollectedFields(fields) {
@@ -351,6 +430,7 @@ function updateUI(telemetry) {
   btnShield.textContent = shieldActive ? "Shield: ON" : "Shield: OFF";
   btnShield.classList.toggle("shield-on", shieldActive);
 
+  renderFlowMinimap(telemetry);
   renderCollectedFields(fields);
   renderLiveStream(events);
   renderViolations(telemetry);

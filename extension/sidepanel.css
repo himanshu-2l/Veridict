@@ -358,6 +358,38 @@ body {
   border-radius: 3px;
 }
 
+.link-workbench {
+  font-size: 10px;
+  font-weight: 600;
+  color: #0F172A;
+  text-decoration: none;
+  background: #F1F5F9;
+  border: 1px solid var(--border-hairline);
+  padding: 1.5px 6px;
+  border-radius: 3px;
+}
+
+.link-workbench:hover {
+  background: #E2E8F0;
+}
+
+.flow-minimap-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  padding: 8px;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.flow-edge-anim {
+  animation: dashFlow 0.9s linear infinite;
+}
+
 .fields-list,
 .events-list,
 .violations-list {
