@@ -332,7 +332,8 @@ function activate(context) {
     },
   };
   context.subscriptions.push(
-    vscode.window.registerWebviewViewProvider("dpdpProof.workbenchView", workbenchViewProvider)
+    vscode.window.registerWebviewViewProvider("dpdpProof.workbenchView", workbenchViewProvider),
+    vscode.window.registerWebviewViewProvider("dpdpProof.workbenchViewExplorer", workbenchViewProvider)
   );
 
   // -------------------------------------------------------------------------

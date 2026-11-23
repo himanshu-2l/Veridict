@@ -13,6 +13,10 @@
     "Other"
   ],
   "activationEvents": [
+    "*",
+    "onView:dpdpProof.workbenchView",
+    "onView:dpdpProof.workbenchViewExplorer",
+    "onView:dpdpProof.findingsTree",
     "onStartupFinished"
   ],
   "main": "./extension.js",
@@ -36,6 +40,13 @@
         {
           "id": "dpdpProof.findingsTree",
           "name": "Statutory Pillar Findings"
+        }
+      ],
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "dpdpProof.workbenchViewExplorer",
+          "name": "DPDP-Proof Code Flow & Compliance"
         }
       ]
     },
