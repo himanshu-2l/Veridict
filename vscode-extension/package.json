@@ -1,8 +1,8 @@
 {
   "name": "dpdp-proof-vscode",
   "displayName": "DPDP-Proof Compliance Guardrail",
-  "description": "Real-time DPDP Act 2023 & Rules 2025 compliance diagnostics, Verhoeff Aadhaar/PAN detection, statutory penalty tooltips, and one-click Red-to-Green Quick Fixes inside VS Code.",
-  "version": "1.0.0",
+  "description": "Enterprise DPDP Act 2023 & Rules 2025 IDE Guardrail: Live Code-to-Sink SVG Data Flow Graph, Verhoeff Aadhaar/PAN/GSTIN/UPI verifiers, Inline Ghost Annotations, CodeLens, Side-by-Side Patch Diff Preview, and SHA-256 Application Track Ledger.",
+  "version": "2.0.0",
   "publisher": "dpdp-proof",
   "engines": {
     "vscode": "^1.85.0"
@@ -17,6 +17,28 @@
   ],
   "main": "./extension.js",
   "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dpdp-proof-sidebar",
+          "title": "DPDP-Proof Guardrail",
+          "icon": "media/shield.svg"
+        }
+      ]
+    },
+    "views": {
+      "dpdp-proof-sidebar": [
+        {
+          "type": "webview",
+          "id": "dpdpProof.workbenchView",
+          "name": "Compliance & Code Flow Workbench"
+        },
+        {
+          "id": "dpdpProof.findingsTree",
+          "name": "Statutory Pillar Findings"
+        }
+      ]
+    },
     "commands": [
       {
         "command": "dpdpProof.scanWorkspace",
@@ -24,7 +46,31 @@
       },
       {
         "command": "dpdpProof.scanCurrentFile",
-        "title": "DPDP-Proof: Scan Current File"
+        "title": "DPDP-Proof: Scan Current File (Live AST + Taint)"
+      },
+      {
+        "command": "dpdpProof.applyQuickFix",
+        "title": "DPDP-Proof: Apply Statutory Auto-Fix"
+      },
+      {
+        "command": "dpdpProof.previewPatchDiff",
+        "title": "DPDP-Proof: Preview Side-by-Side Remediation Diff"
+      },
+      {
+        "command": "dpdpProof.fixAllInFile",
+        "title": "DPDP-Proof: Fix All DPDP Violations in Current File"
+      },
+      {
+        "command": "dpdpProof.insertRule3Notice",
+        "title": "DPDP-Proof: Insert Rule 3 Eighth Schedule Multilingual Notice"
+      },
+      {
+        "command": "dpdpProof.generateRule4Artifact",
+        "title": "DPDP-Proof: Generate Rule 4 SHA-256 Consent Artifact"
+      },
+      {
+        "command": "dpdpProof.jumpToFinding",
+        "title": "DPDP-Proof: Jump to Violation Line"
       },
       {
         "command": "dpdpProof.openDashboard",
@@ -35,7 +81,11 @@
       "editor/context": [
         {
           "command": "dpdpProof.scanCurrentFile",
-          "group": "navigation"
+          "group": "navigation@1"
+        },
+        {
+          "command": "dpdpProof.fixAllInFile",
+          "group": "navigation@2"
         }
       ]
     },
@@ -56,6 +106,11 @@
           "type": "boolean",
           "default": true,
           "description": "Automatically audit workspace/file for DPDP violations on save"
+        },
+        "dpdpProof.inlineAnnotations": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline statutory ghost annotations at the end of violating lines"
         }
       }
     }

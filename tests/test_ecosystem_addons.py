@@ -111,5 +111,130 @@ def test_chrome_and_vscode_extension_manifests():
 
     vscode_pkg = json.loads((root / "vscode-extension" / "package.json").read_text(encoding="utf-8"))
     assert vscode_pkg["main"] == "./extension.js"
+    assert vscode_pkg["version"] == "2.0.0"
     cmds = {c["command"] for c in vscode_pkg["contributes"]["commands"]}
-    assert "dpdpProof.scanWorkspace" in cmds
+    assert {
+        "dpdpProof.scanWorkspace",
+        "dpdpProof.scanCurrentFile",
+        "dpdpProof.applyQuickFix",
+        "dpdpProof.previewPatchDiff",
+        "dpdpProof.fixAllInFile",
+        "dpdpProof.insertRule3Notice",
+        "dpdpProof.generateRule4Artifact",
+    } <= cmds
+    views = {v["id"] for v in vscode_pkg["contributes"]["views"]["dpdp-proof-sidebar"]}
+    assert {"dpdpProof.workbenchView", "dpdpProof.findingsTree"} <= views
+
+
+def test_vscode_extension_v2_analyzer_patcher_flow_and_ledger(tmp_path):
+    import subprocess
+
+    root = Path(__file__).resolve().parent.parent
+    script = """
+const assert = require("assert");
+const ext = require("./vscode-extension/extension.js");
+const webview = require("./vscode-extension/sidebar_webview.js");
+
+// 1. Checksums (Verhoeff Aadhaar, PAN Holder, GSTIN Mod-36, UPI VPA)
+assert.strictEqual(ext.isValidVerhoeffAadhaar("3675 9832 4152"), true);
+assert.strictEqual(ext.isValidVerhoeffAadhaar("3675 9832 4159"), false);
+assert.strictEqual(ext.isValidPanHolder("ABCPE1234F"), true);
+assert.strictEqual(ext.isValidPanHolder("ABCZE1234F"), false);
+assert.strictEqual(ext.isValidUpiVpa("citizen@okaxis"), true);
+assert.strictEqual(ext.isValidUpiVpa("user@example.com"), false);
+
+// 2. Lexicon & Negative Phrases
+assert.strictEqual(ext.classifyFieldName("contract_address"), null);
+assert.strictEqual(ext.classifyFieldName("password_hash"), null);
+assert.strictEqual(ext.classifyFieldName("aadhaarNo").piiType, "IN_AADHAAR");
+
+// 3. Multi-Violation Python Buffer + Real In-Buffer Remediation to 0 Violations
+const samplePy = [
+  "from fastapi import FastAPI, HTTPException",
+  "from pydantic import BaseModel",
+  "",
+  "class KycPayload(BaseModel):",
+  "    aadhaar: str",
+  "    pan: str",
+  "    dob: str",
+  "",
+  "@app.post('/api/kyc')",
+  "def submit_kyc(payload: KycPayload):",
+  "    test_id = '3675 9832 4152'",
+  '    logger.info(f"KYC for {payload.aadhaar} and {payload.pan}")',
+  "    return {'dob': payload.dob}",
+].join("\\n");
+
+const findings = ext.analyzeDocumentFindings(samplePy, "main.py");
+const ids = new Set(findings.map(f => f.check_id));
+assert(ids.has("DISC-001"), "Missing DISC-001");
+assert(ids.has("LOG-001"), "Missing LOG-001");
+assert(ids.has("CON-001"), "Missing CON-001");
+assert(ids.has("CHILD-001"), "Missing CHILD-001");
+
+// Apply all 4 deterministic code patches sequentially
+let buf = samplePy;
+for (const patchId of ["PATCH-LOG-MASK", "PATCH-CONSENT-GATE", "PATCH-AGE-GATE", "PATCH-REDACT-PII"]) {
+  const res = ext.computePatchTransform(buf, "main.py", patchId, null);
+  assert(res.changed, "Expected patch to change buffer: " + patchId);
+  buf = res.patchedText;
+}
+
+const postPatchFindings = ext.analyzeDocumentFindings(buf, "main.py");
+assert.strictEqual(postPatchFindings.length, 0, "Expected 0 violations after patching, got: " + JSON.stringify(postPatchFindings));
+
+// 4. Terraform, HTML Dark Pattern, SQL Retention & Dockerfile Patches
+const tfRes = ext.computePatchTransform('region = "us-east-1"\\nacl = "public-read"', "main.tf", "PATCH-TF-S3-LOCK", null);
+assert(tfRes.changed && tfRes.patchedText.includes("ap-south-1") && tfRes.patchedText.includes('"private"'));
+
+const htmlRes = ext.computePatchTransform('<input type="checkbox" name="consent" checked />', "index.html", "PATCH-DARK-PATTERN-FIX", null);
+assert(htmlRes.changed && !htmlRes.patchedText.includes("checked"));
+
+const sqlRes = ext.computePatchTransform("CREATE TABLE users (\\n  aadhaar TEXT NOT NULL\\n);", "schema.sql", "PATCH-SQL-RETENTION", null);
+assert(sqlRes.changed && sqlRes.patchedText.includes("aadhaar_token") && sqlRes.patchedText.includes("retention_expires_at"));
+
+const dockerRes = ext.computePatchTransform("FROM python:3.11\\nCMD ['python', 'main.py']", "Dockerfile", "PATCH-DOCKER-NONROOT", null);
+assert(dockerRes.changed && dockerRes.patchedText.includes("USER dpdpuser"));
+
+// 5. Flow Graph, Sidebar Webview SVG & Application Track SHA-256 Ledger
+const fg = ext.buildCodeDataFlowGraph(samplePy, "main.py", findings);
+assert.strictEqual(fg.fieldsCount, 3);
+const ledger = new ext.ApplicationTrackLedger(process.argv[1]);
+const trk = ledger.recordEvent({
+  actionType: "INLINE_PATCH",
+  patchId: "PATCH-LOG-MASK",
+  checkId: "LOG-001",
+  file: "main.py",
+  line: 12,
+  summary: "Masked logged PII",
+  scoreBefore: 26,
+  scoreAfter: 64,
+  penaltyEliminatedCr: 250,
+});
+assert.strictEqual(trk.receiptHash.length, 64);
+
+const html = webview.generateSidebarHtml({
+  score: 64,
+  grade: "C",
+  engineConnected: true,
+  activeFileName: "main.py",
+  findings,
+  flowGraph: fg,
+  trackEntries: ledger.getEntries(),
+  trackStats: ledger.getStats(),
+});
+assert(html.includes('<svg viewBox="0 0 310 222"'));
+assert(html.includes("TRK-001"));
+console.log("VSCODE_V2_OK");
+"""
+    proc = subprocess.run(
+        ["node", "-e", script, str(tmp_path)],
+        cwd=str(root),
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert proc.returncode == 0, f"Node test failed: {proc.stderr}\n{proc.stdout}"
+    assert "VSCODE_V2_OK" in proc.stdout
+    assert (tmp_path / ".dpdp-proof-track.json").is_file()
+

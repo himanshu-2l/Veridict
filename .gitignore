@@ -29,5 +29,6 @@ Thumbs.db
 .vscode/
 .idea/
 .demo_pids.json
+.dpdp-proof-track.json
 make_git_commits.py
 _ref/
