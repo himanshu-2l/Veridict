@@ -70,6 +70,8 @@ class BrowserProbePayload(BaseModel):
     pre_consent_trackers: List[str] = Field(default_factory=list)
     accept_only_banner: bool = False
     missing_grievance_link: bool = False
+    collected_fields: List[str] = Field(default_factory=list)
+    intercepted_count: int = 0
     timestamp: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
 
@@ -280,6 +282,20 @@ def ingest_browser_probe(payload: BrowserProbePayload) -> Dict[str, Any]:
                 test_id="EXT-CON-007",
                 status="FAIL",
                 detail=f"Chrome Extension verified missing DPO/Grievance contact link on {payload.url}",
+            )
+            correlated += 1
+        elif f.check_id in ("CHD-001", "CHD-002") and "MINOR_DOB_UNDER_18" in payload.collected_fields:
+            f.dynamic_proof = DynamicProof(
+                test_id="EXT-CHD-002",
+                status="FAIL",
+                detail=f"Chrome Extension intercepted under-18 minor DOB form field without parental consent gate on {payload.url}",
+            )
+            correlated += 1
+        elif f.check_id == "CON-001" and payload.collected_fields:
+            f.dynamic_proof = DynamicProof(
+                test_id="EXT-CON-001",
+                status="FAIL",
+                detail=f"Chrome Extension detected live PII form inputs {payload.collected_fields} without explicit consent checkbox on {payload.url}",
             )
             correlated += 1
 

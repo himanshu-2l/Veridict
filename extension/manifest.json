@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "DPDP-Proof Pre-Consent Inspector",
-  "version": "1.1.0",
-  "description": "Live DPDP Act 2023 & Rules 2025 pre-consent network tracker, cookie, dark-pattern symmetry, and Rule 3 notice inspector.",
+  "name": "DPDP-Proof Real-Time Privacy & Consent Inspector",
+  "version": "2.0.0",
+  "description": "Real-time DPDP Act 2023 & Rules 2025 personal data interceptor (Fetch/XHR/Forms/Storage/Cookies), dark-pattern auditor, and active pre-consent shield.",
   "permissions": [
     "activeTab",
     "cookies",
     "scripting",
     "sidePanel",
+    "storage",
     "tabs"
   ],
   "host_permissions": [
@@ -22,7 +23,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Open DPDP-Proof Inspector"
+    "default_title": "Open DPDP-Proof Real-Time Inspector"
   },
   "side_panel": {
     "default_path": "sidepanel.html"
@@ -30,11 +31,27 @@
   "content_scripts": [
     {
       "matches": [
-        "http://localhost:8000/*",
-        "http://127.0.0.1:8000/*"
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": ["page_hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
       ],
       "js": ["content.js"],
-      "run_at": "document_idle"
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["page_hook.js"],
+      "matches": ["<all_urls>"]
     }
   ]
 }

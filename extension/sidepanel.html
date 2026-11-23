@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DPDP-Proof Pre-Consent Inspector</title>
+  <title>DPDP-Proof Real-Time Privacy &amp; Consent Inspector</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="sidepanel.css" />
 </head>
 <body>
@@ -18,8 +18,11 @@
           <path d="M9 12l2 2 4-4"/>
         </svg>
         <div>
-          <h1 class="brand-title">DPDP-Proof</h1>
-          <p class="brand-sub">Pre-Consent Browser Inspector</p>
+          <div class="title-line">
+            <h1 class="brand-title">DPDP-Proof</h1>
+            <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+          </div>
+          <p class="brand-sub">Real-Time PII, Network &amp; Consent Guardrail</p>
         </div>
       </div>
       <span id="page-score-pill" class="badge-score mono">--/100</span>
@@ -27,13 +30,17 @@
 
     <section class="target-card">
       <div class="target-row">
-        <span class="target-label">Active Origin</span>
-        <button id="btn-highlight" class="btn-chip" type="button">Highlight DOM</button>
+        <span class="target-label">Active Tab Origin</span>
+        <div class="chip-row">
+          <button id="btn-shield" class="btn-chip" type="button" title="Actively block pre-consent 3rd-party trackers and minor PII leaks">Shield: OFF</button>
+          <button id="btn-highlight" class="btn-chip" type="button" title="Outline violating inputs and dark patterns on page">Highlight DOM</button>
+          <button id="btn-fix-banner" class="btn-chip" type="button" title="Replace dark-pattern banner with compliant Rule 3 multilingual notice">Fix Banner (Rule 3)</button>
+        </div>
       </div>
-      <div id="active-url" class="target-url mono">Scanning active tab...</div>
+      <div id="active-url" class="target-url mono">Connecting to active tab...</div>
       <div class="action-row">
-        <button id="btn-rescan" class="btn btn-secondary" type="button">Re-Inspect</button>
-        <button id="btn-sync" class="btn btn-primary" type="button">Sync Findings to Dashboard</button>
+        <button id="btn-rescan" class="btn btn-secondary" type="button">Refresh</button>
+        <button id="btn-sync" class="btn btn-primary" type="button">Sync Telemetry to Dashboard (:8080)</button>
       </div>
       <div id="sync-status" class="sync-status hidden" role="status"></div>
     </section>
@@ -44,30 +51,72 @@
         <span id="stat-violations" class="stat-value mono">0</span>
       </div>
       <div class="stat-box">
+        <span class="stat-label">PII Fields</span>
+        <span id="stat-fields" class="stat-value mono">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Intercepts</span>
+        <span id="stat-events" class="stat-value mono">0</span>
+      </div>
+      <div class="stat-box">
         <span class="stat-label">Trackers</span>
         <span id="stat-trackers" class="stat-value mono">0</span>
       </div>
-      <div class="stat-box">
-        <span class="stat-label">Pre-Cookies</span>
-        <span id="stat-cookies" class="stat-value mono">0</span>
-      </div>
     </section>
 
-    <section class="findings-section">
-      <h2 class="section-heading">Detected Pre-Consent Violations</h2>
-      <div id="violations-list" class="violations-list">
-        <div class="empty-state">Click Re-Inspect to audit active DOM and network trackers before consent.</div>
-      </div>
-    </section>
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="tab-live" type="button">1. Live Data &amp; Stream</button>
+      <button class="tab-btn" data-tab="tab-violations" type="button">2. DPDP Violations &amp; Fixes</button>
+      <button class="tab-btn" data-tab="tab-cookies" type="button">3. Cookies &amp; Storage</button>
+    </nav>
 
-    <section id="network-evidence-section" class="findings-section hidden">
-      <h2 class="section-heading">Pre-Consent Network &amp; Cookie Telemetry</h2>
-      <div id="telemetry-details" class="telemetry-box mono"></div>
-    </section>
+    <!-- TAB 1: Live Data & Stream -->
+    <main id="tab-live" class="tab-pane">
+      <section class="findings-section">
+        <div class="section-header-row">
+          <h2 class="section-heading">Personal Data Being Collected on Page (Live DOM)</h2>
+          <span id="fields-badge" class="mini-count mono">0 fields</span>
+        </div>
+        <div id="collected-fields-list" class="fields-list">
+          <div class="empty-state">No personal data inputs detected on current page yet.</div>
+        </div>
+      </section>
+
+      <section class="findings-section">
+        <div class="section-header-row">
+          <h2 class="section-heading">Real-Time Outbound Network &amp; Input Stream</h2>
+          <span id="stream-badge" class="mini-count mono">0 events</span>
+        </div>
+        <div id="live-events-list" class="events-list">
+          <div class="empty-state">Listening for live fetch(), XHR, sendBeacon, localStorage, and form submissions...</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: DPDP Violations & Fixes -->
+    <main id="tab-violations" class="tab-pane hidden">
+      <section class="findings-section">
+        <div class="section-header-row">
+          <h2 class="section-heading">Mapped DPDP Act 2023 &amp; Rules 2025 Violations</h2>
+          <span class="mini-count mono">Up to ₹250 Cr</span>
+        </div>
+        <div id="violations-list" class="violations-list">
+          <div class="empty-state">Auditing page against DPDP catalog...</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 3: Cookies & Storage -->
+    <main id="tab-cookies" class="tab-pane hidden">
+      <section class="findings-section">
+        <h2 class="section-heading">Pre-Consent Browser Cookie Jar &amp; Storage</h2>
+        <div id="telemetry-details" class="telemetry-box mono">No cookies or storage keys detected.</div>
+      </section>
+    </main>
 
     <footer class="panel-footer">
-      <span>DPDP Act 2023 · Rules 2025</span>
-      <span class="mono">127.0.0.1:8080</span>
+      <span>DPDP Act 2023 · Rules 2025 (May 13, 2027)</span>
+      <span class="mono">Engine 127.0.0.1:8080</span>
     </footer>
   </div>
   <script src="sidepanel.js"></script>

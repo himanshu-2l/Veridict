@@ -89,6 +89,25 @@ def test_chrome_and_vscode_extension_manifests():
     chrome_manifest = json.loads((root / "extension" / "manifest.json").read_text(encoding="utf-8"))
     assert chrome_manifest["manifest_version"] == 3
     assert "sidePanel" in chrome_manifest["permissions"]
+    worlds = {cs.get("world") for cs in chrome_manifest["content_scripts"]}
+    assert {"MAIN", "ISOLATED"} <= worlds
+    assert (root / "extension" / "page_hook.js").is_file()
+
+    client = TestClient(app)
+    bp = client.post(
+        "/api/browser-probe",
+        json={
+            "url": "http://localhost:8000/",
+            "pre_consent_cookies": ["_ga"],
+            "pre_consent_trackers": ["ThirdParty Tracker Beacon"],
+            "accept_only_banner": True,
+            "missing_grievance_link": True,
+            "collected_fields": ["IN_AADHAAR", "IN_PAN", "MINOR_DOB_UNDER_18"],
+            "intercepted_count": 4,
+        },
+    )
+    assert bp.status_code == 200
+    assert bp.json()["correlated_findings"] >= 5
 
     vscode_pkg = json.loads((root / "vscode-extension" / "package.json").read_text(encoding="utf-8"))
     assert vscode_pkg["main"] == "./extension.js"
